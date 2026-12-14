@@ -19,6 +19,7 @@ export type TooltipData = {
 };
 
 export type AdvisoryTooltipHandlers = {
+  showMessage: (message: string) => void;
   handleTagEnter: (
     college: string,
     department: string,
@@ -68,3 +69,24 @@ export type PlannerMetadata = {
   version: number;
   courses: ImportedPlannerRow[];
 };
+
+// only for courses fresh off the parser
+export type ExtractedCourse = {
+  course: string;
+  quarter?: string;
+  year?: number;
+  candidates?: Equivalency[];
+};
+
+// guaranteed valid courses
+export type ValidatedCourse = ExtractedCourse & {
+  candidates: Equivalency[];
+  status: "unvalidated" | "valid" | "error";
+  message?: string;
+};
+
+export type ImportType = "planner" | "transcript" | null;
+
+export type Quarter = "AUT" | "WIN" | "SPR" | "SUM";
+
+export type ReviewCourse = ValidatedCourse & { selected?: Equivalency };

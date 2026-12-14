@@ -3,10 +3,12 @@ import "./CollegeSelector.css";
 
 type Props = {
   selected: string;
+  pendingCount: number | undefined;
+  onOpenTranscript: () => void;
   onChange: (collegeName: string, collegeGroup: string) => void;
 };
 
-export default function CollegeSelector({ selected, onChange }: Props) {
+export default function CollegeSelector({ selected, onChange, pendingCount, onOpenTranscript }: Props) {
   const isListedCollege = colleges.some((college) => college.name === selected);
   const selectedLogo = getCollegeLogo(selected);
 
@@ -55,13 +57,27 @@ export default function CollegeSelector({ selected, onChange }: Props) {
         </span>
       </div>
 
-      {selectedLogo && (
+      {selectedLogo && (pendingCount !== undefined ? (
+        <button
+          type="button"
+          className="college-transcript-button"
+          onClick={onOpenTranscript}
+          aria-label={`Reopen ${selected} transcript importer, ${pendingCount} pending`}
+        >
+          <img className="college-selected-logo" src={selectedLogo} alt={`${selected} logo`} />
+          {pendingCount > 0 && (
+            <span className="college-transcript-pending">
+              {pendingCount} {pendingCount === 1 ? "course" : "courses"} pending...
+            </span>
+          )}
+        </button>
+      ) : (
         <img
           className="college-selected-logo"
           src={selectedLogo}
           alt={`${selected} logo`}
         />
-      )}
+      ))}
 
       
     </div>

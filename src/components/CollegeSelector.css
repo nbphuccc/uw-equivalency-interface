@@ -112,6 +112,37 @@
   box-shadow: 0 4px 12px rgb(0 0 0 / 22%);
 }
 
+.college-transcript-button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border: 1px solid #d6cde3;
+  border-radius: 8px;
+  background: white;
+  color: #483369;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.college-transcript-pending {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.college-transcript-button:hover,
+.college-transcript-button:focus-visible {
+  border-color: #70568e;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+.college-transcript-button .college-selected-logo {
+  padding: 0;
+  box-shadow: none;
+  transform: none;
+}
+
 @media (max-width: 600px) {
   .college-selector {
     width: 100%;

@@ -1,9 +1,10 @@
-import { useState, useRef } from "react";
+import { useCallback, useState, useRef } from "react";
 import { getAdvisoryDetails } from "../db/queries";
 import type { AdvisoryTooltipHandlers, TooltipData } from "../types/type";
 
 export function useAdvisoryTooltip() {
   const cache = useRef(new Map<string, string>());
+  const request = useRef(0);
 
   const [tooltip, setTooltip] = useState<TooltipData>({x: 0, y: 0, data: null, visible: false});
 
@@ -12,6 +13,7 @@ export function useAdvisoryTooltip() {
     department: string,
     code: string
   ) => {
+    const currentRequest = ++request.current;
     const key = `${college}|${department}|${code}`;
 
     if (cache.current.has(key)) {
@@ -28,6 +30,7 @@ export function useAdvisoryTooltip() {
     const data = await getAdvisoryDetails(college, department, code);
     if (!data) return;
     cache.current.set(key, data);
+    if (currentRequest !== request.current) return;
 
     setTooltip((t) => ({
       ...t,
@@ -46,11 +49,16 @@ export function useAdvisoryTooltip() {
     });
   };
 
-  const hideTooltip = () => {
+  const hideTooltip = useCallback(() => {
+    request.current++;
     setTooltip((t) => ({ ...t, visible: false }));
-  };
+  }, []);
 
   const tooltipHandlers: AdvisoryTooltipHandlers = {
+    showMessage(message) {
+      request.current++;
+      setTooltip(t => ({ ...t, data: message, visible: true }));
+    },
     handleTagEnter,
     handleTagMove,
     hideTooltip,

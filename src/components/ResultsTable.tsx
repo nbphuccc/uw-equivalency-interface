@@ -32,7 +32,8 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
   if (results.length === 0) return null;
 
   return (
-    <div>
+    <section className="search-results" aria-labelledby="search-results-title">
+      <h2 id="search-results-title" className="search-results-title">Search Results</h2>
       {Object.entries(grouped).map(([department, rows]) => (
         <div key={department} className="department">
 
@@ -117,6 +118,6 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
           ))}
         </div>
       ))}
-    </div>
+    </section>
   );
 }

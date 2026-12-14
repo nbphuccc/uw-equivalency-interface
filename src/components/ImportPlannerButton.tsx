@@ -1,11 +1,9 @@
-import { useRef, type ChangeEvent } from "react";
 import "./ImportPlannerButton.css";
 import { loadPdfFile } from "../utils/loadPdfFile";
 import {searchExactCcCourses} from "../db/queries";
 import type { PDFDocumentProxy, TextItem} from "pdfjs-dist/types/src/display/api";
 import type { Equivalency, ImportedPlannerRow, PositionedText, TextLine, PlannerMetadata } from "../types/type";
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+import { useEffect } from "react";
 
 type Props = {
   disabled: boolean;
@@ -14,41 +12,12 @@ type Props = {
   onProcessingChange: (isProcessing: boolean) => void;
   onError: (message: string) => void;
   onSuccess: (message: string) => void;
+  onOpenFilePicker: () => void;
+  selectedFile: File | null;
 };
 
-export default function ImportPlannerButton({ planner, onPlannerImported, onProcessingChange, onError, onSuccess }: Props) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  function openFilePicker(): void {
-    fileInputRef.current?.click();
-  }
-
-  function handleFileChange(event: ChangeEvent<HTMLInputElement>): void {
-    const input = event.target;
-    const file = input.files?.[0];
-
-    // Allow the same file to be selected again later.
-    input.value = "";
-
-    if (!file) return;
-
-    const isPdf =
-      file.type === "application/pdf" ||
-      file.name.toLowerCase().endsWith(".pdf");
-
-    if (!isPdf) {
-      onError("Choose a PDF file.");
-      return;
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-      onError("The PDF must be 10 MB or smaller.");
-      return;
-    }
-
-    void handlePlannerFileSelected(file);
-  }
-
+export default function ImportPlannerButton({ disabled, planner, onPlannerImported, onProcessingChange, onError, onSuccess, onOpenFilePicker, selectedFile }: Props) {
+  
   async function extractPlannerMetadata(pdf: PDFDocumentProxy): Promise<ImportedPlannerRow[] | null> {
   const result = await pdf.getMetadata();
   const rawMetadata =
@@ -140,9 +109,7 @@ export default function ImportPlannerButton({ planner, onPlannerImported, onProc
 
     onSuccess(
       `Imported ${importedCount} ${
-        importedCount === 1
-          ? "course"
-          : "courses"
+        importedCount === 1 ? "course" : "courses"
       } to the planner.`
     );
   } catch (error) {
@@ -157,6 +124,12 @@ export default function ImportPlannerButton({ planner, onPlannerImported, onProc
     onProcessingChange(false);
   }
 }
+
+useEffect(() => {
+  if (!selectedFile) return;
+
+  void handlePlannerFileSelected(selectedFile);
+}, [selectedFile]);
 
 function isTextItem(item: unknown): item is TextItem {
   return (
@@ -385,18 +358,12 @@ async function extractPlannerRows(
       <button
         type="button"
         className="import-planner-button"
-        onClick={openFilePicker}
+        disabled={disabled}
+        onClick={onOpenFilePicker}
       >
         Import Planner
       </button>
 
-      <input
-        ref={fileInputRef}
-        className="import-planner-input"
-        type="file"
-        accept="application/pdf,.pdf"
-        onChange={handleFileChange}
-      />
     </div>
   );
 }

@@ -167,6 +167,10 @@ export async function getAdvisoryDetails(
   department: string,
   advisor_code: string
 ) {
+  if (advisor_code === "1XX" || advisor_code === "2XX") {
+    return `${advisor_code} credits are generic credits and DO NOT transfer directly into any course`;
+  }
+
   const db = await getDB();
 
   const stmt = db.prepare(`

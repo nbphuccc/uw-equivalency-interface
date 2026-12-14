@@ -11,11 +11,19 @@
   gap: 10px;
   width: 100%;
 }
+.import-controls-feedback {
+  margin-top: 6px;
+  height: 32px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
 .import-controls-status,
 .import-controls-error,
 .import-controls-success {
-  margin: 6px 0 0;
+  margin: 0;
   font-size: 12px;
+  line-height: 16px;
 }
 
 .import-controls-status {
@@ -31,7 +39,6 @@
 }
 
 .import-controls-message {
-  margin: 8px 0 0;
   animation: import-message-fade 5s ease forwards;
 }
 

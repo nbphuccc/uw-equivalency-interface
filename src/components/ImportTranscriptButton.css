@@ -1,3 +1,11 @@
+.transcript-college-required {
+  cursor: not-allowed;
+}
+
+.transcript-college-required .import-transcript-button:disabled {
+  pointer-events: none;
+}
+
 .import-transcript-button {
   width: 100%;
   padding: 9px 12px;

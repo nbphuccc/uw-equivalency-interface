@@ -1,3 +1,28 @@
+.search-results {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 8px;
+}
+
+.search-results-title {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 7px 7px 0 0;
+  border-bottom: 1px solid #475569;
+  background: #334155;
+  color: #f8fafc;
+  font-size: 1.25rem;
+}
+
+.search-results > .department {
+  margin: 0;
+  padding: 0 16px 16px;
+  overflow-x: auto;
+}
+
 .department {
   margin-bottom: 24px;
   color: #e2e8f0;
@@ -80,6 +105,11 @@ h3.department-header {
   cursor: pointer;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+.course-highlight > .advisory-tag {
+  background-color: #a72f38;
+  outline: 2px solid #ffb4b4;
 }
 
 .planner {

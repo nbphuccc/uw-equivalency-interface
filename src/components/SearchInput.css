@@ -77,12 +77,24 @@
   transform: translateY(1px);
 }
 
+.search-button-wrapper:has(button:disabled) {
+  cursor: not-allowed;
+}
+
+.search-button-wrapper button:disabled {
+  pointer-events: none;
+  background-color: #64748b;
+  border-color: #64748b;
+  opacity: 0.65;
+}
+
 @media (max-width: 650px) {
   .course-search {
     flex-direction: column;
     align-items: stretch;
   }
 
+  .search-button-wrapper button,
   .course-search-input {
     box-sizing: border-box;
     width: 100%;

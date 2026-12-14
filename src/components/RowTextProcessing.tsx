@@ -1,11 +1,14 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import type { Equivalency, HoveredToken, Token } from "../types/type";
 import { colleges } from "../utils/collegeGrouping";
+import { isPrefix, isSingleLetter, isSuffix, tokenize } from "../utils/courseIdentification";
 
 const TAGS = [
   { key: "Further study", label: "Further study" },
   { key: "LC", label: "LC" },
   { key: "numeric equivalent", label: "Numeric equivalent" },
+  { key: "1XX", label: "1XX" },
+  { key: "2XX", label: "2XX" },
 ];
 
 type AdvisoryTag = (typeof TAGS)[number];
@@ -35,34 +38,6 @@ type Props = {
   setSearchCourse: (val: string) => void;
   setSelectedCollege?: (collegeName: string, collegeGroup: string) => void;
 };
-
-function tokenize(text: string): Token[] {
-  return text
-    .split(/(\s+|,|;|\/|\(|\))/)
-    .filter(Boolean)
-    .map((text) => ({
-      text,
-      type: /^\s+$/.test(text)
-        ? "space"
-        : /^[A-Z0-9.&-]+$/.test(text)
-          ? "word"
-          : "other",
-    }));
-}
-
-function isSingleLetter(text: string): boolean {
-  return /^[A-Z]$/.test(text);
-}
-
-function isPrefix(text: string): boolean {
-  return /^[A-Z&-]{2,}$/.test(text);
-}
-
-function isSuffix(text: string): boolean {
-  return text.includes(".")
-    ? /^[A-Z0-9.]{4,}$/.test(text)
-    : /^[A-Z0-9.]{3,}$/.test(text);
-}
 
 function findPrefixEnd(tokens: Token[], start: number): number {
   let end = start;
@@ -132,7 +107,11 @@ function findAdvisoryTag(
   tokens: Token[],
   openingIndex: number,
 ): AdvisoryMatch | null {
-  if (tokens[openingIndex]?.text !== "(") return null;
+  const text = tokens[openingIndex].text;
+  if (text === "1XX" || text === "2XX") {
+    return { tag: { key: text, label: text }, closingIndex: openingIndex };
+  }
+  if (text !== "(") return null;
 
   const closingIndex = tokens.findIndex(
     (token, index) => index > openingIndex && token.text === ")",
@@ -223,6 +202,7 @@ export default function RowTextProcessing({
     tokens: Token[],
     highlightMap: HighlightMap,
     department: string,
+    advisoryTag?: AdvisoryTag,
   ): ReactNode {
     const active =
       hoveredToken.position !== null &&
@@ -251,9 +231,9 @@ export default function RowTextProcessing({
             department: null,
           })
         }
-        onClick={() => handleCourseClick(tokens, highlightMap)}
+        onClick={advisoryTag ? undefined : () => handleCourseClick(tokens, highlightMap)}
       >
-        {token.text}
+        {advisoryTag ? renderAdvisoryTag(advisoryTag, tokenIndex) : token.text}
       </span>
     );
   }
@@ -269,7 +249,16 @@ export default function RowTextProcessing({
       const advisory = findAdvisoryTag(tokens, i);
 
       if (advisory) {
-        rendered.push(renderAdvisoryTag(advisory.tag, i));
+        const { tag, closingIndex } = advisory;
+        if (tag.key === "1XX" || tag.key === "2XX") {
+          // The highlight map uses the suffix index, even inside parentheses.
+          const suffixIndex = tokens.findIndex((token, index) =>
+            index >= i && index <= closingIndex && token.text === tag.key
+          );
+          rendered.push(renderCourseToken(tokens[suffixIndex], suffixIndex, tokens, highlightMap, department, tag));
+        } else {
+          rendered.push(renderAdvisoryTag(tag, i));
+        }
         i = advisory.closingIndex;
         continue;
       }
