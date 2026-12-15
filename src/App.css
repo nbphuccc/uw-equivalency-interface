@@ -1,3 +1,10 @@
+.app-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+}
+
 .college-tools {
   display: grid;
   grid-template-columns: max-content 420px;
@@ -80,4 +87,31 @@
   position: absolute;
   top: calc(100% + 2px);
   color: #991b1b;
+}
+
+@media (max-width: 650px) {
+  .app-container {
+    padding: 12px;
+  }
+
+  .college-tools {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .college-tools .college-selector-label {
+    justify-self: start;
+    margin-top: 0;
+    color: var(--text-h);
+  }
+
+  .college-tools .college-select-wrapper,
+  .college-tools .import-controls {
+    width: 100%;
+  }
+
+  .college-tools .import-controls {
+    grid-column: 1;
+  }
 }

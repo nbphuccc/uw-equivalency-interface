@@ -252,3 +252,15 @@ button.planner-remove-button {
 button.planner-remove-button:hover {
   background-color: #475569;
 }
+
+@media (max-width: 650px) {
+  .planner-content .department {
+    overflow-x: auto;
+  }
+
+  .results-header,
+  .results-row {
+    min-width: 680px;
+    gap: 12px;
+  }
+}

@@ -98,7 +98,7 @@ function App() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
+    <div className="app-container">
       <h1>UW Equivalency Interface</h1>
 
       {/* School Dropdown */}
