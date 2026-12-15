@@ -2,10 +2,11 @@ import "./ImportPlannerButton.css";
 import { loadPdfFile } from "../utils/loadPdfFile";
 import {searchExactCcCourses} from "../db/queries";
 import type { PDFDocumentProxy, TextItem} from "pdfjs-dist/types/src/display/api";
-import type { Equivalency, ImportedPlannerRow, PositionedText, TextLine, PlannerMetadata } from "../types/type";
-import { useEffect } from "react";
+import type { AdvisoryTooltipHandlers, Equivalency, ImportedPlannerRow, PositionedText, TextLine, PlannerMetadata } from "../types/type";
+import { useCallback, useEffect, useRef } from "react";
 
 type Props = {
+  tooltipHandlers: AdvisoryTooltipHandlers;
   disabled: boolean;
   planner: Equivalency[];
   onPlannerImported: (courses: Equivalency[]) => void;
@@ -16,8 +17,19 @@ type Props = {
   selectedFile: File | null;
 };
 
-export default function ImportPlannerButton({ disabled, planner, onPlannerImported, onProcessingChange, onError, onSuccess, onOpenFilePicker, selectedFile }: Props) {
+export default function ImportPlannerButton({ tooltipHandlers: { showMessage, handleTagMove, hideTooltip }, disabled, planner, onPlannerImported, onProcessingChange, onError, onSuccess, onOpenFilePicker, selectedFile }: Props) {
   
+  const hoverTimer = useRef<number | undefined>(undefined);
+
+  const cancelHint = useCallback(() => {
+    if (hoverTimer.current === undefined) return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = undefined;
+    hideTooltip();
+  }, [hideTooltip]);
+
+  useEffect(() => cancelHint, [disabled, cancelHint]);
+
   async function extractPlannerMetadata(pdf: PDFDocumentProxy): Promise<ImportedPlannerRow[] | null> {
   const result = await pdf.getMetadata();
   const rawMetadata =
@@ -354,12 +366,25 @@ async function extractPlannerRows(
 }
 
   return (
-    <div className="import-planner-control">
+    <div
+      className="import-planner-control"
+      onMouseEnter={event => {
+        handleTagMove(event.clientX, event.clientY);
+        hoverTimer.current = window.setTimeout(() => {
+          showMessage("Upload a Planner PDF previously exported by this app.");
+        }, 1000);
+      }}
+      onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
+      onMouseLeave={cancelHint}
+    >
       <button
         type="button"
         className="import-planner-button"
         disabled={disabled}
-        onClick={onOpenFilePicker}
+        onClick={() => {
+          cancelHint();
+          onOpenFilePicker();
+        }}
       >
         Import Planner
       </button>

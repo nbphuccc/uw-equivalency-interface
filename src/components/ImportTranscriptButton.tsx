@@ -98,14 +98,14 @@ export default function ImportTranscriptButton({
     <div
       className={selectedCollege ? undefined : "transcript-college-required"}
       onMouseEnter={event => {
-        if (selectedCollege) return;
         handleTagMove(event.clientX, event.clientY);
         hoverTimer.current = window.setTimeout(() => {
-          showMessage("Select a college first to import your transcript");
+          const hint = "Upload your unofficial transcript to import courses into the Planner. Your transcript is processed locally in your browser and is never sent to a server.";
+          showMessage(selectedCollege ? hint : `Select a college first to import your transcript. ${hint}`);
         }, 1000);
       }}
       onMouseMove={event => {
-        if (!selectedCollege) handleTagMove(event.clientX, event.clientY);
+        handleTagMove(event.clientX, event.clientY);
       }}
       onMouseLeave={cancelHint}
     >
@@ -113,7 +113,10 @@ export default function ImportTranscriptButton({
         type="button"
         className="import-transcript-button"
         disabled={disabled}
-        onClick={onOpenFilePicker}
+        onClick={() => {
+          cancelHint();
+          onOpenFilePicker();
+        }}
       >
         Import Transcript
       </button>

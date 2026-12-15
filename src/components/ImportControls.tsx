@@ -103,6 +103,7 @@ export default function ImportControls({
         />
 
         <ImportPlannerButton
+          tooltipHandlers={tooltipHandlers}
           disabled={isProcessing}
           planner={planner}
           onPlannerImported={onPlannerImported}
