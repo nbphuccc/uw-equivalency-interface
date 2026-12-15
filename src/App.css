@@ -214,3 +214,77 @@
   width: 420px;
   margin: 0;
 }
+.course-search-panel {
+  box-sizing: border-box;
+  width: min(100%, 720px);
+  display: grid;
+  grid-template-rows: auto repeat(2, 1fr);
+  gap: 10px;
+  margin: 0 auto 16px;
+  padding: 16px;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  background: #1e293b;
+}
+
+.course-search-panel .course-search,
+.course-search-panel .active-course-toggle {
+  margin-bottom: 0;
+}
+
+.search-filter-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background: #fee2e2;
+}
+
+.search-filter-card[data-active="true"] {
+  background: #dcfce7;
+}
+
+.search-filter-card .active-course-toggle-text {
+  color: #1f2937;
+}
+
+.search-filter-card .transcript-course-date,
+.search-filter-card .active-course-toggle {
+  position: static;
+}
+
+.search-filter-card .filter-help-badge {
+  top: 4px;
+  left: 4px;
+}
+
+.search-date-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-date-row .transcript-course-date {
+  justify-content: center;
+  align-items: center;
+}
+
+.search-date-row .transcript-year-field {
+  position: relative;
+  grid-template-rows: auto;
+}
+
+.search-filter-optional {
+  color: #475569;
+  font-size: 0.875rem;
+  line-height: 36px;
+}
+
+.search-date-row .transcript-course-error {
+  position: absolute;
+  top: calc(100% + 2px);
+  color: #991b1b;
+}

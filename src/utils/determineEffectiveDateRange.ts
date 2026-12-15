@@ -1,5 +1,12 @@
 import type { Quarter } from "../types/type";
 
+export type QuarterYear = { quarter?: string; year?: number };
+
+export function matchesQuarterYear(effectiveDate: string, { quarter, year }: QuarterYear): boolean {
+  const date = effectiveDate?.trim();
+  return !quarter || year === undefined || !date || matchesEffectiveDate(quarter as Quarter, year, date);
+}
+
 const quarterOrder: Record<Quarter, number> = {
   WIN: 0,
   SPR: 1,

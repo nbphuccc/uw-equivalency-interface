@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect } from "react";
 import type { AdvisoryTooltipHandlers } from "../types/type";
 import "./CurrentCourseToggler.css";
 
@@ -13,28 +13,30 @@ export default function CurrentCourseToggler({
   showActiveOnly,
   setShowActiveOnly,
 }: Props) {
-  const hoverTimer = useRef<number | undefined>(undefined);
-  const cancelHint = useCallback(() => {
-    if (hoverTimer.current === undefined) return;
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = undefined;
-    hideTooltip();
-  }, [hideTooltip]);
+  useEffect(() => hideTooltip, [hideTooltip]);
 
-  useEffect(() => cancelHint, [cancelHint]);
+  function showToggleHint(x: number, y: number) {
+    handleTagMove(x, y);
+    showMessage("Show only the courses currently offered at this institution. Toggle this off to see past versions of the searched courses. Toggle this on will clear the Quarter and Year fields.");
+  }
 
   return (
-    <div
-      className="active-course-toggle"
-      onMouseEnter={event => {
-        handleTagMove(event.clientX, event.clientY);
-        hoverTimer.current = window.setTimeout(() => {
-          showMessage("Show only the courses currently offered at this institution. Toggle this off to see past versions of the searched courses");
-        }, 1000);
-      }}
-      onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
-      onMouseLeave={cancelHint}
-    >
+    <div className="active-course-toggle">
+      <button
+        type="button"
+        className="filter-help-badge"
+        aria-label="Help with Active Courses Only"
+        onMouseEnter={event => showToggleHint(event.clientX, event.clientY)}
+        onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
+        onMouseLeave={hideTooltip}
+        onFocus={event => {
+          const { left, bottom } = event.currentTarget.getBoundingClientRect();
+          showToggleHint(left, bottom);
+        }}
+        onBlur={hideTooltip}
+      >
+        ?
+      </button>
       <span className="active-course-toggle-text">
         Active Courses Only
       </span>

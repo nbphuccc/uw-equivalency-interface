@@ -11,6 +11,8 @@ import AdvisoryTooltip from "./components/AdvisoryTooltip";
 import ImportControls from "./components/ImportControls";
 import "./App.css";
 import TranscriptImportModal from "./components/TranscriptImportModal";
+import QuarterYearFilter from "./components/QuarterYearFilter";
+import { matchesQuarterYear, type QuarterYear } from "./utils/determineEffectiveDateRange";
 
 function App() {
   const [selectedLabel, setSelectedLabel] = useState("");
@@ -31,6 +33,11 @@ function App() {
   }, [searchResult]);
   const [loading, setLoading] = useState(false);
   const [showActiveOnly, setShowActiveOnly] = useState(true);
+  const [searchDate, setSearchDate] = useState<QuarterYear>({});
+  const dateFilterActive = Boolean(searchDate.quarter) && searchDate.year !== undefined;
+  const displayedRows = dateFilterActive
+    ? searchResult.rows.filter(row => matchesQuarterYear(row.effective_date, searchDate))
+    : searchResult.rows;
   const [isUWSearch, setIsUwSearch] = useState(false);
   const [planner, setPlanner] = useState<Equivalency[]>([]);
 
@@ -50,13 +57,13 @@ function App() {
     if (!college || !course) return;
 
     const request = ++latestSearch.current;
+    setIsUwSearch(isUw);
     setLoading(true);
     try {
       const query = isUw ? searchUwCourses : searchCcCourses;
       const rows = await query(college, course, activeOnly);
       if (request !== latestSearch.current) return;
       setSearchResult({ rows, fromPlanner });
-      setIsUwSearch(isUw);
     } finally {
       if (request === latestSearch.current) setLoading(false);
     }
@@ -68,6 +75,7 @@ function App() {
     searchCourses(true, course, activeOnly, college);
 
   const handleToggleCourse = async (checked: boolean) => {
+    if (checked) setSearchDate({});
     setShowActiveOnly(checked);
 
     if (isUWSearch) {
@@ -111,22 +119,41 @@ function App() {
         />
       </div>
 
-      {/* Search Input */}
-      <SearchInput
-        selectedCollege={selectedCollege}
-        tooltipHandlers={tooltipHandlers}
-        query={searchCourse}
-        onChange={(value) => setSearchCourse(value)}
-        onSearchCc={handleSearchByCcCourse}
-        onSearchUw={handleSearchByUwCourse}
-        showActiveOnly={showActiveOnly}
-      />
+      <section className="course-search-panel" aria-label="Course search">
+        <SearchInput
+          selectedCollege={selectedCollege}
+          tooltipHandlers={tooltipHandlers}
+          query={searchCourse}
+          onChange={(value) => setSearchCourse(value)}
+          onSearchCc={handleSearchByCcCourse}
+          onSearchUw={handleSearchByUwCourse}
+          showActiveOnly={showActiveOnly}
+        />
 
-      <CurrentCourseToggler
-        tooltipHandlers={tooltipHandlers}
-        setShowActiveOnly={handleToggleCourse}
-        showActiveOnly={showActiveOnly}
-      />
+        <div className="search-filter-card search-date-row" data-active={dateFilterActive} role="group" aria-label="Optional quarter and year">
+          <QuarterYearFilter
+            extraHint="Using this will turn off the Active Courses Only toggler"
+            key={String(showActiveOnly)}
+            {...searchDate}
+            tooltipHandlers={tooltipHandlers}
+            onChange={date => {
+              if (showActiveOnly && date.quarter && date.year !== undefined) {
+                void handleToggleCourse(false);
+              }
+              setSearchDate(date);
+            }}
+          />
+          <span className="search-filter-optional">(optional)</span>
+        </div>
+
+        <div className="search-filter-card" data-active={showActiveOnly}>
+          <CurrentCourseToggler
+            tooltipHandlers={tooltipHandlers}
+            setShowActiveOnly={handleToggleCourse}
+            showActiveOnly={showActiveOnly}
+          />
+        </div>
+      </section>
 
       {/* Loading */}
       {loading && <p>Loading...</p>}
@@ -149,7 +176,7 @@ function App() {
       <div className="results-section" ref={resultsSection}>
         <ResultsTable
           showActiveOnly={showActiveOnly}
-          results={searchResult.rows}
+          results={displayedRows}
           setSearchCourse={setSearchCourse}
           onSearchCc={handleSearchByCcCourse}
           onSearchUw={handleSearchByUwCourse}

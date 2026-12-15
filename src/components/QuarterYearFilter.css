@@ -1,0 +1,99 @@
+.transcript-year-field {
+  display: grid;
+  grid-template-rows: auto 16px;
+  row-gap: 2px;
+  text-align: start;
+}
+
+.transcript-year-field .transcript-course-error {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.transcript-course-quarter,
+.transcript-course-year {
+  box-sizing: border-box;
+  color: #111827;
+  background-color: #fff;
+  height: 36px;
+  padding: 6px 8px;
+}
+
+.transcript-course-year::placeholder {
+  color: #374151;
+  opacity: 1;
+}
+
+.transcript-course-date {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-help-badge {
+  position: absolute;
+  top: -12px;
+  left: -6px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #70568e;
+  border-radius: 50%;
+  background: white;
+  color: #493568;
+  font: 600 12px/1 sans-serif;
+  cursor: help;
+}
+
+.transcript-course-date .transcript-date-clear {
+  align-self: flex-start;
+  height: 36px;
+  padding: 0 12px;
+  font-weight: 600;
+  transition: background-color 120ms, border-color 120ms;
+}
+
+.transcript-date-clear:enabled {
+  background: #f5f3ff;
+  border-color: #a89bc9;
+  color: #483369;
+}
+
+.transcript-date-clear:enabled:hover {
+  background: #e8e1f5;
+  border-color: #70568e;
+}
+
+.transcript-date-clear:focus-visible {
+  outline: 2px solid #70568e;
+  outline-offset: 2px;
+}
+
+.transcript-course-quarter {
+  width: 160px;
+}
+
+.transcript-course-year {
+  width: 120px;
+}
+
+.transcript-course-date {
+  color-scheme: light;
+}
+
+.transcript-year-field .transcript-course-error {
+  color: #b91c1c;
+}
+
+.transcript-date-clear {
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.transcript-date-clear:disabled {
+  color: #596270;
+  background: #f3f4f6;
+  cursor: not-allowed;
+}

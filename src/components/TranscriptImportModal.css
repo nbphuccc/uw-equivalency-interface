@@ -178,18 +178,6 @@
   color: #b91c1c;
 }
 
-.transcript-year-field {
-  display: grid;
-  grid-template-rows: auto 16px;
-  row-gap: 2px;
-  text-align: start;
-}
-
-.transcript-year-field .transcript-course-error {
-  font-size: 12px;
-  line-height: 16px;
-}
-
 .transcript-course-success {
   color: #15803d;
 }
@@ -206,14 +194,6 @@
 
 .transcript-course-name {
   font-weight: 500;
-}
-
-.transcript-course-quarter,
-.transcript-course-year {
-  box-sizing: border-box;
-  color: var(--text-h);
-  height: 36px;
-  padding: 6px 8px;
 }
 
 .transcript-course-copy-date {
@@ -299,14 +279,6 @@
   color: #666;
 }
 
-.transcript-course-date {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.transcript-quarter-help,
 .results-planner-help {
   position: absolute;
   top: -12px;
@@ -320,38 +292,6 @@
   color: #493568;
   font: 600 12px/1 sans-serif;
   cursor: help;
-}
-
-.transcript-course-date .transcript-date-clear {
-  align-self: flex-start;
-  height: 36px;
-  padding: 0 12px;
-  font-weight: 600;
-  transition: background-color 120ms, border-color 120ms;
-}
-
-.transcript-date-clear:enabled {
-  background: #f5f3ff;
-  border-color: #a89bc9;
-  color: #483369;
-}
-
-.transcript-date-clear:enabled:hover {
-  background: #e8e1f5;
-  border-color: #70568e;
-}
-
-.transcript-date-clear:focus-visible {
-  outline: 2px solid #70568e;
-  outline-offset: 2px;
-}
-
-.transcript-course-quarter {
-  width: 160px;
-}
-
-.transcript-course-year {
-  width: 120px;
 }
 
 .transcript-candidates {
