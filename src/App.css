@@ -115,3 +115,20 @@
     grid-column: 1;
   }
 }
+.dashboard {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-h);
+  font-size: 0.875rem;
+}
+
+.dashboard select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}

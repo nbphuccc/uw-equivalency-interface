@@ -40,7 +40,7 @@ export default function ImportTranscriptButton({
     hideTooltip();
   }, [hideTooltip]);
 
-  useEffect(() => cancelHint, [selectedCollege, cancelHint]);
+  useEffect(() => cancelHint, [disabled, cancelHint]);
 
   async function handleTranscriptFileSelected(
     file: File
@@ -100,8 +100,7 @@ export default function ImportTranscriptButton({
       onMouseEnter={event => {
         handleTagMove(event.clientX, event.clientY);
         hoverTimer.current = window.setTimeout(() => {
-          const hint = t("transcriptImport.hint");
-          showMessage(selectedCollege ? hint : t("transcriptImport.collegeRequired", { hint }));
+          showMessage(t(disabled ? "transcriptImport.collegeRequired" : "transcriptImport.hint"));
         }, 1000);
       }}
       onMouseMove={event => {

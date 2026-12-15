@@ -1,0 +1,129 @@
+{
+  "dashboard": {
+    "language": "Ngôn ngữ",
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
+  "common": {
+    "choosePdf": "Chọn tệp PDF.",
+    "pdfSizeLimit": "Tệp PDF không được vượt quá 10 MB.",
+    "importTranscript": "Nhập bảng điểm",
+    "course": "Môn học",
+    "uwEquivalent": "Môn tương đương tại UW",
+    "uwReq": "Yêu cầu UW",
+    "effectiveDate": "Ngày bắt đầu hiệu lực",
+    "currentVersion": "Lớp hiện hành",
+    "foreignLanguage": "Ngoại ngữ",
+    "quarter": "Học kỳ",
+    "year": "Năm",
+    "planner": "Bảng kế hoạch",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "clear": "Xóa"
+  },
+  "app": {
+    "title": "Chuyển đổi tín chỉ qua UW",
+    "optional": "(không bắt buộc)",
+    "loading": "Đang tải...",
+    "courseSearch": "Tra cứu môn học",
+    "optionalQuarterAndYear": "Học kỳ và năm (không bắt buộc)"
+  },
+  "college": {
+    "selectCollege": "Chọn trường",
+    "placeholder": "Chọn một trường",
+    "reopen": "Mở lại công cụ nhập bảng điểm của {{college}}, còn {{count}} môn đang chờ xử lý",
+    "logo": "Logo của {{college}}",
+    "pending_one": "{{count}} môn đang chờ xử lý...",
+    "pending_other": "{{count}} môn đang chờ xử lý..."
+  },
+  "activeCourses": {
+    "label": "Chỉ hiện lớp hiện hành",
+    "hint": "Chỉ hiển thị các môn học hiện đang được giảng dạy tại trường này. Tắt tùy chọn này để xem các phiên bản cũ của môn học đang tra cứu. Bật tùy chọn này sẽ xóa thông tin trong khung Học kỳ và Năm.",
+    "help": "Hướng dẫn tùy chọn Chỉ hiện môn đang được giảng dạy"
+  },
+  "imports": {
+    "reading": "Đang đọc PDF bảng kế hoạch..."
+  },
+  "plannerImport": {
+    "importPlanner": "Nhập bảng kế hoạch",
+    "imported_one": "Đã nhập {{count}} môn vào bảng kế hoạch.",
+    "imported_other": "Đã nhập {{count}} môn vào bảng kế hoạch.",
+    "noCourses": "Không tìm thấy môn học nào trong PDF bảng kế hoạch này.",
+    "noMatches": "Không tìm thấy các môn học trong cơ sở dữ liệu.",
+    "failed": "Không thể nhập PDF bảng kế hoạch.",
+    "hint": "Đăng tải PDF bảng kế hoạch đã được xuất từ ứng dụng này."
+  },
+  "transcriptImport": {
+    "collegeRequired": "Hãy chọn trường trước khi nhập bảng điểm.",
+    "found_one": "Tìm thấy {{count}} môn trong bảng điểm.",
+    "found_other": "Tìm thấy {{count}} môn trong bảng điểm.",
+    "noCourses": "Không tìm thấy môn học nào trong PDF bảng điểm này.",
+    "failed": "Không thể nhập PDF bảng điểm.",
+    "hint": "Đăng tải bảng điểm của bạn để nhập các môn học vào bảng kế hoạch. Bảng điểm được xử lý ngay trong trình duyệt của bạn và không bao giờ được gửi đến máy chủ khác."
+  },
+  "planner": {
+    "remove": "Xóa",
+    "removeFromPlanner": "Xóa khỏi bảng kế hoạch",
+    "count": "Bảng kế hoạch ({{count}})",
+    "removeCourse": "Xóa {{course}} khỏi bảng kế hoạch",
+    "emptyTitle": "Bảng kế hoạch (Trống)",
+    "addCourse": "Thêm {{course}} vào bảng kế hoạch",
+    "empty": "Chưa có môn học nào trong bảng kế hoạch."
+  },
+  "plannerExport": {
+    "exportToPdf": "Xuất PDF",
+    "title": "Kế hoạch chuyển tiếp vào UW",
+    "filename": "planner.pdf"
+  },
+  "dateFilter": {
+    "autumn": "Thu",
+    "winter": "Đông",
+    "spring": "Xuân",
+    "summer": "Hè",
+    "invalidYear": "Năm không hợp lệ",
+    "clearQuarterAndYear": "Xóa",
+    "searchHint": "Sử dụng tình năng này sẽ tắt tùy chọn Chỉ hiện lớp hiện hành",
+    "help": "Hướng dẫn chọn học kỳ",
+    "hint": "Nhập học kỳ lúc bạn học môn này. Chỉ những phiên bản của môn học được giảng dạy trong học kỳ đó mới được hiển thị bên dưới."
+  },
+  "results": {
+    "title": "Kết quả tra cứu",
+    "plannerHelp": "Hướng dẫn sử dụng bảng kế hoạch",
+    "plannerHint": "Thêm môn học vào bảng kế hoạch rồi xuất PDF để lưu thông tin của các môn này. Sau đó, bạn có thể nhập lại PDF vào bảng kế hoạch bằng nút Nhập bảng kế hoạch."
+  },
+  "advisory": {
+    "searchHint": "Nhấp để tra cứu môn học này",
+    "furtherStudy": "Lớp tiếp theo",
+    "lc": "LC",
+    "numericEquivalent": "Chuyển điểm",
+    "genericCredits": "{{code}} là tín chỉ \"thường\" và KHÔNG ĐƯỢC công nhận tương đương trực tiếp với bất kỳ môn học cụ thể nào ở UW."
+  },
+  "search": {
+    "searchCcCourse": "Tra cứu môn tại cao đẳng",
+    "searchUwCourse": "Tra cứu môn tại UW",
+    "enterCourseName": "Nhập tên môn học...",
+    "collegeRequired": "Hãy chọn trường trước khi tra cứu môn học này"
+  },
+  "candidates": {
+    "chooseAnEquivalency": "Chọn một mục tương đương",
+    "noCandidatesFound": "Không tìm thấy mục tương đương nào.",
+    "equivalent": "Môn tương đương tại UW: {{value}}",
+    "requirement": "Yêu cầu tại UW: {{value}}",
+    "effectiveDate": "Ngày bắt đầu hiệu lực: {{value}}"
+  },
+  "sidebar": {
+    "transcriptCourses": "Môn học",
+    "candidateSelected": "Môn đã chọn"
+  },
+  "transcript": {
+    "backToImporter": "Quay lại",
+    "importAnyway": "Tiếp tục",
+    "noTranscriptCoursesPending": "Không còn môn nào trong bảng điểm đang chờ xử lý.",
+    "importToPlanner": "Nhập vào bảng kế hoạch",
+    "closeTranscriptImport": "Đóng",
+    "position": "Môn {{position}} / {{total}}",
+    "success_one": "Đã nhập thành công {{count}} môn vào bảng kế hoạch.",
+    "success_other": "Đã nhập thành công {{count}} môn vào bảng kế hoạch.",
+    "missingTitle": "Các môn chưa được xử lý"
+  }
+}

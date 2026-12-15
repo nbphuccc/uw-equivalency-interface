@@ -1,4 +1,9 @@
 {
+  "dashboard": {
+    "language": "Language",
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
   "common": {
     "choosePdf": "Choose a PDF file.",
     "pdfSizeLimit": "The PDF must be 10 MB or smaller.",
@@ -49,7 +54,7 @@
     "hint": "Upload a Planner PDF previously exported by this app."
   },
   "transcriptImport": {
-    "collegeRequired": "Select a college first to import your transcript. {{hint}}",
+    "collegeRequired": "Select a college first to import your transcript.",
     "found_one": "Found {{count}} course in the transcript.",
     "found_other": "Found {{count}} courses in the transcript.",
     "noCourses": "No courses were found in this transcript PDF.",
@@ -91,7 +96,7 @@
     "furtherStudy": "Further study",
     "lc": "LC",
     "numericEquivalent": "Numeric equivalent",
-    "genericCredits": "{{code}} credits are generic credits and DO NOT transfer directly into any course"
+    "genericCredits": "{{code}} credits are generic credits and DO NOT transfer directly into any course at UW"
   },
   "search": {
     "searchCcCourse": "Search CC Course",

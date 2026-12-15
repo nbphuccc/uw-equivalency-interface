@@ -105,6 +105,17 @@ function App() {
 
   return (
     <div className="app-container">
+      <header className="dashboard">
+        <label htmlFor="dashboard-language">{t("dashboard.language")}</label>
+        <select
+          id="dashboard-language"
+          value={i18n.resolvedLanguage}
+          onChange={event => void i18n.changeLanguage(event.target.value)}
+        >
+          <option value="en" lang="en">{t("dashboard.english")}</option>
+          <option value="vi" lang="vi">{t("dashboard.vietnamese")}</option>
+        </select>
+      </header>
       <h1>{t("app.title")}</h1>
 
       {/* School Dropdown */}
