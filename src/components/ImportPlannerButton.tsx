@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import "./ImportPlannerButton.css";
 import { loadPdfFile } from "../utils/loadPdfFile";
 import {searchExactCcCourses} from "../db/queries";
@@ -18,6 +19,7 @@ type Props = {
 };
 
 export default function ImportPlannerButton({ tooltipHandlers: { showMessage, handleTagMove, hideTooltip }, disabled, planner, onPlannerImported, onProcessingChange, onError, onSuccess, onOpenFilePicker, selectedFile }: Props) {
+  const { t, i18n } = useTranslation();
   
   const hoverTimer = useRef<number | undefined>(undefined);
 
@@ -83,7 +85,7 @@ export default function ImportPlannerButton({ tooltipHandlers: { showMessage, ha
 
     if (importedRows.length === 0) {
       throw new Error(
-        "No courses were found in this planner PDF."
+        t("plannerImport.noCourses")
       );
     }
 
@@ -101,7 +103,7 @@ export default function ImportPlannerButton({ tooltipHandlers: { showMessage, ha
 
     if (matches.length === 0) {
       throw new Error(
-        "The courses could not be found in the database."
+        t("plannerImport.noMatches")
       );
     }
 
@@ -120,9 +122,7 @@ export default function ImportPlannerButton({ tooltipHandlers: { showMessage, ha
       updatedPlanner.length - planner.length;
 
     onSuccess(
-      `Imported ${importedCount} ${
-        importedCount === 1 ? "course" : "courses"
-      } to the planner.`
+      t("plannerImport.imported", { count: importedCount })
     );
   } catch (error) {
     console.error(error);
@@ -130,7 +130,7 @@ export default function ImportPlannerButton({ tooltipHandlers: { showMessage, ha
     onError(
       error instanceof Error
         ? error.message
-        : "The planner PDF could not be imported."
+        : t("plannerImport.failed")
     );
   } finally {
     onProcessingChange(false);
@@ -190,6 +190,8 @@ function groupTextIntoLines(
 async function extractPlannerRows(
   pdf: PDFDocumentProxy
 ): Promise<ImportedPlannerRow[]> {
+  // Older exports without metadata use English column headers.
+  const legacyHeader = i18n.getFixedT("en");
   const rows: ImportedPlannerRow[] = [];
 
   let currentCollege = "";
@@ -232,24 +234,24 @@ async function extractPlannerRows(
         .replace(/\s+/g, " ")
         .trim();
 
-      if (lineText === "UW Transfer Planner") {
+      if (lineText === legacyHeader("plannerExport.title")) {
         continue;
       }
 
       const courseHeader = line.items.find(
-        (item) => item.text === "Course"
+        (item) => item.text === legacyHeader("common.course")
       );
 
       const uwEquivalentHeader = line.items.find(
-        (item) => item.text === "UW Equivalent"
+        (item) => item.text === legacyHeader("common.uwEquivalent")
       );
 
       const uwReqHeader = line.items.find(
-        (item) => item.text === "UW Req"
+        (item) => item.text === legacyHeader("common.uwReq")
       );
 
       const effectiveDateHeader = line.items.find(
-        (item) => item.text === "Effective Date"
+        (item) => item.text === legacyHeader("common.effectiveDate")
       );
 
       const isHeader =
@@ -371,7 +373,7 @@ async function extractPlannerRows(
       onMouseEnter={event => {
         handleTagMove(event.clientX, event.clientY);
         hoverTimer.current = window.setTimeout(() => {
-          showMessage("Upload a Planner PDF previously exported by this app.");
+          showMessage(t("plannerImport.hint"));
         }, 1000);
       }}
       onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
@@ -386,7 +388,7 @@ async function extractPlannerRows(
           onOpenFilePicker();
         }}
       >
-        Import Planner
+        {t("plannerImport.importPlanner")}
       </button>
 
     </div>

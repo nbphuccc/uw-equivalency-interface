@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import "./PlannerExporter.css";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export default function PlannerExporter({ planner }: Props) {
+  const { t } = useTranslation();
   const handleExport = () => {
   const pdf = new jsPDF({
     orientation: "landscape",
@@ -18,7 +20,7 @@ export default function PlannerExporter({ planner }: Props) {
 
   pdf.setFontSize(18);
   pdf.setFont("helvetica", "bold");
-  pdf.text("UW Transfer Planner", 14, 15);
+  pdf.text(t("plannerExport.title"), 14, 15);
 
   const groupedByCollege = groupByCommunityCollege(planner);
 
@@ -42,10 +44,10 @@ export default function PlannerExporter({ planner }: Props) {
         startY: currentY + 4,
 
         head: [[
-          "Course",
-          "UW Equivalent",
-          "UW Req",
-          "Effective Date",
+          t("common.course"),
+          t("common.uwEquivalent"),
+          t("common.uwReq"),
+          t("common.effectiveDate"),
         ]],
 
         body: rows.map((row) => [
@@ -113,7 +115,7 @@ export default function PlannerExporter({ planner }: Props) {
     encodeURIComponent(JSON.stringify(metadata))
   );
 
-  pdf.save("planner.pdf");
+  pdf.save(t("plannerExport.filename"));
 };
 
   return (
@@ -123,7 +125,7 @@ export default function PlannerExporter({ planner }: Props) {
       disabled={planner.length === 0}
       onClick={handleExport}
     >
-      Export to PDF
+      {t("plannerExport.exportToPdf")}
     </button>
   );
 }

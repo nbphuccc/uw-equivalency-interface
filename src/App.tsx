@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import SearchInput from "./components/SearchInput";
 import ResultsTable from "./components/ResultsTable";
@@ -15,6 +16,11 @@ import QuarterYearFilter from "./components/QuarterYearFilter";
 import { matchesQuarterYear, type QuarterYear } from "./utils/determineEffectiveDateRange";
 
 function App() {
+  const { t, i18n } = useTranslation();
+  useEffect(() => {
+    document.title = t("app.title");
+    document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language;
+  }, [t, i18n]);
   const [selectedLabel, setSelectedLabel] = useState("");
   const [selectedCollege, setSelectedCollege] = useState("");
   const [searchCourse, setSearchCourse] = useState("");
@@ -99,7 +105,7 @@ function App() {
 
   return (
     <div className="app-container">
-      <h1>UW Equivalency Interface</h1>
+      <h1>{t("app.title")}</h1>
 
       {/* School Dropdown */}
       <div className="college-tools">
@@ -119,7 +125,7 @@ function App() {
         />
       </div>
 
-      <section className="course-search-panel" aria-label="Course search">
+      <section className="course-search-panel" aria-label={t("app.courseSearch")}>
         <SearchInput
           selectedCollege={selectedCollege}
           tooltipHandlers={tooltipHandlers}
@@ -130,9 +136,9 @@ function App() {
           showActiveOnly={showActiveOnly}
         />
 
-        <div className="search-filter-card search-date-row" data-active={dateFilterActive} role="group" aria-label="Optional quarter and year">
+        <div className="search-filter-card search-date-row" data-active={dateFilterActive} role="group" aria-label={t("app.optionalQuarterAndYear")}>
           <QuarterYearFilter
-            extraHint="Using this will turn off the Active Courses Only toggler"
+            extraHint={t("dateFilter.searchHint")}
             key={String(showActiveOnly)}
             {...searchDate}
             tooltipHandlers={tooltipHandlers}
@@ -143,7 +149,7 @@ function App() {
               setSearchDate(date);
             }}
           />
-          <span className="search-filter-optional">(optional)</span>
+          <span className="search-filter-optional">{t("app.optional")}</span>
         </div>
 
         <div className="search-filter-card" data-active={showActiveOnly}>
@@ -156,7 +162,7 @@ function App() {
       </section>
 
       {/* Loading */}
-      {loading && <p>Loading...</p>}
+      {loading && <p>{t("app.loading")}</p>}
 
       {/* Planner */}
       <div className="planner-section">

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState, useRef, type ChangeEvent } from "react";
 import ImportPlannerButton from "./ImportPlannerButton";
 import ImportTranscriptButton from "./ImportTranscriptButton";
@@ -19,6 +20,7 @@ export default function ImportControls({
   onPlannerImported,
   onTranscriptImported,
 }: Props) {
+  const { t } = useTranslation();
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -54,12 +56,12 @@ export default function ImportControls({
         file.name.toLowerCase().endsWith(".pdf");
   
       if (!isPdf) {
-        setError("Choose a PDF file.");
+        setError(t("common.choosePdf"));
         return;
       }
   
       if (file.size > MAX_FILE_SIZE) {
-        setError("The PDF must be 10 MB or smaller.");
+        setError(t("common.pdfSizeLimit"));
         return;
       }
   
@@ -127,7 +129,7 @@ export default function ImportControls({
 
       <div className="import-controls-feedback">
         {isProcessing && (
-          <p className="import-controls-status">Reading planner PDF...</p>
+          <p className="import-controls-status">{t("imports.reading")}</p>
         )}
         {error && (
           <p className="import-controls-message import-controls-error" role="alert">

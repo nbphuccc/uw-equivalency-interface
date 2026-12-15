@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef, type MouseEventHandler } from "react";
 import type { AdvisoryTooltipHandlers } from "../types/type";
 import "./SearchInput.css";
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export default function SearchInput({ selectedCollege, tooltipHandlers, query, onChange, onSearchCc, onSearchUw, showActiveOnly }: Props) {
+  const { t } = useTranslation();
   const { showMessage, handleTagMove, hideTooltip } = tooltipHandlers;
   const hoverTimer = useRef<number | undefined>(undefined);
 
@@ -29,7 +31,7 @@ export default function SearchInput({ selectedCollege, tooltipHandlers, query, o
     if (selectedCollege) return;
     handleTagMove(event.clientX, event.clientY);
     hoverTimer.current = window.setTimeout(() => {
-      showMessage("Select a college first to search this course");
+      showMessage(t("search.collegeRequired"));
     }, 1000);
   };
 
@@ -42,7 +44,7 @@ export default function SearchInput({ selectedCollege, tooltipHandlers, query, o
       <input
         className="course-search-input"
         type="text"
-        placeholder="Enter course name..."
+        placeholder={t("search.enterCourseName")}
         value={query}
         onChange={(e) => onChange(e.target.value.toUpperCase())}
       />
@@ -53,7 +55,7 @@ export default function SearchInput({ selectedCollege, tooltipHandlers, query, o
           className="cc-search-button"
           onClick={() => onSearchCc(query, showActiveOnly)}
         >
-          Search CC Course
+          {t("search.searchCcCourse")}
         </button>
       </div>
 
@@ -63,7 +65,7 @@ export default function SearchInput({ selectedCollege, tooltipHandlers, query, o
           className="uw-search-button"
           onClick={() => onSearchUw(query, showActiveOnly)}
         >
-          Search UW Course
+          {t("search.searchUwCourse")}
         </button>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import type { AdvisoryTooltipHandlers, Equivalency, ReviewCourse } from "../types/type";
 import TranscriptCourseSidebar from "./TranscriptCourseSidebar";
@@ -23,6 +24,7 @@ export default function TranscriptImportModal({
   onPlannerImported,
   onClose,
 }: Props) {
+  const { t } = useTranslation();
 
   const [courseList, setCourseList] = useState<ReviewCourse[]>(courses);
 
@@ -78,13 +80,13 @@ export default function TranscriptImportModal({
         {screen === "success" ? (
           <div className="transcript-modal-content">
             <h2 id="transcript-modal-title" role="status">
-              {selectedCandidates.length} {selectedCandidates.length === 1 ? "course" : "courses"} successfully imported to planner.
+              {t("transcript.success", { count: selectedCandidates.length })}
             </h2>
           </div>
         ) : screen === "missing" ? (
           <>
             <div className="transcript-modal-content">
-              <h2 id="transcript-modal-title">Courses without a selected candidate</h2>
+              <h2 id="transcript-modal-title">{t("transcript.missingTitle")}</h2>
               <ul className="transcript-missing-courses">
                 {missingCourses.map((course, index) => (
                   <li key={index}>{course.course}</li>
@@ -96,10 +98,10 @@ export default function TranscriptImportModal({
                 setCurrentIndex(courseList.findIndex(course => !course.selected));
                 setScreen("review");
               }}>
-                Back to Importer
+                {t("transcript.backToImporter")}
               </button>
               <button type="button" className="transcript-import-planner-button" onClick={importSelected}>
-                Import Anyway
+                {t("transcript.importAnyway")}
               </button>
             </div>
           </>
@@ -107,7 +109,7 @@ export default function TranscriptImportModal({
           <>
             <div className="transcript-modal-header">
               <h2 id="transcript-modal-title">
-                Import Transcript
+                {t("common.importTranscript")}
               </h2>
 
               <button
@@ -117,7 +119,7 @@ export default function TranscriptImportModal({
                   onSavePending(courseList);
                   onClose();
                 }}
-                aria-label="Close transcript import"
+                aria-label={t("transcript.closeTranscriptImport")}
               >
                 ×
               </button>
@@ -129,14 +131,14 @@ export default function TranscriptImportModal({
               )}
               <div className="transcript-modal-content" key={currentIndex}>
                 {courseList.length === 0 ? (
-                  <p>No transcript courses pending.</p>
+                  <p>{t("transcript.noTranscriptCoursesPending")}</p>
                 ) : (
                   <div className="transcript-course-page">
                     <div className="transcript-course-page-header">
                       <h3>{currentCourse.course}</h3>
 
                       <span className="transcript-course-counter">
-                        Course {currentIndex + 1} of {courseList.length}
+                        {t("transcript.position", { position: currentIndex + 1, total: courseList.length })}
                       </span>
                     </div>
 
@@ -164,7 +166,7 @@ export default function TranscriptImportModal({
                 onClick={() => setCurrentIndex(currentIndex - 1)}
                 disabled={currentIndex === 0}
               >
-                Prev
+                {t("common.previous")}
               </button>
 
               <button
@@ -176,7 +178,7 @@ export default function TranscriptImportModal({
                   currentIndex === courseList.length - 1
                 }
               >
-                Next
+                {t("common.next")}
               </button>
 
               <button
@@ -185,7 +187,7 @@ export default function TranscriptImportModal({
                 onClick={() => missingCourses.length ? setScreen("missing") : importSelected()}
                 disabled={courseList.length === 0}
               >
-                Import to Planner
+                {t("transcript.importToPlanner")}
               </button>
             </div>
           </>

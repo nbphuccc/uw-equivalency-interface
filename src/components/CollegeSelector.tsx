@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { colleges, getCollegeLogo } from "../utils/collegeGrouping";
 import "./CollegeSelector.css";
 
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export default function CollegeSelector({ selected, onChange, pendingCount, onOpenTranscript }: Props) {
+  const { t } = useTranslation();
   const isListedCollege = colleges.some((college) => college.name === selected);
   const selectedLogo = getCollegeLogo(selected);
 
@@ -18,7 +20,7 @@ export default function CollegeSelector({ selected, onChange, pendingCount, onOp
       className="college-selector-label"
       htmlFor="college-select"
     >
-      Select College
+      {t("college.selectCollege")}
     </label>
 
     <div className="college-select-column">
@@ -37,7 +39,7 @@ export default function CollegeSelector({ selected, onChange, pendingCount, onOp
             }
           }}
         >
-          <option value="">Choose a college</option>
+          <option value="">{t("college.placeholder")}</option>
 
           {selected && !isListedCollege && (
             <option value={selected} disabled>
@@ -62,12 +64,12 @@ export default function CollegeSelector({ selected, onChange, pendingCount, onOp
           type="button"
           className="college-transcript-button"
           onClick={onOpenTranscript}
-          aria-label={`Reopen ${selected} transcript importer, ${pendingCount} pending`}
+          aria-label={t("college.reopen", { college: selected, count: pendingCount })}
         >
-          <img className="college-selected-logo" src={selectedLogo} alt={`${selected} logo`} />
+          <img className="college-selected-logo" src={selectedLogo} alt={t("college.logo", { college: selected })} />
           {pendingCount > 0 && (
             <span className="college-transcript-pending">
-              {pendingCount} {pendingCount === 1 ? "course" : "courses"} pending...
+              {t("college.pending", { count: pendingCount })}
             </span>
           )}
         </button>
@@ -75,7 +77,7 @@ export default function CollegeSelector({ selected, onChange, pendingCount, onOp
         <img
           className="college-selected-logo"
           src={selectedLogo}
-          alt={`${selected} logo`}
+          alt={t("college.logo", { college: selected })}
         />
       ))}
 

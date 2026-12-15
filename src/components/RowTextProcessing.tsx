@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import type { Equivalency, HoveredToken, Token } from "../types/type";
@@ -5,11 +6,11 @@ import { colleges } from "../utils/collegeGrouping";
 import { isPrefix, isSingleLetter, isSuffix, tokenize } from "../utils/courseIdentification";
 
 const TAGS = [
-  { key: "Further study", label: "Further study" },
-  { key: "LC", label: "LC" },
-  { key: "numeric equivalent", label: "Numeric equivalent" },
-  { key: "1XX", label: "1XX" },
-  { key: "2XX", label: "2XX" },
+  { key: "Further study", labelKey: "advisory.furtherStudy" },
+  { key: "LC", labelKey: "advisory.lc" },
+  { key: "numeric equivalent", labelKey: "advisory.numericEquivalent" },
+  { key: "1XX", labelKey: undefined },
+  { key: "2XX", labelKey: undefined },
 ];
 
 type AdvisoryTag = (typeof TAGS)[number];
@@ -111,7 +112,7 @@ function findAdvisoryTag(
 ): AdvisoryMatch | null {
   const text = tokens[openingIndex].text;
   if (text === "1XX" || text === "2XX") {
-    return { tag: { key: text, label: text }, closingIndex: openingIndex };
+    return { tag: { key: text, labelKey: undefined }, closingIndex: openingIndex };
   }
   if (text !== "(") return null;
 
@@ -148,6 +149,7 @@ export default function RowTextProcessing({
   setSearchCourse,
   setSelectedCollege,
 }: Props) {
+  const { t } = useTranslation();
   const hintTimer = useRef<number | undefined>(undefined);
   const cancelCourseHint = useCallback(() => {
     if (hintTimer.current === undefined) return;
@@ -203,7 +205,7 @@ export default function RowTextProcessing({
         onMouseMove={(event) => handleTagMove(event.clientX, event.clientY)}
         onMouseLeave={hideTooltip}
       >
-        {tag.label}
+        {tag.labelKey ? t(tag.labelKey) : tag.key}
       </span>
     );
   }
@@ -231,7 +233,7 @@ export default function RowTextProcessing({
         onMouseEnter={event => {
           if (searchable) {
             handleTagMove(event.clientX, event.clientY);
-            hintTimer.current = window.setTimeout(() => showMessage("Click to search this course"), 1000);
+            hintTimer.current = window.setTimeout(() => showMessage(t("advisory.searchHint")), 1000);
           }
           setHoveredToken({
             position: tokenIndex,

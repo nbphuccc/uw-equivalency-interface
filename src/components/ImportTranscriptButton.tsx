@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef } from "react";
 import type { AdvisoryTooltipHandlers, ValidatedCourse } from "../types/type";
 import type { PDFDocumentProxy } from "pdfjs-dist/types/src/display/api";
@@ -29,6 +30,7 @@ export default function ImportTranscriptButton({
   selectedFile,
   selectedCollege
 }: Props) {
+  const { t } = useTranslation();
   const hoverTimer = useRef<number | undefined>(undefined);
 
   const cancelHint = useCallback(() => {
@@ -52,16 +54,14 @@ export default function ImportTranscriptButton({
 
       if (courses.length === 0) {
         throw new Error(
-          "No courses were found in this transcript PDF."
+          t("transcriptImport.noCourses")
         );
       }
 
       onTranscriptImported(courses);
 
       onSuccess(
-        `Found ${courses.length} ${
-          courses.length === 1 ? "course" : "courses"
-        } in the transcript.`
+        t("transcriptImport.found", { count: courses.length })
       );
     } catch (error) {
       console.error(error);
@@ -69,7 +69,7 @@ export default function ImportTranscriptButton({
       onError(
         error instanceof Error
           ? error.message
-          : "The transcript PDF could not be imported."
+          : t("transcriptImport.failed")
       );
     } finally {
       onProcessingChange(false);
@@ -100,8 +100,8 @@ export default function ImportTranscriptButton({
       onMouseEnter={event => {
         handleTagMove(event.clientX, event.clientY);
         hoverTimer.current = window.setTimeout(() => {
-          const hint = "Upload your unofficial transcript to import courses into the Planner. Your transcript is processed locally in your browser and is never sent to a server.";
-          showMessage(selectedCollege ? hint : `Select a college first to import your transcript. ${hint}`);
+          const hint = t("transcriptImport.hint");
+          showMessage(selectedCollege ? hint : t("transcriptImport.collegeRequired", { hint }));
         }, 1000);
       }}
       onMouseMove={event => {
@@ -118,7 +118,7 @@ export default function ImportTranscriptButton({
           onOpenFilePicker();
         }}
       >
-        Import Transcript
+        {t("common.importTranscript")}
       </button>
     </div>
   );

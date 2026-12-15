@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, useLayoutEffect, useRef } from "react";
 import type { AdvisoryTooltipHandlers, Equivalency, HoveredToken } from "../types/type";
 import RowTextProcessing from "./RowTextProcessing";
@@ -28,6 +29,7 @@ export default function Planner({
   setPlanner,
   tooltipHandlers,
 }: Props) {
+  const { t } = useTranslation();
 
     const [isExpanded, setIsExpanded] = useState(false);
     const [contentHeight, setContentHeight] = useState(0);
@@ -69,8 +71,8 @@ export default function Planner({
         <span className="planner-title">
           <img className="planner-icon" src={plannerIcon} alt="" width={24} height={24} />
           {planner.length === 0
-            ? "Planner (Empty)"
-            : `Planner (${planner.length})`}
+            ? t("planner.emptyTitle")
+            : t("planner.count", { count: planner.length })}
         </span>
 
         <span
@@ -95,7 +97,7 @@ export default function Planner({
       >
           {planner.length === 0 ? (
             <p className="planner-empty">
-              No courses have been added to the planner.
+              {t("planner.empty")}
             </p>
           ) : (
             <>
@@ -107,11 +109,11 @@ export default function Planner({
 
                   <div className="results-grid results-header">
                     <span></span>
-                    <span>Course</span>
-                    <span>UW Equivalent</span>
-                    <span>UW Req</span>
-                    <span>Effective Date</span>
-                    <span>Remove</span>
+                    <span>{t("common.course")}</span>
+                    <span>{t("common.uwEquivalent")}</span>
+                    <span>{t("common.uwReq")}</span>
+                    <span>{t("common.effectiveDate")}</span>
+                    <span>{t("planner.remove")}</span>
                   </div>
 
                   {rows.map((row, index) => (
@@ -122,14 +124,14 @@ export default function Planner({
                       <div className="results-grid tag-column">
                         {row.current_course === 1 && (
                           <div className="current-version">
-                            Current Version
+                            {t("common.currentVersion")}
                           </div>
                         )}
 
                         {(row.community_college_course?.includes("*") ||
                           row.department.includes("*")) && (
                           <div className="foreign-language">
-                            Foreign Language
+                            {t("common.foreignLanguage")}
                           </div>
                         )}
                       </div>
@@ -173,8 +175,8 @@ export default function Planner({
                           <button
                               type="button"
                               className="planner-remove-button"
-                              aria-label={`Remove ${row.community_college_course} from planner`}
-                              title="Remove from planner"
+                              aria-label={t("planner.removeCourse", { course: row.community_college_course })}
+                              title={t("planner.removeFromPlanner")}
                               onClick={() => {
                                   setPlanner((previous) =>
                                   previous.filter((item) => item.rowid !== row.rowid)

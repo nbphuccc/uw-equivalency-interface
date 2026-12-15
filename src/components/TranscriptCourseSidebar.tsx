@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef } from "react";
 import type { ReviewCourse } from "../types/type";
 
@@ -8,13 +9,14 @@ type Props = {
 };
 
 export default function TranscriptCourseSidebar({ courses, currentIndex, onNavigate }: Props) {
+  const { t } = useTranslation();
   const activeCourseButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     activeCourseButton.current?.scrollIntoView({ block: "nearest" });
   }, [currentIndex]);
 
   return (
-    <nav className="transcript-course-sidebar" aria-label="Transcript courses">
+    <nav className="transcript-course-sidebar" aria-label={t("sidebar.transcriptCourses")}>
       <ul>
         {courses.map((course, index) => (
           <li key={index}>
@@ -26,7 +28,7 @@ export default function TranscriptCourseSidebar({ courses, currentIndex, onNavig
             >
               <span>{course.course}</span>
               {course.selected && (
-                <span className="transcript-sidebar-check" role="img" aria-label="Candidate selected">✓</span>
+                <span className="transcript-sidebar-check" role="img" aria-label={t("sidebar.candidateSelected")}>✓</span>
               )}
             </button>
           </li>

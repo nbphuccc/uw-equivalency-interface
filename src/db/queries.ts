@@ -1,3 +1,4 @@
+import i18n from "../i18n";
 import { getDB } from "./loadDB";
 import type { Equivalency } from "../types/type";
 
@@ -168,7 +169,7 @@ export async function getAdvisoryDetails(
   advisor_code: string
 ) {
   if (advisor_code === "1XX" || advisor_code === "2XX") {
-    return `${advisor_code} credits are generic credits and DO NOT transfer directly into any course`;
+    return i18n.t("advisory.genericCredits", { code: advisor_code });
   }
 
   const db = await getDB();

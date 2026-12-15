@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useId, useState } from "react";
 import type { AdvisoryTooltipHandlers, Quarter } from "../types/type";
 import "./QuarterYearFilter.css";
@@ -16,6 +17,7 @@ function isValidYear(value: string, currentYear: number): boolean {
 export default function QuarterYearFilter({
   quarter, year, onChange, extraHint, tooltipHandlers: { showMessage, handleTagMove, hideTooltip },
 }: Props) {
+  const { t } = useTranslation();
   const [yearInvalid, setYearInvalid] = useState(false);
   const [yearDraft, setYearDraft] = useState<string>();
   const currentYear = new Date().getFullYear();
@@ -27,7 +29,7 @@ export default function QuarterYearFilter({
 
   function showQuarterHint(x: number, y: number) {
     handleTagMove(x, y);
-    const hint = "Enter the quarter when you took this course. Only versions of the course offered during this quarter will be shown below.";
+    const hint = t("dateFilter.hint");
     showMessage(extraHint ? `${hint} ${extraHint}` : hint);
   }
   return (
@@ -35,7 +37,7 @@ export default function QuarterYearFilter({
       <button
         type="button"
         className="filter-help-badge"
-        aria-label="Help with choosing a quarter"
+        aria-label={t("dateFilter.help")}
         onMouseEnter={event => showQuarterHint(event.clientX, event.clientY)}
         onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
         onMouseLeave={hideTooltip}
@@ -49,17 +51,17 @@ export default function QuarterYearFilter({
       </button>
       <select
         className="transcript-course-quarter"
-        aria-label="Quarter"
+        aria-label={t("common.quarter")}
         value={quarter ?? ""}
         onChange={(e) =>
           onChange({ quarter: e.target.value as Quarter, year })
         }
       >
-        <option value="" disabled hidden>Quarter</option>
-        <option value="AUT">Autumn</option>
-        <option value="WIN">Winter</option>
-        <option value="SPR">Spring</option>
-        <option value="SUM">Summer</option>
+        <option value="" disabled hidden>{t("common.quarter")}</option>
+        <option value="AUT">{t("dateFilter.autumn")}</option>
+        <option value="WIN">{t("dateFilter.winter")}</option>
+        <option value="SPR">{t("dateFilter.spring")}</option>
+        <option value="SUM">{t("dateFilter.summer")}</option>
       </select>
 
       <div className="transcript-year-field">
@@ -67,10 +69,10 @@ export default function QuarterYearFilter({
           type="text"
           inputMode="numeric"
           className="transcript-course-year"
-          aria-label="Year"
+          aria-label={t("common.year")}
           aria-invalid={showYearError}
           aria-describedby={showYearError ? yearErrorId : undefined}
-          placeholder="Year"
+          placeholder={t("common.year")}
           value={yearText}
           onChange={({ currentTarget: { value } }) => {
             setYearDraft(value);
@@ -84,14 +86,14 @@ export default function QuarterYearFilter({
         />
         {showYearError && (
           <div id={yearErrorId} className="transcript-course-error" role="alert">
-            Invalid Year
+            {t("dateFilter.invalidYear")}
           </div>
         )}
       </div>
       <button
         type="button"
         className="transcript-date-clear"
-        aria-label="Clear quarter and year"
+        aria-label={t("dateFilter.clearQuarterAndYear")}
         disabled={!quarter && yearText === ""}
         onClick={() => {
           setYearDraft(undefined);
@@ -99,7 +101,7 @@ export default function QuarterYearFilter({
           onChange({ quarter: undefined, year: undefined });
         }}
       >
-        Clear
+        {t("common.clear")}
       </button>
     </div>
   );

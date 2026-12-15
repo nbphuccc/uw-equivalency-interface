@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { AdvisoryTooltipHandlers, Equivalency, HoveredToken } from "../types/type";
 import "./ResultsTable.css";
 import plannerIcon from "../assets/planner.png";
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export default function ResultsTable({ results, showActiveOnly, planner, setSearchCourse, onSearchCc, onSearchUw, setPlanner, tooltipHandlers }: Props) {
+  const { t } = useTranslation();
   
   const [hoveredToken, setHoveredToken] = useState<HoveredToken>({position: null, row: null, column: null, department: null,});
 
@@ -25,14 +27,14 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
   function showPlannerHint(button: HTMLButtonElement) {
     const { left, bottom } = button.getBoundingClientRect();
     tooltipHandlers.handleTagMove(Math.max(0, Math.min(left, window.innerWidth - 350)), bottom);
-    tooltipHandlers.showMessage("Add courses to the Planner and export them to save these equivalencies as a PDF. You can import the PDF back into the planner later using the Import Planner button.");
+    tooltipHandlers.showMessage(t("results.plannerHint"));
   }
   
   if (results.length === 0) return null;
 
   return (
     <section className="search-results" aria-labelledby="search-results-title">
-      <h2 id="search-results-title" className="search-results-title">Search Results</h2>
+      <h2 id="search-results-title" className="search-results-title">{t("results.title")}</h2>
       {Object.entries(grouped).map(([department, rows]) => (
         <div key={department} className="department">
 
@@ -42,16 +44,16 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
           {/* Column headers */}
           <div className="results-grid results-header">
             <span></span>
-            <span>Course</span>
-            <span>UW Equivalent</span>
-            <span>UW Req</span>
-            <span>Effective Date</span>
+            <span>{t("common.course")}</span>
+            <span>{t("common.uwEquivalent")}</span>
+            <span>{t("common.uwReq")}</span>
+            <span>{t("common.effectiveDate")}</span>
             <span className="results-planner-heading">
-              <img className="planner-icon" src={plannerIcon} alt="Planner" width={24} height={24} />
+              <img className="planner-icon" src={plannerIcon} alt={t("common.planner")} width={24} height={24} />
               <button
                 type="button"
                 className="results-planner-help"
-                aria-label="Planner help"
+                aria-label={t("results.plannerHelp")}
                 onMouseEnter={event => showPlannerHint(event.currentTarget)}
                 onMouseLeave={tooltipHandlers.hideTooltip}
                 onFocus={event => showPlannerHint(event.currentTarget)}
@@ -71,13 +73,13 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
                 <div className="results-grid tag-column">
                   {row.current_course === 1 && (
                     <div className="current-version">
-                      Current Version
+                      {t("common.currentVersion")}
                     </div>
                   )}
 
                   {(row.community_college_course?.includes("*") || department.includes("*")) && (
                     <div className="foreign-language">
-                      Foreign Language
+                      {t("common.foreignLanguage")}
                     </div>
                   )}
                 </div>
@@ -119,8 +121,8 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
                     className="results-planner-action"
                     data-action={inPlanner ? "remove" : "add"}
                     aria-label={inPlanner
-                      ? `Remove ${row.community_college_course} from planner`
-                      : `Add ${row.community_college_course} to planner`}
+                      ? t("planner.removeCourse", { course: row.community_college_course })
+                      : t("planner.addCourse", { course: row.community_college_course })}
                     onClick={() => setPlanner(current =>
                       current.some(item => item.rowid === row.rowid)
                         ? current.filter(item => item.rowid !== row.rowid)

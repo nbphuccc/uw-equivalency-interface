@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import type { AdvisoryTooltipHandlers } from "../types/type";
 import "./CurrentCourseToggler.css";
@@ -13,11 +14,12 @@ export default function CurrentCourseToggler({
   showActiveOnly,
   setShowActiveOnly,
 }: Props) {
+  const { t } = useTranslation();
   useEffect(() => hideTooltip, [hideTooltip]);
 
   function showToggleHint(x: number, y: number) {
     handleTagMove(x, y);
-    showMessage("Show only the courses currently offered at this institution. Toggle this off to see past versions of the searched courses. Toggle this on will clear the Quarter and Year fields.");
+    showMessage(t("activeCourses.hint"));
   }
 
   return (
@@ -25,7 +27,7 @@ export default function CurrentCourseToggler({
       <button
         type="button"
         className="filter-help-badge"
-        aria-label="Help with Active Courses Only"
+        aria-label={t("activeCourses.help")}
         onMouseEnter={event => showToggleHint(event.clientX, event.clientY)}
         onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
         onMouseLeave={hideTooltip}
@@ -38,7 +40,7 @@ export default function CurrentCourseToggler({
         ?
       </button>
       <span className="active-course-toggle-text">
-        Active Courses Only
+        {t("activeCourses.label")}
       </span>
 
       <input

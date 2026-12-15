@@ -1,0 +1,124 @@
+{
+  "common": {
+    "choosePdf": "Choose a PDF file.",
+    "pdfSizeLimit": "The PDF must be 10 MB or smaller.",
+    "importTranscript": "Import Transcript",
+    "course": "Course",
+    "uwEquivalent": "UW Equivalent",
+    "uwReq": "UW Req",
+    "effectiveDate": "Effective Date",
+    "currentVersion": "Current Version",
+    "foreignLanguage": "Foreign Language",
+    "quarter": "Quarter",
+    "year": "Year",
+    "planner": "Planner",
+    "previous": "Prev",
+    "next": "Next",
+    "clear": "Clear"
+  },
+  "app": {
+    "title": "UW Equivalency Interface",
+    "optional": "(optional)",
+    "loading": "Loading...",
+    "courseSearch": "Course search",
+    "optionalQuarterAndYear": "Optional quarter and year"
+  },
+  "college": {
+    "selectCollege": "Select College",
+    "placeholder": "Choose a college",
+    "reopen": "Reopen {{college}} transcript importer, {{count}} pending",
+    "logo": "{{college}} logo",
+    "pending_one": "{{count}} course pending...",
+    "pending_other": "{{count}} courses pending..."
+  },
+  "activeCourses": {
+    "label": "Active Courses Only",
+    "hint": "Show only the courses currently offered at this institution. Toggle this off to see past versions of the searched courses. Toggle this on will clear the Quarter and Year fields.",
+    "help": "Help with Active Courses Only"
+  },
+  "imports": {
+    "reading": "Reading planner PDF..."
+  },
+  "plannerImport": {
+    "importPlanner": "Import Planner",
+    "imported_one": "Imported {{count}} course to the planner.",
+    "imported_other": "Imported {{count}} courses to the planner.",
+    "noCourses": "No courses were found in this planner PDF.",
+    "noMatches": "The courses could not be found in the database.",
+    "failed": "The planner PDF could not be imported.",
+    "hint": "Upload a Planner PDF previously exported by this app."
+  },
+  "transcriptImport": {
+    "collegeRequired": "Select a college first to import your transcript. {{hint}}",
+    "found_one": "Found {{count}} course in the transcript.",
+    "found_other": "Found {{count}} courses in the transcript.",
+    "noCourses": "No courses were found in this transcript PDF.",
+    "failed": "The transcript PDF could not be imported.",
+    "hint": "Upload your unofficial transcript to import courses into the Planner. Your transcript is processed locally in your browser and is never sent to a server."
+  },
+  "planner": {
+    "remove": "Remove",
+    "removeFromPlanner": "Remove from planner",
+    "count": "Planner ({{count}})",
+    "removeCourse": "Remove {{course}} from planner",
+    "emptyTitle": "Planner (Empty)",
+    "addCourse": "Add {{course}} to planner",
+    "empty": "No courses have been added to the planner."
+  },
+  "plannerExport": {
+    "exportToPdf": "Export to PDF",
+    "title": "UW Transfer Planner",
+    "filename": "planner.pdf"
+  },
+  "dateFilter": {
+    "autumn": "Autumn",
+    "winter": "Winter",
+    "spring": "Spring",
+    "summer": "Summer",
+    "invalidYear": "Invalid Year",
+    "clearQuarterAndYear": "Clear quarter and year",
+    "searchHint": "Using this will turn off the Active Courses Only toggler",
+    "help": "Help with choosing a quarter",
+    "hint": "Enter the quarter when you took this course. Only versions of the course offered during this quarter will be shown below."
+  },
+  "results": {
+    "title": "Search Results",
+    "plannerHelp": "Planner help",
+    "plannerHint": "Add courses to the Planner and export them to save these equivalencies as a PDF. You can import the PDF back into the planner later using the Import Planner button."
+  },
+  "advisory": {
+    "searchHint": "Click to search this course",
+    "furtherStudy": "Further study",
+    "lc": "LC",
+    "numericEquivalent": "Numeric equivalent",
+    "genericCredits": "{{code}} credits are generic credits and DO NOT transfer directly into any course"
+  },
+  "search": {
+    "searchCcCourse": "Search CC Course",
+    "searchUwCourse": "Search UW Course",
+    "enterCourseName": "Enter course name...",
+    "collegeRequired": "Select a college first to search this course"
+  },
+  "candidates": {
+    "chooseAnEquivalency": "Choose an equivalency",
+    "noCandidatesFound": "No candidates found.",
+    "equivalent": "UW Equivalent: {{value}}",
+    "requirement": "UW Requirement: {{value}}",
+    "effectiveDate": "Effective Date: {{value}}"
+  },
+  "sidebar": {
+    "transcriptCourses": "Transcript courses",
+    "candidateSelected": "Candidate selected"
+  },
+  "transcript": {
+    "backToImporter": "Back to Importer",
+    "importAnyway": "Import Anyway",
+    "noTranscriptCoursesPending": "No transcript courses pending.",
+    "importToPlanner": "Import to Planner",
+    "closeTranscriptImport": "Close transcript import",
+    "position": "Course {{position}} of {{total}}",
+    "success_one": "{{count}} course successfully imported to planner.",
+    "success_other": "{{count}} courses successfully imported to planner.",
+    "missingTitle": "Courses without a selected candidate"
+  }
+}

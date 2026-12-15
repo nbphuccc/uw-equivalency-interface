@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Equivalency } from "../types/type";
 
 type Props = {
@@ -7,12 +8,13 @@ type Props = {
 };
 
 export default function TranscriptCandidatePicker({ candidates, selected, onSelect }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="transcript-candidates">
-      <h4>Choose an equivalency</h4>
+      <h4>{t("candidates.chooseAnEquivalency")}</h4>
 
       {candidates.length === 0 ? (
-        <p>No candidates found.</p>
+        <p>{t("candidates.noCandidatesFound")}</p>
       ) : (
         candidates.map((candidate) => (
           <button
@@ -29,15 +31,15 @@ export default function TranscriptCandidatePicker({ candidates, selected, onSele
             </div>
 
             <div>
-              UW Equivalent: {candidate.uw_equivalent}
+              {t("candidates.equivalent", { value: candidate.uw_equivalent })}
             </div>
 
             <div>
-              UW Requirement: {candidate.uw_req}
+              {t("candidates.requirement", { value: candidate.uw_req })}
             </div>
 
             <div>
-              Effective Date: {candidate.effective_date}
+              {t("candidates.effectiveDate", { value: candidate.effective_date })}
             </div>
           </button>
         ))

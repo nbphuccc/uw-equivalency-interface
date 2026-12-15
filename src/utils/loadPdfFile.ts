@@ -1,3 +1,4 @@
+import i18n from "../i18n";
 import {
   getDocument,
   GlobalWorkerOptions,
@@ -19,12 +20,12 @@ export async function loadPdfFile(
     file.name.toLowerCase().endsWith(".pdf");
 
   if (!isPdf) {
-    throw new Error("Choose a PDF file.");
+    throw new Error(i18n.t("common.choosePdf"));
   }
 
   if (file.size > MAX_PDF_SIZE) {
     throw new Error(
-      "The PDF must be 10 MB or smaller."
+      i18n.t("common.pdfSizeLimit")
     );
   }
 
