@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import type { Equivalency, HoveredToken, Token } from "../types/type";
 import { colleges } from "../utils/collegeGrouping";
@@ -23,6 +24,7 @@ type Props = {
   columnIndex: number;
   setHoveredToken: Dispatch<SetStateAction<HoveredToken>>;
   handleTagEnter: (college: string, department: string, code: string) => void;
+  showMessage: (message: string) => void;
   handleTagMove: (x: number, y: number) => void;
   hideTooltip: () => void;
   onSearchCc: (
@@ -138,6 +140,7 @@ export default function RowTextProcessing({
   columnIndex,
   setHoveredToken,
   handleTagEnter,
+  showMessage,
   handleTagMove,
   hideTooltip,
   onSearchCc,
@@ -145,6 +148,15 @@ export default function RowTextProcessing({
   setSearchCourse,
   setSelectedCollege,
 }: Props) {
+  const hintTimer = useRef<number | undefined>(undefined);
+  const cancelCourseHint = useCallback(() => {
+    if (hintTimer.current === undefined) return;
+    window.clearTimeout(hintTimer.current);
+    hintTimer.current = undefined;
+    hideTooltip();
+  }, [hideTooltip]);
+  useEffect(() => cancelCourseHint, [cancelCourseHint, row.rowid, columnIndex]);
+
   function updateSelectedCollege(): void {
     if (!setSelectedCollege) return;
 
@@ -204,6 +216,7 @@ export default function RowTextProcessing({
     department: string,
     advisoryTag?: AdvisoryTag,
   ): ReactNode {
+    const searchable = !advisoryTag && highlightMap.has(tokenIndex);
     const active =
       hoveredToken.position !== null &&
       hoveredToken.row === rowIndex &&
@@ -215,23 +228,32 @@ export default function RowTextProcessing({
       <span
         key={`${department}-${rowIndex}-${columnIndex}-${tokenIndex}`}
         className={active ? "course-highlight" : ""}
-        onMouseEnter={() =>
+        onMouseEnter={event => {
+          if (searchable) {
+            handleTagMove(event.clientX, event.clientY);
+            hintTimer.current = window.setTimeout(() => showMessage("Click to search this course"), 1000);
+          }
           setHoveredToken({
             position: tokenIndex,
             row: rowIndex,
             column: columnIndex,
             department,
-          })
-        }
-        onMouseLeave={() =>
+          });
+        }}
+        onMouseMove={searchable ? event => handleTagMove(event.clientX, event.clientY) : undefined}
+        onMouseLeave={() => {
+          cancelCourseHint();
           setHoveredToken({
             position: null,
             row: null,
             column: null,
             department: null,
-          })
-        }
-        onClick={advisoryTag ? undefined : () => handleCourseClick(tokens, highlightMap)}
+          });
+        }}
+        onClick={searchable ? () => {
+          cancelCourseHint();
+          handleCourseClick(tokens, highlightMap);
+        } : undefined}
       >
         {advisoryTag ? renderAdvisoryTag(advisoryTag, tokenIndex) : token.text}
       </span>

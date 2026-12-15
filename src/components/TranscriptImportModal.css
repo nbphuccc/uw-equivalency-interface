@@ -306,7 +306,8 @@
   gap: 12px;
 }
 
-.transcript-quarter-help {
+.transcript-quarter-help,
+.results-planner-help {
   position: absolute;
   top: -12px;
   left: -6px;

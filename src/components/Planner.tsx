@@ -1,8 +1,9 @@
 import { useState, useLayoutEffect, useRef } from "react";
-import type { Equivalency, HoveredToken } from "../types/type";
+import type { AdvisoryTooltipHandlers, Equivalency, HoveredToken } from "../types/type";
 import RowTextProcessing from "./RowTextProcessing";
 import { groupByCommunityCollege } from "../utils/groupBy";
 import trashCanIcon from "../assets/trash-can.svg";
+import plannerIcon from "../assets/planner.png";
 import "./ResultsTable.css";
 import PlannerExporter from "./PlannerExporter";
 
@@ -14,15 +15,7 @@ type Props = {
   onSearchCc: (course: string, showActiveOnly: boolean, college: string) => void;
   onSearchUw: (course: string, showActiveOnly: boolean, college: string) => void;
   setPlanner: React.Dispatch<React.SetStateAction<Equivalency[]>>;
-  tooltipHandlers: {
-    handleTagEnter: (
-      college: string,
-      department: string,
-      code: string
-    ) => void;
-    handleTagMove: (x: number, y: number) => void;
-    hideTooltip: () => void;
-  };
+  tooltipHandlers: AdvisoryTooltipHandlers;
 };
 
 export default function Planner({
@@ -73,7 +66,8 @@ export default function Planner({
         aria-expanded={isExpanded}
         aria-controls="planner-content"
       >
-        <span>
+        <span className="planner-title">
+          <img className="planner-icon" src={plannerIcon} alt="" width={24} height={24} />
           {planner.length === 0
             ? "Planner (Empty)"
             : `Planner (${planner.length})`}

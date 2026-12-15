@@ -138,6 +138,59 @@ h3.department-header {
   cursor: pointer;
 }
 
+.planner-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.results-planner-heading {
+  position: relative;
+  display: inline-flex;
+  justify-self: start;
+}
+
+.results-planner-heading .results-planner-help {
+  top: -5px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  font-size: 8px;
+}
+
+.planner-icon {
+  box-sizing: content-box;
+  padding: 4px;
+  border-radius: 6px;
+  background-color: #f4dfa8;
+  object-fit: contain;
+}
+
+.results-planner-action {
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: #15803d;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.results-planner-action:hover {
+  background: #166534;
+}
+
+.results-planner-action[data-action="remove"] {
+  background: #b91c1c;
+}
+
+.results-planner-action[data-action="remove"]:hover {
+  background: #991b1b;
+}
+
 /* Square off the bottom of the bar while expanded. */
 .planner-toggle.expanded {
   border-radius: 8px 8px 0 0;

@@ -1,5 +1,6 @@
-import type { Equivalency, HoveredToken } from "../types/type";
+import type { AdvisoryTooltipHandlers, Equivalency, HoveredToken } from "../types/type";
 import "./ResultsTable.css";
+import plannerIcon from "../assets/planner.png";
 import { useState } from "react";
 import RowTextProcessing from "./RowTextProcessing";
 import { groupByDepartment } from "../utils/groupBy";
@@ -12,15 +13,7 @@ type Props = {
   onSearchCc: (course: string, showActiveOnly: boolean) => void;
   onSearchUw: (course: string, showActiveOnly: boolean) => void;
   setPlanner: React.Dispatch<React.SetStateAction<Equivalency[]>>;
-  tooltipHandlers: {
-    handleTagEnter: (
-      college: string,
-      department: string,
-      code: string
-    ) => void;
-    handleTagMove: (x: number, y: number) => void;
-    hideTooltip: () => void;
-  };
+  tooltipHandlers: AdvisoryTooltipHandlers;
 };
 
 export default function ResultsTable({ results, showActiveOnly, planner, setSearchCourse, onSearchCc, onSearchUw, setPlanner, tooltipHandlers }: Props) {
@@ -28,6 +21,12 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
   const [hoveredToken, setHoveredToken] = useState<HoveredToken>({position: null, row: null, column: null, department: null,});
 
   const grouped = groupByDepartment(results);
+
+  function showPlannerHint(button: HTMLButtonElement) {
+    const { left, bottom } = button.getBoundingClientRect();
+    tooltipHandlers.handleTagMove(Math.max(0, Math.min(left, window.innerWidth - 350)), bottom);
+    tooltipHandlers.showMessage("Add courses to the Planner and export them to save these equivalencies as a PDF. You can import the PDF back into the planner later using the Import Planner button.");
+  }
   
   if (results.length === 0) return null;
 
@@ -47,75 +46,93 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
             <span>UW Equivalent</span>
             <span>UW Req</span>
             <span>Effective Date</span>
-            <span>Add to Planner</span>
+            <span className="results-planner-heading">
+              <img className="planner-icon" src={plannerIcon} alt="Planner" width={24} height={24} />
+              <button
+                type="button"
+                className="results-planner-help"
+                aria-label="Planner help"
+                onMouseEnter={event => showPlannerHint(event.currentTarget)}
+                onMouseLeave={tooltipHandlers.hideTooltip}
+                onFocus={event => showPlannerHint(event.currentTarget)}
+                onBlur={tooltipHandlers.hideTooltip}
+              >
+                ?
+              </button>
+            </span>
           </div>
 
           {/* Data rows */}
-          {rows.map((row, index) => (
-            <div key={index} className="results-grid results-row">
-              {/* Tag column */}
-              <div className="results-grid tag-column">
-                {row.current_course === 1 && (
-                  <div className="current-version">
-                    Current Version
-                  </div>
-                )}
+          {rows.map((row, index) => {
+            const inPlanner = planner.some(item => item.rowid === row.rowid);
+            return (
+              <div key={index} className="results-grid results-row">
+                {/* Tag column */}
+                <div className="results-grid tag-column">
+                  {row.current_course === 1 && (
+                    <div className="current-version">
+                      Current Version
+                    </div>
+                  )}
 
-                {(row.community_college_course?.includes("*") || department.includes("*")) && (
-                  <div className="foreign-language">
-                    Foreign Language
-                  </div>
-                )}
+                  {(row.community_college_course?.includes("*") || department.includes("*")) && (
+                    <div className="foreign-language">
+                      Foreign Language
+                    </div>
+                  )}
+                </div>
+
+                <span>
+                  <RowTextProcessing
+                    row={row}
+                    rowIndex={index}
+                    columnIndex={0}
+                    hoveredToken={hoveredToken}
+                    setHoveredToken={setHoveredToken}
+                    showActiveOnly={showActiveOnly}
+                    {...tooltipHandlers}
+                    onSearchCc={onSearchCc}
+                    onSearchUw={onSearchUw}
+                    setSearchCourse={setSearchCourse}
+                  />
+                </span>
+                <span>
+                  <RowTextProcessing
+                    row={row}
+                    rowIndex={index}
+                    columnIndex={1}
+                    hoveredToken={hoveredToken}
+                    setHoveredToken={setHoveredToken}
+                    showActiveOnly={showActiveOnly}
+                    {...tooltipHandlers}
+                    onSearchCc={onSearchCc}
+                    onSearchUw={onSearchUw}
+                    setSearchCourse={setSearchCourse}
+                  />
+                </span>
+                <span>{row.uw_req}</span>
+                <span>{row.effective_date}</span>
+                {/* Add to Planner */}
+                <span>
+                  <button
+                    type="button"
+                    className="results-planner-action"
+                    data-action={inPlanner ? "remove" : "add"}
+                    aria-label={inPlanner
+                      ? `Remove ${row.community_college_course} from planner`
+                      : `Add ${row.community_college_course} to planner`}
+                    onClick={() => setPlanner(current =>
+                      current.some(item => item.rowid === row.rowid)
+                        ? current.filter(item => item.rowid !== row.rowid)
+                        : [...current, row]
+                    )}
+                  >
+                    {inPlanner ? "\u00d7" : "+"}
+                  </button>
+                </span>
               </div>
-
-              <span>
-                <RowTextProcessing
-                  row={row}
-                  rowIndex={index}
-                  columnIndex={0}
-                  hoveredToken={hoveredToken}
-                  setHoveredToken={setHoveredToken}
-                  showActiveOnly={showActiveOnly}
-                  {...tooltipHandlers}
-                  onSearchCc={onSearchCc}
-                  onSearchUw={onSearchUw}
-                  setSearchCourse={setSearchCourse}
-                />
-              </span>
-              <span>
-                <RowTextProcessing
-                  row={row}
-                  rowIndex={index}
-                  columnIndex={1}
-                  hoveredToken={hoveredToken}
-                  setHoveredToken={setHoveredToken}
-                  showActiveOnly={showActiveOnly}
-                  {...tooltipHandlers}
-                  onSearchCc={onSearchCc}
-                  onSearchUw={onSearchUw}
-                  setSearchCourse={setSearchCourse}
-                />
-              </span>
-              <span>{row.uw_req}</span>
-              <span>{row.effective_date}</span>
-              {/* Add to Planner */}
-              <span>
-                <input
-                  type="checkbox"
-                  checked={planner.some(item => item.rowid === row.rowid)}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      setPlanner(prev => [...prev, row]);
-                    } else {
-                      setPlanner(prev =>
-                        prev.filter(item => item.rowid !== row.rowid)
-                      );
-                    }
-                  }}
-                />
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       ))}
     </section>
