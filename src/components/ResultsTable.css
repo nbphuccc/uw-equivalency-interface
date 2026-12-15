@@ -26,7 +26,6 @@
 .department {
   margin-bottom: 24px;
   color: #e2e8f0;
-  font-family: inherit;
 }
 
 h3.department-header {
@@ -66,36 +65,34 @@ h3.department-header {
   gap: 4px;
 }
 
-.current-version {
+.current-version,
+.foreign-language,
+.advisory-tag {
   padding: 2px 6px;
-  background-color: #327de0;
   color: white;
   border-radius: 4px;
   font-size: 12px;
   font-weight: bold;
+}
+
+.current-version,
+.foreign-language {
   width: fit-content;
+}
+
+.current-version {
+  background-color: #327de0;
   margin-bottom: 4px;
 }
 
 .foreign-language {
-  padding: 2px 6px;
   background-color: #16a34a;
-  color: white;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
-  width: fit-content;
 }
 
 .advisory-tag {
   display: inline-block;
-  padding: 2px 6px;
   margin: 0 4px;
   background-color: #dc5f5f;
-  color: white;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
   cursor: default;
 }
 
@@ -116,7 +113,6 @@ h3.department-header {
   width: 100%;
   margin: 16px 0;
   color: #e2e8f0;
-  font-family: inherit;
   text-align: left;
 }
 
@@ -150,12 +146,19 @@ h3.department-header {
   justify-self: start;
 }
 
-.results-planner-heading .results-planner-help {
+.results-planner-help {
+  position: absolute;
   top: -5px;
   left: -5px;
   width: 12px;
   height: 12px;
-  font-size: 8px;
+  padding: 0;
+  border: 1px solid #70568e;
+  border-radius: 50%;
+  background: white;
+  color: #493568;
+  font: 600 8px/1 sans-serif;
+  cursor: help;
 }
 
 .planner-icon {
@@ -189,11 +192,6 @@ h3.department-header {
 
 .results-planner-action[data-action="remove"]:hover {
   background: #991b1b;
-}
-
-/* Square off the bottom of the bar while expanded. */
-.planner-toggle.expanded {
-  border-radius: 8px 8px 0 0;
 }
 
 .planner-content-wrapper {
@@ -231,7 +229,6 @@ h3.department-header {
 }
 
 .planner-empty {
-  margin: 0;
   text-align: center;
   color: #94a3b8;
 }

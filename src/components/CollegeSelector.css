@@ -1,12 +1,5 @@
-.college-selector {
-  display: flex;
-  flex-direction: row;
-  gap: 6px;
-  width: min(100%, 420px);
-  margin: 0 auto 16px;
-}
-
 .college-selector-label {
+  margin-top: 8px;
   color: #d1d1d1;
   font-size: 1.1rem;
   font-weight: 600;
@@ -65,19 +58,6 @@
 
 .college-select option:disabled {
   color: #718096;
-}
-
-.college-selector {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  width: fit-content;
-  margin: 0 auto 16px;
-}
-
-.college-selector-label {
-  margin-top: 8px;
-  white-space: nowrap;
 }
 
 .college-select-column {
@@ -141,10 +121,4 @@
   padding: 0;
   box-shadow: none;
   transform: none;
-}
-
-@media (max-width: 600px) {
-  .college-selector {
-    width: 100%;
-  }
 }

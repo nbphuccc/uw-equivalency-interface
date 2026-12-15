@@ -6,6 +6,7 @@
 }
 
 .transcript-year-field .transcript-course-error {
+  color: #b91c1c;
   font-size: 12px;
   line-height: 16px;
 }
@@ -25,6 +26,7 @@
 }
 
 .transcript-course-date {
+  color-scheme: light;
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -46,7 +48,10 @@
   cursor: help;
 }
 
-.transcript-course-date .transcript-date-clear {
+.transcript-date-clear {
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  cursor: pointer;
   align-self: flex-start;
   height: 36px;
   padding: 0 12px;
@@ -76,20 +81,6 @@
 
 .transcript-course-year {
   width: 120px;
-}
-
-.transcript-course-date {
-  color-scheme: light;
-}
-
-.transcript-year-field .transcript-course-error {
-  color: #b91c1c;
-}
-
-.transcript-date-clear {
-  border: 1px solid #bbb;
-  border-radius: 6px;
-  cursor: pointer;
 }
 
 .transcript-date-clear:disabled {

@@ -1,16 +1,14 @@
 .active-course-toggle {
-  position: relative;
   width: fit-content;
   cursor: default;
   display: flex;
   align-items: center;
   justify-content: left;
   gap: 10px;
-  margin-bottom: 16px;
 }
 
 .active-course-toggle-text {
-  color: #d1d1d1;
+  color: #1f2937;
   font-size: 1.1rem;
   font-weight: 600;
   white-space: nowrap;

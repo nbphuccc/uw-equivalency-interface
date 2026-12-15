@@ -143,100 +143,6 @@
   overflow-wrap: anywhere;
 }
 
-.transcript-course-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.transcript-course:last-child {
-  border-bottom: none;
-}
-
-.transcript-course {
-  align-items: center;
-  gap: 12px;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-  padding: 12px 0 6px;
-}
-
-.transcript-course-row {
-  display: grid;
-  grid-template-columns: 36px 200px 140px 100px 130px;
-  align-items: center;
-  gap: 12px;
-}
-
-.transcript-course-message {
-  min-height: 15px;
-  margin-top: 3px;
-  font-size: 13px;
-}
-
-.transcript-course-error {
-  color: #b91c1c;
-}
-
-.transcript-course-success {
-  color: #15803d;
-}
-
-.transcript-course-remove {
-  width: 32px;
-  height: 32px;
-  border: orange;
-  background: orange;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 20px;
-}
-
-.transcript-course-name {
-  font-weight: 500;
-}
-
-.transcript-course-copy-date {
-  height: 36px;
-  padding: 0 12px;
-
-  border: 1px solid #bbb;
-  border-radius: 6px;
-
-  background-color: white;
-  color: #333;
-
-  font-size: 14px;
-  white-space: nowrap;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.transcript-course-copy-date:hover:not(:disabled) {
-  background-color: #f2f2f2;
-  border-color: #888;
-}
-
-.transcript-course-copy-date:active:not(:disabled) {
-  background-color: #e5e5e5;
-}
-
-.transcript-course-copy-date:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.transcript-modal-footer {
-    border-top: 1px solid #000000;
-  display: flex;
-  justify-content: flex-end;
-  padding: 4px 4px;
-}
-
 .transcript-import-planner-button {
   padding: 10px 16px;
 
@@ -277,21 +183,6 @@
 .transcript-course-counter {
   font-size: 14px;
   color: #666;
-}
-
-.results-planner-help {
-  position: absolute;
-  top: -12px;
-  left: -6px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: 1px solid #70568e;
-  border-radius: 50%;
-  background: white;
-  color: #493568;
-  font: 600 12px/1 sans-serif;
-  cursor: help;
 }
 
 .transcript-candidates {
