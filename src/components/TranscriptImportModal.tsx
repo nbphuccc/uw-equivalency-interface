@@ -26,7 +26,8 @@ export default function TranscriptImportModal({
 }: Props) {
   const { t } = useTranslation();
 
-  const [courseList, setCourseList] = useState<ReviewCourse[]>(courses);
+  const courseList = courses;
+  const [importedCount, setImportedCount] = useState(0);
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -43,7 +44,7 @@ export default function TranscriptImportModal({
   }, [screen, onClose]);
 
   function updateCurrentCourse(change: Partial<Pick<ReviewCourse, "quarter" | "year" | "selected">>): void {
-    setCourseList(current => current.map((course, index) => {
+    onSavePending(courseList.map((course, index) => {
       if (index !== currentIndex) return course;
       const updated = { ...course, ...change };
       if (updated.selected && !matchesQuarterYear(updated.selected.effective_date, updated)) {
@@ -63,6 +64,7 @@ export default function TranscriptImportModal({
       ).values()
     );
 
+    setImportedCount(selectedCandidates.length);
     onPlannerImported(updatedPlanner);
     onSavePending(missingCourses);
     setScreen("success");
@@ -80,7 +82,7 @@ export default function TranscriptImportModal({
         {screen === "success" ? (
           <div className="transcript-modal-content">
             <h2 id="transcript-modal-title" role="status">
-              {t("transcript.success", { count: selectedCandidates.length })}
+              {t("transcript.success", { count: importedCount })}
             </h2>
           </div>
         ) : screen === "missing" ? (

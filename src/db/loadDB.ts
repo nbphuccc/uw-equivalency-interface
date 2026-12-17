@@ -1,20 +1,28 @@
-import initSqlJs from "sql.js";
+﻿import initSqlJs from "sql.js";
+import i18n from "../i18n";
 
 type SQL = Awaited<ReturnType<typeof initSqlJs>>;
 type Database = InstanceType<SQL["Database"]>;
 
-let db: Database | null = null;
+let runtime: Promise<SQL> | undefined;
+const databases = new Map<string, Promise<Database>>();
 
-export async function getDB(): Promise<Database> {
-  if (db) return db;
-
-  const SQL = await initSqlJs({
-    locateFile: () => "/sql-wasm.wasm", // force correct file
-  });
-
-  const response = await fetch("/equivalencies.db");
-  const buffer = await response.arrayBuffer();
-
-  db = new SQL.Database(new Uint8Array(buffer));
-  return db;
+export function getDB(language = i18n.resolvedLanguage): Promise<Database> {
+  const file = language === "vi" ? "/equivalencies_vi.db" : "/equivalencies.db";
+  let pending = databases.get(file);
+  if (!pending) {
+    runtime ??= initSqlJs({ locateFile: () => "/sql-wasm.wasm" }).catch(error => {
+      runtime = undefined;
+      throw error;
+    });
+    pending = Promise.all([runtime, fetch(file).then(response => {
+      if (!response.ok) throw new Error(`Failed to load ${file} (${response.status})`);
+      return response.arrayBuffer();
+    })]).then(([SQL, buffer]) => new SQL.Database(new Uint8Array(buffer))).catch(error => {
+      databases.delete(file);
+      throw error;
+    });
+    databases.set(file, pending);
+  }
+  return pending;
 }

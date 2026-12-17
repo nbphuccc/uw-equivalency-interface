@@ -1,6 +1,4 @@
-import type { Quarter } from "../types/type";
-
-export type QuarterYear = { quarter?: string; year?: number };
+import type { Quarter, QuarterYear, TermRange } from "../types/type";
 
 export function matchesQuarterYear(effectiveDate: string, { quarter, year }: QuarterYear): boolean {
   const date = effectiveDate?.trim();
@@ -18,78 +16,60 @@ function toValue(quarter: Quarter, year: number): number {
   return year * 4 + quarterOrder[quarter];
 }
 
+const term = String.raw`(AUT|WIN|SPR|SUM) Qtr\. (\d{4})`;
+const boundedRange = new RegExp(`^${term} thru ${term}$`);
+const startingTerm = new RegExp(`^${term}$`);
+const singleTerm = new RegExp(`^${term} only$`);
+const beforeTerm = new RegExp(`^Prior to ${term}$`);
+const sharedStartRange = new RegExp(
+  `^${term} thru ${term} for [^;]+?,\\s*thru ${term} for [^;]+$`
+);
+
+function termAt(match: RegExpMatchArray, index: number): number {
+  return toValue(match[index] as Quarter, Number(match[index + 1]));
+}
+
+function parseRange(clause: string): TermRange | undefined {
+  // A course list such as "for 231, 232" qualifies the entire preceding range.
+  const dates = clause.trim().replace(/ for [^;]+$/, "");
+  const bounded = dates.match(boundedRange);
+  if (bounded) return { start: termAt(bounded, 1), end: termAt(bounded, 3) };
+
+  const starting = dates.match(startingTerm);
+  if (starting) return { start: termAt(starting, 1), end: Infinity };
+
+  const single = dates.match(singleTerm);
+  if (single) {
+    const value = termAt(single, 1);
+    return { start: value, end: value };
+  }
+
+  const before = dates.match(beforeTerm);
+  if (before) return { start: -Infinity, end: termAt(before, 1) - 1 };
+}
+
 export function matchesEffectiveDate(
   inputQuarter: Quarter,
   inputYear: number,
   effectiveDate: string
 ): boolean {
+  const text = effectiveDate.trim()
+    .replaceAll("HK Thu", "AUT Qtr.").replaceAll("HK Đông", "WIN Qtr.")
+    .replaceAll("HK Xuân", "SPR Qtr.").replaceAll("HK Hè", "SUM Qtr.")
+    .replaceAll("đến hết", "thru").replaceAll("Trước ", "Prior to ")
+    .replaceAll(" cho ", " for ").replaceAll(", và ", ", and ")
+    .replace(/^Chỉ trong (.+)$/, "$1 only")
+    .replace("Xem từng mục riêng", "see individual entries");
+  if (text.toLowerCase() === "see individual entries") return true;
+
   const input = toValue(inputQuarter, inputYear);
-
-  // <QTR> Qtr. <Year>
-  const startMatch = effectiveDate.match(
-    /^(AUT|WIN|SPR|SUM) Qtr\. (\d{4})$/
-  );
-
-  if (startMatch) {
-    const [, quarter, year] = startMatch;
-
-    // Effective from this quarter onward
-    return input >= toValue(
-      quarter as Quarter,
-      Number(year)
-    );
+  const shared = text.match(sharedStartRange);
+  if (shared) {
+    const terms = [termAt(shared, 1), termAt(shared, 3), termAt(shared, 5)];
+    return input >= Math.min(...terms) && input <= Math.max(...terms);
   }
 
-  // <QTR> Qtr. <Year> thru <QTR> Qtr. <Year>
-  const rangeMatch = effectiveDate.match(
-    /^(AUT|WIN|SPR|SUM) Qtr\. (\d{4}) thru (AUT|WIN|SPR|SUM) Qtr\. (\d{4})$/
-  );
-
-  if (rangeMatch) {
-    const [, startQuarter, startYear, endQuarter, endYear] =
-      rangeMatch;
-
-    const start = toValue(
-      startQuarter as Quarter,
-      Number(startYear)
-    );
-
-    const end = toValue(
-      endQuarter as Quarter,
-      Number(endYear)
-    );
-
-    return input >= start && input <= end;
-  }
-
-  // <QTR> Qtr. <Year> only
-  const onlyMatch = effectiveDate.match(
-    /^(AUT|WIN|SPR|SUM) Qtr\. (\d{4}) only$/
-  );
-
-  if (onlyMatch) {
-    const [, quarter, year] = onlyMatch;
-
-    return input === toValue(
-      quarter as Quarter,
-      Number(year)
-    );
-  }
-
-  // Prior to <QTR> Qtr. <Year>
-  const priorMatch = effectiveDate.match(
-    /^Prior to (AUT|WIN|SPR|SUM) Qtr\. (\d{4})$/
-  );
-
-  if (priorMatch) {
-    const [, quarter, year] = priorMatch;
-
-    return input < toValue(
-      quarter as Quarter,
-      Number(year)
-    );
-  }
-
-  // Unknown effective-date format
-  return false;
+  const ranges = text.split(/;|,\s*and\s+/).map(parseRange);
+  return ranges.every(range => range !== undefined) &&
+    ranges.some(range => input >= range.start && input <= range.end);
 }

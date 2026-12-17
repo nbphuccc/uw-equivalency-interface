@@ -32,9 +32,9 @@
   gap: 10px;
   margin: 0 auto 16px;
   padding: 16px;
-  border: 1px solid #475569;
+  border: 1px solid var(--panel-border);
   border-radius: 10px;
-  background: #1e293b;
+  background: var(--panel);
 }
 
 .search-filter-card {
@@ -44,7 +44,7 @@
   align-items: center;
   justify-content: center;
   padding: 18px 14px;
-  border: 1px solid #475569;
+  border: 1px solid var(--panel-border);
   border-radius: 6px;
   background: #fee2e2;
 }
@@ -131,4 +131,46 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   font: inherit;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #334155;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+:root[data-theme="light"] .dashboard select {
+  background: var(--panel);
+  color: var(--panel-heading);
+}
+
+:root[data-theme="light"] :is(.college-selector-label, .planner-empty, .import-controls-status) {
+  color: var(--text);
+}
+
+
+:root[data-theme="light"] .import-controls-error {
+  color: #a12330;
+}
+
+:root[data-theme="light"] .import-controls-success {
+  color: #14603a;
 }

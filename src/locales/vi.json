@@ -1,5 +1,7 @@
 {
   "dashboard": {
+    "switchToDark": "Chuyển sang chế độ tối",
+    "switchToLight": "Chuyển sang chế độ sáng",
     "language": "Ngôn ngữ",
     "english": "English",
     "vietnamese": "Tiếng Việt"

@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import SearchInput from "./components/SearchInput";
 import ResultsTable from "./components/ResultsTable";
 import CurrentCourseToggler from "./components/CurrentCourseToggler";
 import { searchCcCourses, searchUwCourses } from "./db/queries";
-import type { Equivalency, ReviewCourse, ValidatedCourse } from "./types/type";
+import type { Equivalency, ReviewCourse, ValidatedCourse, QuarterYear } from "./types/type";
 import Planner from "./components/Planner";
 import CollegeSelector from "./components/CollegeSelector";
 import { useAdvisoryTooltip } from "./hooks/useAdvisoryTooltip";
@@ -13,10 +13,18 @@ import ImportControls from "./components/ImportControls";
 import "./App.css";
 import TranscriptImportModal from "./components/TranscriptImportModal";
 import QuarterYearFilter from "./components/QuarterYearFilter";
-import { matchesQuarterYear, type QuarterYear } from "./utils/determineEffectiveDateRange";
+import { matchesQuarterYear } from "./utils/determineEffectiveDateRange";
+
+import { useDatabaseLanguage } from "./hooks/useDatabaseLanguage";
 
 function App() {
   const { t, i18n } = useTranslation();
+  const { language, changeLanguage, lookup, error } = useDatabaseLanguage();
+  const [lightMode, setLightMode] = useState(false);
+  useEffect(() => {
+    document.documentElement.dataset.theme = lightMode ? "light" : "dark";
+  }, [lightMode]);
+  const themeLabel = t(lightMode ? "dashboard.switchToDark" : "dashboard.switchToLight");
   useEffect(() => {
     document.title = t("app.title");
     document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language;
@@ -24,9 +32,10 @@ function App() {
   const [selectedLabel, setSelectedLabel] = useState("");
   const [selectedCollege, setSelectedCollege] = useState("");
   const [searchCourse, setSearchCourse] = useState("");
-  const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], fromPlanner: false });
+  const [search, setSearch] = useState<{ isUw: boolean; college: string; course: string; activeOnly: boolean; fromPlanner: boolean }>();
+  const activeLanguage = i18n.resolvedLanguage;
+  const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], fromPlanner: false, search, language: activeLanguage, error: "" });
   const resultsSection = useRef<HTMLDivElement>(null);
-  const latestSearch = useRef(0);
 
   useEffect(() => {
     if (searchResult.fromPlanner && searchResult.rows.length > 0) {
@@ -37,19 +46,23 @@ function App() {
       });
     }
   }, [searchResult]);
-  const [loading, setLoading] = useState(false);
+  const loading = !!search && (searchResult.search !== search || searchResult.language !== activeLanguage);
   const [showActiveOnly, setShowActiveOnly] = useState(true);
   const [searchDate, setSearchDate] = useState<QuarterYear>({});
   const dateFilterActive = Boolean(searchDate.quarter) && searchDate.year !== undefined;
-  const displayedRows = dateFilterActive
+  const displayedRows = loading ? [] : dateFilterActive
     ? searchResult.rows.filter(row => matchesQuarterYear(row.effective_date, searchDate))
     : searchResult.rows;
   const [isUWSearch, setIsUwSearch] = useState(false);
-  const [planner, setPlanner] = useState<Equivalency[]>([]);
+  const [plannerRows, setPlanner] = useState<Equivalency[]>([]);
+
+  const planner = useMemo(() => plannerRows.map(lookup), [plannerRows, lookup]);
 
   const {tooltip, tooltipHandlers} = useAdvisoryTooltip();
   const [transcripts, setTranscripts] = useState<Record<string, ReviewCourse[]>>({});
-  const transcriptCandidates = transcripts[selectedLabel];
+  const transcriptCandidates = useMemo(() => transcripts[selectedLabel]?.map(course => ({
+    ...course, candidates: course.candidates.map(lookup), selected: course.selected && lookup(course.selected),
+  })), [transcripts, selectedLabel, lookup]);
   const [showTranscriptModal, setShowTranscriptModal] = useState(false);
 
   const searchCourses = async (
@@ -62,18 +75,21 @@ function App() {
     const college = collegeName || selectedCollege;
     if (!college || !course) return;
 
-    const request = ++latestSearch.current;
     setIsUwSearch(isUw);
-    setLoading(true);
-    try {
-      const query = isUw ? searchUwCourses : searchCcCourses;
-      const rows = await query(college, course, activeOnly);
-      if (request !== latestSearch.current) return;
-      setSearchResult({ rows, fromPlanner });
-    } finally {
-      if (request === latestSearch.current) setLoading(false);
-    }
+    setSearch({ isUw, college, course, activeOnly, fromPlanner });
   };
+
+  useEffect(() => {
+    if (!search) return;
+    let active = true;
+    const query = search.isUw ? searchUwCourses : searchCcCourses;
+    void query(search.college, search.course, search.activeOnly).then(rows => {
+      if (active) setSearchResult({ rows, fromPlanner: search.fromPlanner, search, language: activeLanguage, error: "" });
+    }).catch(error => {
+      if (active) setSearchResult({ rows: [], fromPlanner: false, search, language: activeLanguage, error: String(error) });
+    });
+    return () => { active = false; };
+  }, [search, activeLanguage]);
 
   const handleSearchByCcCourse = (course: string, activeOnly: boolean, college?: string) =>
     searchCourses(false, course, activeOnly, college);
@@ -109,13 +125,18 @@ function App() {
         <label htmlFor="dashboard-language">{t("dashboard.language")}</label>
         <select
           id="dashboard-language"
-          value={i18n.resolvedLanguage}
-          onChange={event => void i18n.changeLanguage(event.target.value)}
+          value={language}
+          onChange={event => void changeLanguage(event.target.value)}
         >
           <option value="en" lang="en">{t("dashboard.english")}</option>
           <option value="vi" lang="vi">{t("dashboard.vietnamese")}</option>
         </select>
+        <button type="button" className="theme-toggle" aria-label={themeLabel} title={themeLabel}
+          onClick={() => setLightMode(current => !current)}>
+          <span aria-hidden="true">{lightMode ? "\u263e" : "\u2600"}</span>
+        </button>
       </header>
+      {error && <p role="alert">{error}</p>}
       <h1>{t("app.title")}</h1>
 
       {/* School Dropdown */}
@@ -173,6 +194,7 @@ function App() {
       </section>
 
       {/* Loading */}
+      {!loading && searchResult.error && <p role="alert">{searchResult.error}</p>}
       {loading && <p>{t("app.loading")}</p>}
 
       {/* Planner */}

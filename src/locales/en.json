@@ -1,5 +1,7 @@
 {
   "dashboard": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode",
     "language": "Language",
     "english": "English",
     "vietnamese": "Tiếng Việt"

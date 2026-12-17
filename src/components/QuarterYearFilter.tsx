@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useId, useState } from "react";
-import type { AdvisoryTooltipHandlers, Quarter } from "../types/type";
+import type { AdvisoryTooltipHandlers, Quarter, QuarterYear } from "../types/type";
 import "./QuarterYearFilter.css";
-import type { QuarterYear } from "../utils/determineEffectiveDateRange";
 
 type Props = QuarterYear & {
   extraHint?: string;

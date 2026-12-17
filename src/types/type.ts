@@ -89,4 +89,8 @@ export type ImportType = "planner" | "transcript" | null;
 
 export type Quarter = "AUT" | "WIN" | "SPR" | "SUM";
 
+export type QuarterYear = { quarter?: string; year?: number };
+
+export type TermRange = { start: number; end: number };
+
 export type ReviewCourse = ValidatedCourse & { selected?: Equivalency };

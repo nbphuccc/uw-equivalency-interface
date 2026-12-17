@@ -2,8 +2,8 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  background: #1e293b;
-  border: 1px solid #475569;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
   border-radius: 8px;
 }
 
@@ -11,8 +11,8 @@
   margin: 0;
   padding: 14px 16px;
   border-radius: 7px 7px 0 0;
-  border-bottom: 1px solid #475569;
-  background: #334155;
+  border-bottom: 1px solid var(--panel-border);
+  background: var(--title-bar);
   color: #f8fafc;
   font-size: 1.25rem;
 }
@@ -25,16 +25,16 @@
 
 .department {
   margin-bottom: 24px;
-  color: #e2e8f0;
+  color: var(--panel-text);
 }
 
 h3.department-header {
   font-size: 25px;
   font-weight: bold;
   margin-bottom: 8px;
-  border-bottom: 2px solid #475569;
+  border-bottom: 2px solid var(--panel-border);
   padding-bottom: 10px;
-  color: #f8fafc;
+  color: var(--panel-heading);
 }
 
 .results-grid {
@@ -46,16 +46,16 @@ h3.department-header {
 
 .results-header {
   font-weight: bold;
-  border-bottom: 2px solid #475569;
+  border-bottom: 2px solid var(--panel-border);
   padding: 8px 10px;
-  background-color: #334155;
-  color: #f8fafc;
+  background-color: var(--panel-header);
+  color: var(--panel-heading);
 }
 
 .results-row {
   padding: 8px 10px;
-  border-bottom: 1px solid #334155;
-  color: #e2e8f0;
+  border-bottom: 1px solid var(--panel-header);
+  color: var(--panel-text);
 }
 
 .tag-column {
@@ -112,7 +112,7 @@ h3.department-header {
 .planner {
   width: 100%;
   margin: 16px 0;
-  color: #e2e8f0;
+  color: var(--panel-text);
   text-align: left;
 }
 
@@ -124,9 +124,9 @@ h3.department-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1px solid #475569;
+  border: 1px solid var(--panel-border);
   border-radius: 8px;
-  background-color: #334155;
+  background-color: var(--title-bar);
   color: #f8fafc;
   font-size: 1rem;
   font-weight: 600;
@@ -205,9 +205,9 @@ h3.department-header {
   box-sizing: border-box;
   padding: 16px;
   overflow: hidden;
-  background-color: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid #475569;
+  background-color: var(--panel);
+  color: var(--panel-text);
+  border: 1px solid var(--panel-border);
   border-top: none;
   border-radius: 0 0 8px 8px;
   transform: translateY(-100%);

@@ -78,8 +78,8 @@
 
 .import-transcript-button:disabled,
 .import-planner-button:disabled {
-  border-color: light-dark(#dcd8e4, #494251);
-  background-color: light-dark(#f2eff6, #2e2939);
-  color: light-dark(#675e74, #c4baca);
+  border-color: #494251;
+  background-color: #2e2939;
+  color: #c4baca;
   cursor: not-allowed;
 }
