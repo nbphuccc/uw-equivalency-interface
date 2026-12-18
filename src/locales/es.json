@@ -1,0 +1,133 @@
+{
+  "dashboard": {
+    "switchToDark": "Cambiar al modo oscuro",
+    "switchToLight": "Cambiar al modo claro",
+    "language": "Idioma",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "spanish": "Español"
+  },
+  "common": {
+    "choosePdf": "Elige un archivo PDF.",
+    "pdfSizeLimit": "El PDF debe tener un tamaño máximo de 10 MB.",
+    "importTranscript": "Importar historial académico",
+    "course": "Curso",
+    "uwEquivalent": "Equivalencia en la UW",
+    "uwReq": "Requisito de la UW",
+    "effectiveDate": "Fecha de vigencia",
+    "currentVersion": "Versión actual",
+    "foreignLanguage": "Lengua extranjera",
+    "quarter": "Trimestre",
+    "year": "Año",
+    "planner": "Planificador",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "clear": "Borrar"
+  },
+  "app": {
+    "title": "Equivalencias de cursos de la UW",
+    "optional": "(opcional)",
+    "loading": "Cargando…",
+    "courseSearch": "Búsqueda de cursos",
+    "optionalQuarterAndYear": "Trimestre y año opcionales"
+  },
+  "college": {
+    "selectCollege": "Seleccionar institución",
+    "placeholder": "Elige una institución",
+    "reopen": "Volver a importar el historial de {{college}}, con {{count}} pendientes",
+    "logo": "Logotipo de {{college}}",
+    "pending_one": "{{count}} curso pendiente…",
+    "pending_other": "{{count}} cursos pendientes…"
+  },
+  "activeCourses": {
+    "label": "Solo cursos activos",
+    "hint": "Muestra solo los cursos que se ofrecen actualmente en esta institución. Desactiva esta opción para ver versiones anteriores. Al activarla, se borrarán el trimestre y el año.",
+    "help": "Ayuda sobre los cursos activos"
+  },
+  "imports": {
+    "reading": "Leyendo el PDF del planificador…"
+  },
+  "plannerImport": {
+    "importPlanner": "Importar planificador",
+    "imported_one": "Se importó {{count}} curso al planificador.",
+    "imported_other": "Se importaron {{count}} cursos al planificador.",
+    "noCourses": "No se encontraron cursos en este PDF del planificador.",
+    "noMatches": "No se encontraron los cursos en la base de datos.",
+    "failed": "No se pudo importar el PDF del planificador.",
+    "hint": "Sube un PDF del planificador que hayas exportado desde esta aplicación."
+  },
+  "transcriptImport": {
+    "collegeRequired": "Selecciona primero una institución para importar tu historial académico.",
+    "found_one": "Se encontró {{count}} curso en el historial académico.",
+    "found_other": "Se encontraron {{count}} cursos en el historial académico.",
+    "noCourses": "No se encontraron cursos en este PDF del historial académico.",
+    "failed": "No se pudo importar el PDF del historial académico.",
+    "hint": "Sube tu historial académico no oficial para importar cursos al planificador. Tu navegador procesa el historial localmente, sin enviarlo a ningún servidor."
+  },
+  "planner": {
+    "remove": "Quitar",
+    "removeFromPlanner": "Quitar del planificador",
+    "count": "Planificador ({{count}})",
+    "removeCourse": "Quitar {{course}} del planificador",
+    "emptyTitle": "Planificador (vacío)",
+    "addCourse": "Añadir {{course}} al planificador",
+    "empty": "Aún no has añadido cursos al planificador."
+  },
+  "plannerExport": {
+    "failed": "No se pudo exportar el PDF. Vuelve a intentarlo.",
+    "exportToPdf": "Exportar a PDF",
+    "title": "Planificador de transferencia a la UW",
+    "filename": "planificador.pdf"
+  },
+  "dateFilter": {
+    "autumn": "Otoño",
+    "winter": "Invierno",
+    "spring": "Primavera",
+    "summer": "Verano",
+    "invalidYear": "Año no válido",
+    "clearQuarterAndYear": "Borrar trimestre y año",
+    "searchHint": "Al usar este filtro se desactiva la opción «Solo cursos activos».",
+    "help": "Ayuda para elegir un trimestre",
+    "hint": "Indica el trimestre en el que cursaste la asignatura. Solo se mostrarán las versiones que se ofrecieron en ese trimestre."
+  },
+  "results": {
+    "title": "Resultados de búsqueda",
+    "plannerHelp": "Ayuda del planificador",
+    "plannerHint": "Añade cursos al planificador y expórtalos para guardar las equivalencias en un PDF. Puedes volver a cargar el PDF con el botón «Importar planificador»."
+  },
+  "advisory": {
+    "searchHint": "Haz clic para buscar este curso",
+    "furtherStudy": "Estudios posteriores",
+    "lc": "LC",
+    "numericEquivalent": "Equivalencia numérica",
+    "genericCredits": "Los créditos de {{code}} son genéricos y no se convalidan directamente por ningún curso de la UW."
+  },
+  "search": {
+    "searchCcCourse": "Buscar curso de un community college",
+    "searchUwCourse": "Buscar curso de la UW",
+    "enterCourseName": "Introduce el nombre del curso…",
+    "collegeRequired": "Selecciona primero una institución para buscar este curso"
+  },
+  "candidates": {
+    "chooseAnEquivalency": "Elige una equivalencia",
+    "noCandidatesFound": "No se encontraron equivalencias posibles.",
+    "equivalent": "Equivalencia en la UW: {{value}}",
+    "requirement": "Requisito de la UW: {{value}}",
+    "effectiveDate": "Fecha de vigencia: {{value}}"
+  },
+  "sidebar": {
+    "transcriptCourses": "Cursos del historial académico",
+    "candidateSelected": "Equivalencia seleccionada"
+  },
+  "transcript": {
+    "backToImporter": "Volver a la importación",
+    "importAnyway": "Importar de todos modos",
+    "noTranscriptCoursesPending": "No quedan cursos pendientes del historial académico.",
+    "importToPlanner": "Importar al planificador",
+    "closeTranscriptImport": "Cerrar la importación del historial",
+    "position": "Curso {{position}} de {{total}}",
+    "success_one": "Se importó {{count}} curso al planificador.",
+    "success_other": "Se importaron {{count}} cursos al planificador.",
+    "missingTitle": "Cursos sin una equivalencia seleccionada"
+  }
+}

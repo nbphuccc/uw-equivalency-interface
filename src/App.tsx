@@ -130,6 +130,7 @@ function App() {
         >
           <option value="en" lang="en">{t("dashboard.english")}</option>
           <option value="vi" lang="vi">{t("dashboard.vietnamese")}</option>
+          <option value="es" lang="es">{t("dashboard.spanish")}</option>
         </select>
         <button type="button" className="theme-toggle" aria-label={themeLabel} title={themeLabel}
           onClick={() => setLightMode(current => !current)}>

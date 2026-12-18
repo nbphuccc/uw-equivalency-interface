@@ -8,7 +8,7 @@ let runtime: Promise<SQL> | undefined;
 const databases = new Map<string, Promise<Database>>();
 
 export function getDB(language = i18n.resolvedLanguage): Promise<Database> {
-  const file = language === "vi" ? "/equivalencies_vi.db" : "/equivalencies.db";
+  const file = language === "vi" || language === "es" ? `/equivalencies_${language}.db` : "/equivalencies.db";
   let pending = databases.get(file);
   if (!pending) {
     runtime ??= initSqlJs({ locateFile: () => "/sql-wasm.wasm" }).catch(error => {
@@ -16,7 +16,9 @@ export function getDB(language = i18n.resolvedLanguage): Promise<Database> {
       throw error;
     });
     pending = Promise.all([runtime, fetch(file).then(response => {
-      if (!response.ok) throw new Error(`Failed to load ${file} (${response.status})`);
+      if (!response.ok || response.headers.get("content-type")?.includes("text/html")) {
+        throw new Error(`Failed to load ${file} (${response.status})`);
+      }
       return response.arrayBuffer();
     })]).then(([SQL, buffer]) => new SQL.Database(new Uint8Array(buffer))).catch(error => {
       databases.delete(file);
