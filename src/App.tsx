@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SearchInput from "./components/SearchInput";
+import SearchHistory from "./components/SearchHistory";
 import ResultsTable from "./components/ResultsTable";
 import CurrentCourseToggler from "./components/CurrentCourseToggler";
 import { searchCcCourses, searchUwCourses } from "./db/queries";
@@ -17,6 +18,15 @@ import { matchesQuarterYear } from "./utils/determineEffectiveDateRange";
 
 import { useDatabaseLanguage } from "./hooks/useDatabaseLanguage";
 
+type CourseSearch = {
+  isUw: boolean;
+  college: string;
+  collegeLabel: string;
+  course: string;
+  activeOnly: boolean;
+  fromPlanner: boolean;
+};
+
 function App() {
   const { t, i18n } = useTranslation();
   const { language, changeLanguage, lookup, error } = useDatabaseLanguage();
@@ -32,7 +42,8 @@ function App() {
   const [selectedLabel, setSelectedLabel] = useState("");
   const [selectedCollege, setSelectedCollege] = useState("");
   const [searchCourse, setSearchCourse] = useState("");
-  const [search, setSearch] = useState<{ isUw: boolean; college: string; collegeLabel: string; course: string; activeOnly: boolean; fromPlanner: boolean }>();
+  const [history, setHistory] = useState({ entries: [] as CourseSearch[], index: -1 });
+  const search = history.entries.at(history.index);
   const activeLanguage = i18n.resolvedLanguage;
   const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], pastOnly: false, fromPlanner: false, search, language: activeLanguage, error: "" });
   const resultsSection = useRef<HTMLDivElement>(null);
@@ -65,7 +76,6 @@ function App() {
       year: searchDate.year,
     });
   }
-  const [isUWSearch, setIsUwSearch] = useState(false);
   const [plannerRows, setPlanner] = useState<Equivalency[]>([]);
 
   const planner = useMemo(() => plannerRows.map(lookup), [plannerRows, lookup]);
@@ -87,9 +97,20 @@ function App() {
     const college = collegeName || selectedCollege;
     if (!college || !course) return;
 
-    setIsUwSearch(isUw);
     const collegeLabel = college === selectedCollege ? selectedLabel : college;
-    setSearch({ isUw, college, collegeLabel, course, activeOnly, fromPlanner });
+    const entry = { isUw, college, collegeLabel, course, activeOnly, fromPlanner };
+    setHistory(({ entries }) => ({ entries: [...entries, entry], index: entries.length }));
+  };
+
+  const navigateSearch = (index: number) => {
+    const entry = history.entries[index];
+    if (!entry) return;
+    setHistory(current => ({ ...current, index }));
+    setSearchCourse(entry.course);
+    setSelectedCollege(entry.college);
+    setSelectedLabel(entry.collegeLabel);
+    setShowActiveOnly(entry.activeOnly);
+    if (entry.activeOnly) setSearchDate({});
   };
 
   useEffect(() => {
@@ -116,7 +137,7 @@ function App() {
     if (checked) setSearchDate({});
     setShowActiveOnly(checked);
 
-    if (isUWSearch) {
+    if (search?.isUw) {
       handleSearchByUwCourse(searchCourse, checked);
     } else {
       handleSearchByCcCourse(searchCourse, checked);
@@ -208,6 +229,7 @@ function App() {
             showActiveOnly={showActiveOnly}
           />
         </div>
+        <SearchHistory index={history.index} count={history.entries.length} onNavigate={navigateSearch} />
       </section>
 
       {/* Loading */}

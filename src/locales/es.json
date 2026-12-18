@@ -106,7 +106,9 @@
     "noMatch": "Ningún curso de {{target}} equivale a {{course}} de {{source}}.",
     "outsideDate": "Ningún curso de {{target}} equivale a {{course}} de {{source}} en {{quarter}} de {{year}}. Borra los campos de trimestre y año para ver otras versiones disponibles.",
     "pastOnly": "Actualmente, ningún curso de {{target}} equivale a {{course}} de {{source}}. Desactiva el filtro «Solo cursos activos» para ver las versiones anteriores disponibles.",
-    "searchCcCourse": "Buscar curso de un community college",
+    "prevSearch": "Búsqueda anterior",
+    "nextSearch": "Búsqueda siguiente",
+    "searchCcCourse": "Buscar curso de un CC",
     "searchUwCourse": "Buscar curso de la UW",
     "enterCourseName": "Introduce el nombre del curso…",
     "collegeRequired": "Selecciona primero una institución para buscar este curso"

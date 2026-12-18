@@ -235,6 +235,11 @@
   cursor: pointer;
 }
 
+.transcript-modal-nav-button:enabled:hover {
+  background: #e0e7ff;
+  border-color: #818cf8;
+}
+
 .transcript-modal-nav-button:disabled {
   color: #596270;
   background: #f3f4f6;

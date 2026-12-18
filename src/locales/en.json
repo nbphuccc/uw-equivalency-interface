@@ -106,6 +106,8 @@
     "noMatch": "No course at {{target}} is equivalent to {{course}} at {{source}}.",
     "outsideDate": "No course at {{target}} is equivalent to {{course}} at {{source}} in {{quarter}} {{year}}. Clear the Quarter and Year fields to see other available versions.",
     "pastOnly": "No course at {{target}} is equivalent to {{course}} at {{source}} currently. Turn off the Active Courses Only filter to see available past versions.",
+    "prevSearch": "Prev Search",
+    "nextSearch": "Next Search",
     "searchCcCourse": "Search CC Course",
     "searchUwCourse": "Search UW Course",
     "enterCourseName": "Enter course name...",

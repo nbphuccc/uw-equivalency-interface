@@ -1,0 +1,26 @@
+.search-history {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search-history button {
+  padding: 10px 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  color: #1f2937;
+  background: white;
+  cursor: pointer;
+}
+
+.search-history button:enabled:hover {
+  background: #e0e7ff;
+  border-color: #818cf8;
+}
+
+.search-history button:disabled {
+  color: #596270;
+  background: #f3f4f6;
+  opacity: 1;
+  cursor: not-allowed;
+}

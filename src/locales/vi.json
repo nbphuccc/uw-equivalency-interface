@@ -106,6 +106,8 @@
     "noMatch": "Không có môn nào tại {{target}} tương đương với {{course}} tại {{source}}.",
     "outsideDate": "Không có môn nào tại {{target}} tương đương với {{course}} tại {{source}} trong học kỳ {{quarter}} năm {{year}}. Xóa khung Học kỳ và Năm để xem các phiên bản khác.",
     "pastOnly": "Hiện không có môn nào tại {{target}} tương đương với {{course}} tại {{source}}. Tắt bộ lọc «Chỉ hiện lớp hiện hành» để xem các phiên bản trước đây.",
+    "prevSearch": "Tra cứu trước",
+    "nextSearch": "Tra cứu tiếp theo",
     "searchCcCourse": "Tra cứu môn tại cao đẳng",
     "searchUwCourse": "Tra cứu môn tại UW",
     "enterCourseName": "Nhập tên môn học...",
