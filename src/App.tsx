@@ -32,13 +32,13 @@ function App() {
   const [selectedLabel, setSelectedLabel] = useState("");
   const [selectedCollege, setSelectedCollege] = useState("");
   const [searchCourse, setSearchCourse] = useState("");
-  const [search, setSearch] = useState<{ isUw: boolean; college: string; course: string; activeOnly: boolean; fromPlanner: boolean }>();
+  const [search, setSearch] = useState<{ isUw: boolean; college: string; collegeLabel: string; course: string; activeOnly: boolean; fromPlanner: boolean }>();
   const activeLanguage = i18n.resolvedLanguage;
-  const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], fromPlanner: false, search, language: activeLanguage, error: "" });
+  const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], pastOnly: false, fromPlanner: false, search, language: activeLanguage, error: "" });
   const resultsSection = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (searchResult.fromPlanner && searchResult.rows.length > 0) {
+    if (searchResult.fromPlanner) {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       resultsSection.current?.scrollIntoView({
         behavior: reduceMotion ? "instant" : "smooth",
@@ -53,6 +53,18 @@ function App() {
   const displayedRows = loading ? [] : dateFilterActive
     ? searchResult.rows.filter(row => matchesQuarterYear(row.effective_date, searchDate))
     : searchResult.rows;
+  let emptyMessage = "";
+  if (search && !loading && !searchResult.error && displayedRows.length === 0) {
+    const reason = searchResult.rows.length ? "outsideDate" : searchResult.pastOnly ? "pastOnly" : "noMatch";
+    const quarters: Record<string, string> = { AUT: "autumn", WIN: "winter", SPR: "spring", SUM: "summer" };
+    emptyMessage = t(`search.${reason}`, {
+      source: search.isUw ? "UW" : search.collegeLabel,
+      target: search.isUw ? search.collegeLabel : "UW",
+      course: search.course,
+      quarter: searchDate.quarter && t(`dateFilter.${quarters[searchDate.quarter]}`),
+      year: searchDate.year,
+    });
+  }
   const [isUWSearch, setIsUwSearch] = useState(false);
   const [plannerRows, setPlanner] = useState<Equivalency[]>([]);
 
@@ -76,17 +88,21 @@ function App() {
     if (!college || !course) return;
 
     setIsUwSearch(isUw);
-    setSearch({ isUw, college, course, activeOnly, fromPlanner });
+    const collegeLabel = college === selectedCollege ? selectedLabel : college;
+    setSearch({ isUw, college, collegeLabel, course, activeOnly, fromPlanner });
   };
 
   useEffect(() => {
     if (!search) return;
     let active = true;
     const query = search.isUw ? searchUwCourses : searchCcCourses;
-    void query(search.college, search.course, search.activeOnly).then(rows => {
-      if (active) setSearchResult({ rows, fromPlanner: search.fromPlanner, search, language: activeLanguage, error: "" });
+    void query(search.college, search.course, search.activeOnly).then(async rows => {
+      if (!active) return;
+      const pastOnly = search.activeOnly && rows.length === 0 &&
+        (await query(search.college, search.course, false)).length > 0;
+      if (active) setSearchResult({ rows, pastOnly, fromPlanner: search.fromPlanner, search, language: activeLanguage, error: "" });
     }).catch(error => {
-      if (active) setSearchResult({ rows: [], fromPlanner: false, search, language: activeLanguage, error: String(error) });
+      if (active) setSearchResult({ rows: [], pastOnly: false, fromPlanner: false, search, language: activeLanguage, error: String(error) });
     });
     return () => { active = false; };
   }, [search, activeLanguage]);
@@ -214,6 +230,7 @@ function App() {
 
       {/* Results */}
       <div className="results-section" ref={resultsSection}>
+        {emptyMessage && <p role="status">{emptyMessage}</p>}
         <ResultsTable
           showActiveOnly={showActiveOnly}
           results={displayedRows}

@@ -76,7 +76,13 @@
   background-color: var(--import-button-hover);
 }
 
-.import-transcript-button:disabled,
+.import-transcript-button:disabled {
+  background-color: #64748b;
+  border-color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
 .import-planner-button:disabled {
   border-color: #494251;
   background-color: #2e2939;

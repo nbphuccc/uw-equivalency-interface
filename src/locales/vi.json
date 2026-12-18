@@ -103,6 +103,9 @@
     "genericCredits": "{{code}} là tín chỉ \"thường\" và KHÔNG ĐƯỢC công nhận tương đương trực tiếp với bất kỳ môn học cụ thể nào ở UW."
   },
   "search": {
+    "noMatch": "Không có môn nào tại {{target}} tương đương với {{course}} tại {{source}}.",
+    "outsideDate": "Không có môn nào tại {{target}} tương đương với {{course}} tại {{source}} trong học kỳ {{quarter}} năm {{year}}. Xóa khung Học kỳ và Năm để xem các phiên bản khác.",
+    "pastOnly": "Hiện không có môn nào tại {{target}} tương đương với {{course}} tại {{source}}. Tắt bộ lọc «Chỉ hiện lớp hiện hành» để xem các phiên bản trước đây.",
     "searchCcCourse": "Tra cứu môn tại cao đẳng",
     "searchUwCourse": "Tra cứu môn tại UW",
     "enterCourseName": "Nhập tên môn học...",
