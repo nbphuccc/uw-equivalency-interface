@@ -73,8 +73,9 @@
     "empty": "Chưa có môn học nào trong bảng kế hoạch."
   },
   "plannerExport": {
+    "failed": "Không thể xuất PDF. Vui lòng thử lại.",
     "exportToPdf": "Xuất PDF",
-    "title": "Kế hoạch chuyển tiếp vào UW",
+    "title": "Bảng kế hoạch chuyển tiếp vào UW",
     "filename": "planner.pdf"
   },
   "dateFilter": {

@@ -73,6 +73,7 @@
     "empty": "No courses have been added to the planner."
   },
   "plannerExport": {
+    "failed": "PDF export failed. Please try again.",
     "exportToPdf": "Export to PDF",
     "title": "UW Transfer Planner",
     "filename": "planner.pdf"
