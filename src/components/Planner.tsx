@@ -113,7 +113,7 @@ export default function Planner({
                     <span>{t("common.uwEquivalent")}</span>
                     <span>{t("common.uwReq")}</span>
                     <span>{t("common.effectiveDate")}</span>
-                    <span>{t("planner.remove")}</span>
+                    <span />
                   </div>
 
                   {rows.map((row, index) => (

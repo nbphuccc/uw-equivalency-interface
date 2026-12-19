@@ -39,7 +39,7 @@ h3.department-header {
 
 .results-grid {
   display: grid;
-  grid-template-columns: 120px 4fr 4fr 1fr 2fr 0.75fr;
+  grid-template-columns: 120px 4fr 4fr 1fr 2fr 0.5fr;
   gap: 50px;
   align-items: center;
 }
@@ -241,7 +241,10 @@ h3.department-header {
 }
 
 button.planner-remove-button {
-  padding: 6px;
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  padding: 0;
   border: none;
   background-color: transparent;
   appearance: none;

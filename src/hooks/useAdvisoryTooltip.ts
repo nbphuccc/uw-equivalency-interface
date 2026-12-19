@@ -1,4 +1,5 @@
-import { useCallback, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
+import i18n from "../i18n";
 import { getAdvisoryDetails } from "../db/queries";
 import type { AdvisoryTooltipHandlers, TooltipData } from "../types/type";
 
@@ -28,9 +29,8 @@ export function useAdvisoryTooltip() {
     }
 
     const data = await getAdvisoryDetails(college, department, code);
-    if (!data) return;
+    if (!data || currentRequest !== request.current) return;
     cache.current.set(key, data);
-    if (currentRequest !== request.current) return;
 
     setTooltip((t) => ({
       ...t,
@@ -53,6 +53,15 @@ export function useAdvisoryTooltip() {
     request.current++;
     setTooltip((t) => ({ ...t, visible: false }));
   }, []);
+
+  useEffect(() => {
+    const resetTooltip = () => {
+      cache.current.clear();
+      hideTooltip();
+    };
+    i18n.on("languageChanged", resetTooltip);
+    return () => { i18n.off("languageChanged", resetTooltip); };
+  }, [hideTooltip]);
 
   const tooltipHandlers: AdvisoryTooltipHandlers = {
     showMessage(message) {

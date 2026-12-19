@@ -1,8 +1,6 @@
 .import-controls {
   box-sizing: border-box;
-  width: 420px;
-  max-width: 100%;
-  grid-column: 2;
+  width: 100%;
 }
 
 .import-controls-buttons {

@@ -13,7 +13,7 @@
     "importTranscript": "Importar historial académico",
     "course": "Curso",
     "uwEquivalent": "Equivalencia en la UW",
-    "uwReq": "Requisito de la UW",
+    "uwReq": "Tipo de crédito",
     "effectiveDate": "Fecha de vigencia",
     "currentVersion": "Versión actual",
     "foreignLanguage": "Lengua extranjera",
@@ -65,7 +65,6 @@
     "hint": "Sube tu historial académico no oficial para importar cursos al planificador. Tu navegador procesa el historial localmente, sin enviarlo a ningún servidor."
   },
   "planner": {
-    "remove": "Quitar",
     "removeFromPlanner": "Quitar del planificador",
     "count": "Planificador ({{count}})",
     "removeCourse": "Quitar {{course}} del planificador",

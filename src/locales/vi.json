@@ -13,7 +13,7 @@
     "importTranscript": "Nhập bảng điểm",
     "course": "Môn học",
     "uwEquivalent": "Môn tương đương tại UW",
-    "uwReq": "Yêu cầu UW",
+    "uwReq": "Loại tín chỉ",
     "effectiveDate": "Ngày bắt đầu hiệu lực",
     "currentVersion": "Lớp hiện hành",
     "foreignLanguage": "Ngoại ngữ",
@@ -65,7 +65,6 @@
     "hint": "Đăng tải bảng điểm của bạn để nhập các môn học vào bảng kế hoạch. Bảng điểm được xử lý ngay trong trình duyệt của bạn và không bao giờ được gửi đến máy chủ khác."
   },
   "planner": {
-    "remove": "Xóa",
     "removeFromPlanner": "Xóa khỏi bảng kế hoạch",
     "count": "Bảng kế hoạch ({{count}})",
     "removeCourse": "Xóa {{course}} khỏi bảng kế hoạch",

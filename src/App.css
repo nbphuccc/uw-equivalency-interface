@@ -7,21 +7,15 @@
 
 .college-tools {
   display: grid;
-  grid-template-columns: max-content 420px;
-  column-gap: 8px;
-  row-gap: 12px;
-  width: max-content;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: min(100%, 480px);
   margin: 0 auto 16px;
 }
 
 /* Let the selector's label and controls use the parent grid. */
 .college-tools > .college-selector {
   display: contents;
-}
-
-.college-tools .college-selector-label {
-  grid-column: 1;
-  align-self: start;
 }
 
 .course-search-panel {
@@ -96,23 +90,6 @@
 
   .college-tools {
     width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .college-tools .college-selector-label {
-    justify-self: start;
-    margin-top: 0;
-    color: var(--text-h);
-  }
-
-  .college-tools .college-select-wrapper,
-  .college-tools .import-controls {
-    width: 100%;
-  }
-
-  .college-tools .import-controls {
-    grid-column: 1;
   }
 }
 .dashboard {

@@ -1,6 +1,6 @@
 .college-selector-label {
-  margin-top: 8px;
-  color: #d1d1d1;
+  justify-self: start;
+  color: var(--text-h);
   font-size: 1.1rem;
   font-weight: 600;
   white-space: nowrap;
@@ -69,7 +69,7 @@
 
 .college-select-wrapper {
   position: relative;
-  width: 420px;
+  width: 100%;
 }
 
 .college-selected-logo {

@@ -247,7 +247,7 @@ async function extractPlannerRows(
       );
 
       const uwReqHeader = line.items.find(
-        (item) => item.text === legacyHeader("common.uwReq")
+        (item) => item.text === "UW Req" || item.text === legacyHeader("common.uwReq")
       );
 
       const effectiveDateHeader = line.items.find(
