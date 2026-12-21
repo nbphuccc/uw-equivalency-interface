@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useEffect, useRef } from "react";
+import { useTranscriptCourseScroll } from "../hooks/useScrolling";
 import type { ReviewCourse } from "../types/type";
 
 type Props = {
@@ -10,10 +10,7 @@ type Props = {
 
 export default function TranscriptCourseSidebar({ courses, currentIndex, onNavigate }: Props) {
   const { t } = useTranslation();
-  const activeCourseButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    activeCourseButton.current?.scrollIntoView({ block: "nearest" });
-  }, [currentIndex]);
+  const activeCourseButton = useTranscriptCourseScroll(currentIndex);
 
   return (
     <nav className="transcript-course-sidebar" aria-label={t("sidebar.transcriptCourses")}>

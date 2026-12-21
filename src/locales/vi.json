@@ -68,7 +68,7 @@
   "planner": {
     "dragHint": "Kéo môn để sắp xếp.",
     "inactiveWithoutDate": "Môn này không còn được dạy và không có ngày hiệu lực hợp lệ. Vui lòng liên hệ với cố vấn của bạn.",
-    "outsideEffectiveRange": "Học kỳ được xếp cho môn học tương đương này nằm ngoài thời gian hiệu lực.",
+    "outsideEffectiveRange": "Học kỳ được xếp cho môn tương đương này nằm ngoài thời gian hiệu lực.",
     "noQuarters": "Chưa có học kỳ nào trong bảng kế hoạch.",
     "save": "Lưu",
     "cancel": "Hủy",

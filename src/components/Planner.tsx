@@ -1,3 +1,4 @@
+import { useQuarterScroll } from "../hooks/useScrolling";
 import { usePlannerDrag } from "../hooks/usePlannerDrag";
 import HelpBadge from "./HelpBadge";
 import { isValidYear, showYearError } from "../utils/yearValidation";
@@ -154,32 +155,7 @@ export default function Planner({
     return () => observer.disconnect();
   }, [byQuarter, planner]);
   const [added, setAdded] = useState<number[]>([]);
-  const quarterToReveal = useRef<number | null>(null);
-  useLayoutEffect(() => {
-    if (quarterToReveal.current === null) return;
-    const content = plannerContentRef.current;
-    const wrapper = content?.parentElement;
-    const quarter = content?.querySelector(
-      `[data-quarter-key="${quarterToReveal.current}"]`
-    );
-    if (!quarter || !wrapper || !content || !isExpanded) {
-      quarterToReveal.current = null;
-      return;
-    }
-    // Wait for the animated wrapper to reach the new content height.
-    function alignQuarter() {
-      if (Math.abs(wrapper!.clientHeight - content!.scrollHeight) > 1) return;
-      quarterToReveal.current = null;
-      observer.disconnect();
-      window.scrollBy({
-        top: quarter!.getBoundingClientRect().bottom - document.documentElement.clientHeight,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
-    }
-    const observer = new ResizeObserver(alignQuarter);
-    observer.observe(wrapper);
-    return () => observer.disconnect();
-  }, [added, isExpanded]);
+  const { scrollToNewQuarter, scrollToExpandedQuarter } = useQuarterScroll(plannerContentRef, added, isExpanded);
   const [draftSeason, setDraftSeason] = useState<number>();
   const [draftYear, setDraftYear] = useState<string>();
   const [duplicateQuarter, setDuplicateQuarter] = useState(false);
@@ -242,7 +218,9 @@ export default function Planner({
       onBlur={tooltipHandlers.hideTooltip} />;
   }
   function assignCourse(id: string, key?: number) {
-    if (!planner.some(row => String(row.rowid) === id)) return;
+    const course = planner.find(row => String(row.rowid) === id);
+    if (!course || termKey(course) === key) return;
+    scrollToExpandedQuarter(key);
     setAdded(terms);
     setPlanner(rows => rows.map(row => String(row.rowid) === id
       ? { ...row, quarter: key === undefined ? undefined : seasons[key % 4],
@@ -301,7 +279,7 @@ export default function Planner({
               return;
             }
             setDuplicateQuarter(false);
-            quarterToReveal.current = target;
+            scrollToNewQuarter(target);
             setAdded(previous => [...new Set([...previous, target])]);
             setDraftYear(undefined);
             setDraftSeason(undefined);

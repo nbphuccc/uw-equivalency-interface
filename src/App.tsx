@@ -1,5 +1,6 @@
+import { useSearchResultScroll } from "./hooks/useScrolling";
 import { useTranslation } from "react-i18next";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import SearchInput from "./components/SearchInput";
 import SearchHistory from "./components/SearchHistory";
 import ResultsTable from "./components/ResultsTable";
@@ -45,27 +46,7 @@ function App() {
   const search = history.entries.at(history.index);
   const activeLanguage = i18n.resolvedLanguage;
   const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], pastOnly: false, fromPlanner: false, search, language: activeLanguage, error: "" });
-  const resultsSection = useRef<HTMLDivElement>(null);
-  const pendingScroll = useRef<CourseSearch | undefined>(undefined);
-
-  useEffect(() => {
-    let target: Element | null = resultsSection.current;
-    if (!searchResult.fromPlanner) {
-      if (!searchResult.search || pendingScroll.current !== searchResult.search) return;
-      pendingScroll.current = undefined;
-      target = target?.querySelector(".results-row, [role='status']") ?? null;
-      if (!target) return;
-      const { top, bottom } = target.getBoundingClientRect();
-      if (bottom > 0 && top < window.innerHeight) return;
-    }
-    if (target) {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({
-        behavior: reduceMotion ? "instant" : "smooth",
-        block: "start",
-      });
-    }
-  }, [searchResult]);
+  const { resultsSection, requestSearchScroll } = useSearchResultScroll(searchResult);
   const loading = !!search && (searchResult.search !== search || searchResult.language !== activeLanguage);
   const [showActiveOnly, setShowActiveOnly] = useState(true);
   const [searchDate, setSearchDate] = useState<QuarterYear>({});
@@ -109,14 +90,14 @@ function App() {
 
     const collegeLabel = college === selectedCollege ? selectedLabel : college;
     const entry = { isUw, college, collegeLabel, course, activeOnly, fromPlanner };
-    pendingScroll.current = scrollIfHidden && !fromPlanner ? entry : undefined;
+    requestSearchScroll(scrollIfHidden && !fromPlanner ? entry : undefined);
     setHistory(({ entries }) => ({ entries: [...entries, entry], index: entries.length }));
   };
 
   const navigateSearch = (index: number) => {
     const entry = history.entries[index];
     if (!entry) return;
-    pendingScroll.current = undefined;
+    requestSearchScroll();
     setHistory(current => ({ ...current, index }));
     setSearchCourse(entry.course);
     setSelectedCollege(entry.college);

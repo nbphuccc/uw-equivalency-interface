@@ -1,3 +1,4 @@
+import { useDragEdgeScroll } from "./useScrolling";
 import { useEffect, useRef } from "react";
 import type { Equivalency } from "../types/type";
 
@@ -95,72 +96,20 @@ export function usePlannerDrag({ byQuarter, plannerContentRef, hideTooltip, assi
     }
   }
 
+  useDragEdgeScroll(byQuarter, pointerDrag);
   useEffect(() => {
     if (!byQuarter) return;
-    let frame = 0;
-    let speed = 0;
-    let previousTime = 0;
-
-    function stop() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      previousTime = 0;
-    }
-
-    function scroll(time: number) {
-      const elapsed = previousTime ? Math.min(time - previousTime, 40) : 16;
-      previousTime = time;
-      window.scrollBy({ top: speed * elapsed, behavior: "instant" });
-      frame = requestAnimationFrame(scroll);
-    }
-
-    function track(event: DragEvent) {
-      if (!event.dataTransfer?.types.includes("application/x-planner-course")) return;
-      trackPosition(event.clientY);
-    }
-
-    function trackPointer(event: PointerEvent) {
-      if (pointerDrag.current?.active) trackPosition(event.clientY);
-    }
-
-    function trackPosition(y: number) {
-      const edge = Math.min(80, window.innerHeight / 4);
-      speed = y < edge ? (y - edge) / edge : Math.max(0, (y - window.innerHeight + edge) / edge);
-      if (!speed) stop();
-      else if (!frame) frame = requestAnimationFrame(scroll);
-    }
-
-    function leave(event: DragEvent) {
-      if (!event.relatedTarget) stop();
-    }
-
     function cancelPointerDrag(event: KeyboardEvent) {
       if (event.key !== "Escape" || !pointerDrag.current) return;
       suppressClick.current = pointerDrag.current.active;
       pointerDrag.current = null;
       clearSilhouette();
-      stop();
     }
 
     window.addEventListener("keydown", cancelPointerDrag);
-    window.addEventListener("pointermove", trackPointer);
-    window.addEventListener("pointerup", stop);
-    window.addEventListener("lostpointercapture", stop);
-    window.addEventListener("dragover", track, true);
-    window.addEventListener("dragleave", leave, true);
-    window.addEventListener("drop", stop, true);
-    window.addEventListener("dragend", stop, true);
     return () => {
       clearSilhouette();
-      stop();
       window.removeEventListener("keydown", cancelPointerDrag);
-      window.removeEventListener("pointermove", trackPointer);
-      window.removeEventListener("pointerup", stop);
-      window.removeEventListener("lostpointercapture", stop);
-      window.removeEventListener("dragover", track, true);
-      window.removeEventListener("dragleave", leave, true);
-      window.removeEventListener("drop", stop, true);
-      window.removeEventListener("dragend", stop, true);
     };
   }, [byQuarter]);
 
