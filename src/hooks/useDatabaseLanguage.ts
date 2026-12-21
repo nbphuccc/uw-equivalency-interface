@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { getDB } from "../db/loadDB";
 import type { Equivalency } from "../types/type";
 
+import { loadQuarterMatcher, type QuarterMatcher } from "../utils/determineEffectiveDateRange";
+
 function rowLookup(db: Awaited<ReturnType<typeof getDB>>) {
   const cache = new Map<number, Equivalency>();
   return (row: Equivalency) => {
@@ -25,11 +27,12 @@ export function useDatabaseLanguage() {
   const [language, setLanguage] = useState("en");
   const [lookup, setLookup] = useState(() => (row: Equivalency) => row);
   const [error, setError] = useState("");
+  const [matchesQuarterYear, setMatcher] = useState<QuarterMatcher>();
   const request = useRef(0);
 
   useEffect(() => {
     let active = true;
-    getDB("en").catch(error => { if (active) setError(String(error)); });
+    loadQuarterMatcher().then(matcher => { if (active) setMatcher(() => matcher); }).catch(error => { if (active) setError(String(error)); });
     return () => { active = false; };
   }, []);
 
@@ -49,5 +52,5 @@ export function useDatabaseLanguage() {
     }
   }
 
-  return { language, changeLanguage, lookup, error };
+  return { language, changeLanguage, lookup, matchesQuarterYear, error };
 }

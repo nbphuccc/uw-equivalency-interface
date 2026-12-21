@@ -5,9 +5,10 @@ import TranscriptCourseSidebar from "./TranscriptCourseSidebar";
 import QuarterYearFilter from "./QuarterYearFilter";
 import TranscriptCandidatePicker from "./TranscriptCandidatePicker";
 import "./TranscriptImportModal.css";
-import { matchesQuarterYear } from "../utils/determineEffectiveDateRange";
+import type { QuarterMatcher } from "../utils/determineEffectiveDateRange";
 
 type Props = {
+  matchesQuarterYear?: QuarterMatcher;
   tooltipHandlers: AdvisoryTooltipHandlers;
   courses: ReviewCourse[];
   onSavePending: (courses: ReviewCourse[]) => void;
@@ -18,6 +19,7 @@ type Props = {
 
 export default function TranscriptImportModal({
   tooltipHandlers,
+  matchesQuarterYear,
   courses,
   onSavePending,
   planner,
@@ -32,10 +34,10 @@ export default function TranscriptImportModal({
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const currentCourse = courseList[currentIndex];
-  const visibleCandidates = currentCourse?.candidates.filter(candidate => matchesQuarterYear(candidate.effective_date, currentCourse)) ?? [];
+  const visibleCandidates = currentCourse?.candidates.filter(candidate => matchesQuarterYear?.(candidate.rowid, currentCourse)) ?? [];
   const [screen, setScreen] = useState<"review" | "missing" | "success">("review");
   const missingCourses = courseList.filter(course => !course.selected);
-  const selectedCandidates = courseList.flatMap(course => course.selected ? [course.selected] : []);
+  const selectedCandidates = courseList.flatMap(course => course.selected ? [course.quarter && course.year ? { ...course.selected, quarter: course.quarter, year: course.year } : planner.find(row => row.rowid === course.selected?.rowid) ?? course.selected] : []);
 
   useEffect(() => {
     if (screen !== "success") return;
@@ -47,7 +49,7 @@ export default function TranscriptImportModal({
     onSavePending(courseList.map((course, index) => {
       if (index !== currentIndex) return course;
       const updated = { ...course, ...change };
-      if (updated.selected && !matchesQuarterYear(updated.selected.effective_date, updated)) {
+      if (updated.selected && matchesQuarterYear?.(updated.selected.rowid, updated) === false) {
         updated.selected = undefined;
       }
       return updated;

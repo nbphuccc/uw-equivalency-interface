@@ -14,7 +14,6 @@ import ImportControls from "./components/ImportControls";
 import "./App.css";
 import TranscriptImportModal from "./components/TranscriptImportModal";
 import QuarterYearFilter from "./components/QuarterYearFilter";
-import { matchesQuarterYear } from "./utils/determineEffectiveDateRange";
 
 import { useDatabaseLanguage } from "./hooks/useDatabaseLanguage";
 
@@ -29,7 +28,7 @@ type CourseSearch = {
 
 function App() {
   const { t, i18n } = useTranslation();
-  const { language, changeLanguage, lookup, error } = useDatabaseLanguage();
+  const { language, changeLanguage, lookup, matchesQuarterYear, error } = useDatabaseLanguage();
   const [lightMode, setLightMode] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = lightMode ? "light" : "dark";
@@ -47,11 +46,21 @@ function App() {
   const activeLanguage = i18n.resolvedLanguage;
   const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], pastOnly: false, fromPlanner: false, search, language: activeLanguage, error: "" });
   const resultsSection = useRef<HTMLDivElement>(null);
+  const pendingScroll = useRef<CourseSearch | undefined>(undefined);
 
   useEffect(() => {
-    if (searchResult.fromPlanner) {
+    let target: Element | null = resultsSection.current;
+    if (!searchResult.fromPlanner) {
+      if (!searchResult.search || pendingScroll.current !== searchResult.search) return;
+      pendingScroll.current = undefined;
+      target = target?.querySelector(".results-row, [role='status']") ?? null;
+      if (!target) return;
+      const { top, bottom } = target.getBoundingClientRect();
+      if (bottom > 0 && top < window.innerHeight) return;
+    }
+    if (target) {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      resultsSection.current?.scrollIntoView({
+      target.scrollIntoView({
         behavior: reduceMotion ? "instant" : "smooth",
         block: "start",
       });
@@ -62,7 +71,7 @@ function App() {
   const [searchDate, setSearchDate] = useState<QuarterYear>({});
   const dateFilterActive = Boolean(searchDate.quarter) && searchDate.year !== undefined;
   const displayedRows = loading ? [] : dateFilterActive
-    ? searchResult.rows.filter(row => matchesQuarterYear(row.effective_date, searchDate))
+    ? searchResult.rows.filter(row => matchesQuarterYear?.(row.rowid, searchDate))
     : searchResult.rows;
   let emptyMessage = "";
   if (search && !loading && !searchResult.error && displayedRows.length === 0) {
@@ -78,7 +87,7 @@ function App() {
   }
   const [plannerRows, setPlanner] = useState<Equivalency[]>([]);
 
-  const planner = useMemo(() => plannerRows.map(lookup), [plannerRows, lookup]);
+  const planner = useMemo(() => plannerRows.map(row => ({ ...row, ...lookup(row) })), [plannerRows, lookup]);
 
   const {tooltip, tooltipHandlers} = useAdvisoryTooltip();
   const [transcripts, setTranscripts] = useState<Record<string, ReviewCourse[]>>({});
@@ -92,19 +101,22 @@ function App() {
     course: string,
     activeOnly: boolean,
     collegeName?: string,
-    fromPlanner = false
+    fromPlanner = false,
+    scrollIfHidden = true
   ) => {
     const college = collegeName || selectedCollege;
     if (!college || !course) return;
 
     const collegeLabel = college === selectedCollege ? selectedLabel : college;
     const entry = { isUw, college, collegeLabel, course, activeOnly, fromPlanner };
+    pendingScroll.current = scrollIfHidden && !fromPlanner ? entry : undefined;
     setHistory(({ entries }) => ({ entries: [...entries, entry], index: entries.length }));
   };
 
   const navigateSearch = (index: number) => {
     const entry = history.entries[index];
     if (!entry) return;
+    pendingScroll.current = undefined;
     setHistory(current => ({ ...current, index }));
     setSearchCourse(entry.course);
     setSelectedCollege(entry.college);
@@ -137,11 +149,7 @@ function App() {
     if (checked) setSearchDate({});
     setShowActiveOnly(checked);
 
-    if (search?.isUw) {
-      handleSearchByUwCourse(searchCourse, checked);
-    } else {
-      handleSearchByCcCourse(searchCourse, checked);
-    }
+    searchCourses(search?.isUw ?? false, searchCourse, checked, undefined, false, false);
   };
 
   const handleSelectCollege = (collegeName: string, collegeGroup: string) => {
@@ -239,6 +247,7 @@ function App() {
       {/* Planner */}
       <div className="planner-section">
         <Planner
+          matchesQuarterYear={matchesQuarterYear}
           showActiveOnly={showActiveOnly}
           planner={planner}
           setSearchCourse={setSearchCourse}
@@ -256,6 +265,7 @@ function App() {
         <ResultsTable
           showActiveOnly={showActiveOnly}
           results={displayedRows}
+          plannerDate={dateFilterActive ? searchDate : undefined}
           setSearchCourse={setSearchCourse}
           onSearchCc={handleSearchByCcCourse}
           onSearchUw={handleSearchByUwCourse}
@@ -267,6 +277,7 @@ function App() {
 
       {showTranscriptModal && transcriptCandidates && (
         <TranscriptImportModal
+          matchesQuarterYear={matchesQuarterYear}
           tooltipHandlers={tooltipHandlers}
           courses={transcriptCandidates}
           planner={planner}

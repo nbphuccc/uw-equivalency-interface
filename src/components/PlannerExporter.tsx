@@ -4,14 +4,15 @@ import { useTranslation } from "react-i18next";
 import "./PlannerExporter.css";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-import type { Equivalency } from "../types/type";
+import type { Equivalency, PlannerMetadata } from "../types/type";
 import { groupByCommunityCollege } from "../utils/groupBy";
 
 type Props = {
   planner: Equivalency[];
+  quarters?: { title: string; season?: string; rows: Equivalency[] }[];
 };
 
-export default function PlannerExporter({ planner }: Props) {
+export default function PlannerExporter({ planner, quarters }: Props) {
   const { t, i18n } = useTranslation();
   const [exporting, setExporting] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -47,21 +48,24 @@ export default function PlannerExporter({ planner }: Props) {
       let currentY = 25;
       const pageHeight = pdf.internal.pageSize.getHeight();
 
-      Object.entries(groupedByCollege).forEach(
-        ([collegeName, rows]) => {
-          // Prevent the subheader from appearing alone near page bottom.
-          if (currentY > pageHeight - 35) {
-            pdf.addPage();
-            currentY = 15;
-          }
+      function ensureSpace(height: number) {
+        if (currentY + height <= pageHeight) return;
+        pdf.addPage();
+        currentY = 15;
+      }
 
-          // College subheader
-          pdf.setFontSize(13);
-          pdf.setFont(family, "bold");
-          pdf.text(collegeName, 14, currentY);
+      function heading(text: string, size: number, indent = 0, spacingAfter = 2) {
+        pdf.setTextColor(32, 29, 38);
+        pdf.setFont(family, "bold");
+        pdf.setFontSize(size);
+        pdf.text(text, 14 + indent, currentY);
+        currentY += spacingAfter;
+      }
 
+      type Palette = { header: string; stripe: string };
+      function table(rows: Equivalency[], palette?: Palette, spacingAfter = 10) {
           autoTable(pdf, {
-            startY: currentY + 4,
+            startY: currentY,
 
             head: [headers],
 
@@ -80,13 +84,14 @@ export default function PlannerExporter({ planner }: Props) {
             },
 
             headStyles: {
-              fillColor: [75, 46, 131],
-              textColor: [255, 255, 255],
+              fillColor: palette?.header ?? "#4b2e83",
+              textColor: palette ? "#201d26" : "#ffffff",
               fontStyle: "bold",
             },
 
+            bodyStyles: { fillColor: "#ffffff" },
             alternateRowStyles: {
-              fillColor: [245, 245, 245],
+              fillColor: palette?.stripe ?? "#f1ecf8",
             },
 
             styles: {
@@ -107,19 +112,50 @@ export default function PlannerExporter({ planner }: Props) {
             };
           };
 
-          currentY = tableResult.lastAutoTable.finalY + 10;
-        }
-      );
+          currentY = tableResult.lastAutoTable.finalY + spacingAfter;
+      }
 
-      /*
-      * Store only the visible fields needed to query and
-      * validate each course during import.
-      */
-      const metadata = {
+      const colleges = Object.entries(groupedByCollege);
+      if (quarters) {
+        const singleCollege = colleges.length === 1;
+        const colors: Record<string, Palette> = {
+          AUT: { header: "#ebb087", stripe: "#fbeee5" },
+          WIN: { header: "#a5cffa", stripe: "#eaf4fe" },
+          SPR: { header: "#efb4cf", stripe: "#fceef5" },
+          SUM: { header: "#eddb84", stripe: "#fbf7e4" },
+        };
+        if (singleCollege) heading(colleges[0][0], 15, 0, 8);
+        for (const quarter of quarters) {
+          ensureSpace(singleCollege ? 40 : 48);
+          const palette = quarter.season ? colors[quarter.season] : undefined;
+          heading(quarter.title, singleCollege ? 12 : 15, singleCollege ? 6 : 0, singleCollege ? 2 : 8);
+          if (singleCollege && quarter.rows.length) table(quarter.rows, palette);
+          if (!singleCollege) {
+            const groups = Object.entries(groupByCommunityCollege(quarter.rows));
+            for (const [index, [college, rows]] of groups.entries()) {
+              ensureSpace(38);
+              heading(college, 12, 6);
+              table(rows, palette, index === groups.length - 1 ? 10 : 6);
+            }
+          }
+        }
+      } else {
+        for (const [college, rows] of colleges) {
+          ensureSpace(38);
+          heading(college, 13);
+          table(rows);
+        }
+      }
+
+      const metadata: PlannerMetadata = {
+        format: "uw-equivalency-planner",
+        version: 2,
         courses: planner.map((row) => ({
+          rowid: row.rowid,
           college: row.college_name,
           course: row.community_college_course,
           effectiveDate: row.effective_date,
+          ...(row.quarter && row.year ? { quarter: row.quarter, year: row.year } : {}),
         })),
       };
 

@@ -90,13 +90,17 @@ export default function ImportPlannerButton({ tooltipHandlers: { showMessage, ha
     }
 
     const searchResults = await Promise.all(
-      importedRows.map((row) =>
-        searchExactCcCourses(
+      importedRows.map(async (row) => {
+        const courses = await searchExactCcCourses(
           row.college,
           row.course,
-          row.effectiveDate
-        )
-      )
+          row.effectiveDate,
+          row.rowid
+        );
+        if (!["WIN", "SPR", "SUM", "AUT"].includes(row.quarter ?? "") ||
+            !Number.isInteger(row.year) || !row.year || row.year < 1900 || row.year > 2100) return courses;
+        return courses.map(course => ({ ...course, quarter: row.quarter, year: row.year }));
+      })
     );
 
     const matches = searchResults.flat();

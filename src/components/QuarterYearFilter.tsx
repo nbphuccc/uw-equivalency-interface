@@ -1,5 +1,7 @@
+import HelpBadge from "./HelpBadge";
+import { isValidYear, showYearError as hasYearError } from "../utils/yearValidation";
 import { useTranslation } from "react-i18next";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import type { AdvisoryTooltipHandlers, Quarter, QuarterYear } from "../types/type";
 import "./QuarterYearFilter.css";
 
@@ -9,45 +11,19 @@ type Props = QuarterYear & {
   tooltipHandlers: Pick<AdvisoryTooltipHandlers, "showMessage" | "handleTagMove" | "hideTooltip">;
 };
 
-function isValidYear(value: string, currentYear: number): boolean {
-  return /^\d{4}$/.test(value) && Number(value) >= 1900 && Number(value) <= currentYear;
-}
-
 export default function QuarterYearFilter({
-  quarter, year, onChange, extraHint, tooltipHandlers: { showMessage, handleTagMove, hideTooltip },
+  quarter, year, onChange, extraHint, tooltipHandlers,
 }: Props) {
   const { t } = useTranslation();
   const [yearInvalid, setYearInvalid] = useState(false);
   const [yearDraft, setYearDraft] = useState<string>();
-  const currentYear = new Date().getFullYear();
 
   const yearErrorId = useId();
   const yearText = yearDraft ?? String(year ?? "");
   const showYearError = Boolean(quarter) && yearInvalid;
-  useEffect(() => hideTooltip, [hideTooltip]);
-
-  function showQuarterHint(x: number, y: number) {
-    handleTagMove(x, y);
-    const hint = t("dateFilter.hint");
-    showMessage(extraHint ? `${hint} ${extraHint}` : hint);
-  }
   return (
     <div className="transcript-course-date">
-      <button
-        type="button"
-        className="filter-help-badge"
-        aria-label={t("dateFilter.help")}
-        onMouseEnter={event => showQuarterHint(event.clientX, event.clientY)}
-        onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
-        onMouseLeave={hideTooltip}
-        onFocus={event => {
-          const { left, bottom } = event.currentTarget.getBoundingClientRect();
-          showQuarterHint(left, bottom);
-        }}
-        onBlur={hideTooltip}
-      >
-        ?
-      </button>
+      <HelpBadge label={t("dateFilter.help")} message={[t("dateFilter.hint"), extraHint].filter(Boolean).join(" ")} tooltipHandlers={tooltipHandlers} />
       <select
         className="transcript-course-quarter"
         aria-label={t("common.quarter")}
@@ -75,12 +51,12 @@ export default function QuarterYearFilter({
           value={yearText}
           onChange={({ currentTarget: { value } }) => {
             setYearDraft(value);
-            const valid = isValidYear(value, currentYear);
-            setYearInvalid(!valid && !/^\d{0,3}$/.test(value));
+            const valid = isValidYear(value);
+            setYearInvalid(hasYearError(value, false));
             if (valid) onChange({ quarter, year: Number(value) });
           }}
           onBlur={({ currentTarget: { value } }) => {
-            setYearInvalid(value !== "" && !isValidYear(value, currentYear));
+            setYearInvalid(hasYearError(value, true));
           }}
         />
         {showYearError && (

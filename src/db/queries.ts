@@ -194,9 +194,21 @@ export async function getAdvisoryDetails(
 export async function searchExactCcCourses(
   college: string,
   ccCourse: string,
-  effectiveDate: string
+  effectiveDate: string,
+  rowid?: number
 ): Promise<Equivalency[]> {
   const db = await getDB();
+
+  // Row IDs are shared across the localized databases. Older PDFs only
+  // contain display text, which is matched by the query below.
+  if (typeof rowid === "number" && Number.isSafeInteger(rowid)) {
+    const stmt = db.prepare("SELECT rowid, * FROM equivalencies WHERE rowid = ? AND college_name = ?", [rowid, college]);
+    try {
+      if (stmt.step()) return [stmt.getAsObject() as Equivalency];
+    } finally {
+      stmt.free();
+    }
+  }
 
   const sql = `
     SELECT rowid, *

@@ -212,6 +212,7 @@ export const colleges: College[] = [
 ];
 
 export const collegeGroupLogos: Record<string, string> = {
+  "Edmonds Community College": edmondsLogo,
   "Seattle Colleges": seattleCollegesLogo,
   "Community Colleges of Spokane": spokaneCollegesLogo,
 };

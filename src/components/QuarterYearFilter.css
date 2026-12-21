@@ -33,21 +33,6 @@
   gap: 12px;
 }
 
-.filter-help-badge {
-  position: absolute;
-  top: -12px;
-  left: -6px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: 1px solid #70568e;
-  border-radius: 50%;
-  background: white;
-  color: #493568;
-  font: 600 12px/1 sans-serif;
-  cursor: help;
-}
-
 .transcript-date-clear {
   border: 1px solid #bbb;
   border-radius: 6px;

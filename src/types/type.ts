@@ -1,5 +1,5 @@
 // do not modify. same as db schema
-export type Equivalency = {
+export type Equivalency = QuarterYear & {
   rowid: number;
   college_name: string;
   department: string;
@@ -47,7 +47,8 @@ export type College = {
   logo: string;
 };
 
-export type ImportedPlannerRow = {
+export type ImportedPlannerRow = QuarterYear & {
+  rowid?: number;
   college: string;
   course: string;
   effectiveDate: string;

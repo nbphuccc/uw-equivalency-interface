@@ -1,8 +1,20 @@
+import { getDB } from "../db/loadDB";
 import type { Quarter, QuarterYear, TermRange } from "../types/type";
 
-export function matchesQuarterYear(effectiveDate: string, { quarter, year }: QuarterYear): boolean {
-  const date = effectiveDate?.trim();
-  return !quarter || year === undefined || !date || matchesEffectiveDate(quarter as Quarter, year, date);
+export type QuarterMatcher = (rowid: number, date: QuarterYear) => boolean;
+
+export async function loadQuarterMatcher(): Promise<QuarterMatcher> {
+  const db = await getDB("en");
+  const [result] = db.exec("SELECT rowid, effective_date FROM equivalencies");
+  const dates = new Map<number, string>();
+  for (const [rowid, date] of result?.values ?? []) {
+    dates.set(Number(rowid), String(date ?? "").trim());
+  }
+  return (rowid, { quarter, year }) => {
+    if (!quarter || year === undefined) return true;
+    const date = dates.get(rowid);
+    return date !== undefined && (!date || matchesEffectiveDate(quarter as Quarter, year, date));
+  };
 }
 
 const quarterOrder: Record<Quarter, number> = {
@@ -48,18 +60,12 @@ function parseRange(clause: string): TermRange | undefined {
   if (before) return { start: -Infinity, end: termAt(before, 1) - 1 };
 }
 
-export function matchesEffectiveDate(
+function matchesEffectiveDate(
   inputQuarter: Quarter,
   inputYear: number,
   effectiveDate: string
 ): boolean {
-  const text = effectiveDate.trim()
-    .replaceAll("HK Thu", "AUT Qtr.").replaceAll("HK Đông", "WIN Qtr.")
-    .replaceAll("HK Xuân", "SPR Qtr.").replaceAll("HK Hè", "SUM Qtr.")
-    .replaceAll("đến hết", "thru").replaceAll("Trước ", "Prior to ")
-    .replaceAll(" cho ", " for ").replaceAll(", và ", ", and ")
-    .replace(/^Chỉ trong (.+)$/, "$1 only")
-    .replace("Xem từng mục riêng", "see individual entries");
+  const text = effectiveDate.trim();
   if (text.toLowerCase() === "see individual entries") return true;
 
   const input = toValue(inputQuarter, inputYear);

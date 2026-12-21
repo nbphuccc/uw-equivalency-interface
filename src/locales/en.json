@@ -8,6 +8,7 @@
     "spanish": "Español"
   },
   "common": {
+    "college": "College",
     "choosePdf": "Choose a PDF file.",
     "pdfSizeLimit": "The PDF must be 10 MB or smaller.",
     "importTranscript": "Import Transcript",
@@ -65,6 +66,21 @@
     "hint": "Upload your unofficial transcript to import courses into the Planner. Your transcript is processed locally in your browser and is never sent to a server."
   },
   "planner": {
+    "dragHint": "Drag courses around to organize them.",
+    "inactiveWithoutDate": "This course is no longer offered and has no valid effective date. Please consult your advisor.",
+    "outsideEffectiveRange": "The assigned quarter for this equivalency is outside of its effective date range.",
+    "noQuarters": "No quarters have been added to the planner.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editQuarter": "Edit {{quarter}}",
+    "deleteQuarter": "Delete {{quarter}}",
+    "sortBy": "Sort by",
+    "byQuarter": "By Quarter",
+    "byCollege": "By College",
+    "addQuarter": "Add Quarter",
+    "pendingCourses_one": "Pending course",
+    "pendingCourses_other": "Pending courses",
+    "duplicateQuarter": "This quarter already exist",
     "removeFromPlanner": "Remove from planner",
     "count": "Planner ({{count}})",
     "removeCourse": "Remove {{course}} from planner",

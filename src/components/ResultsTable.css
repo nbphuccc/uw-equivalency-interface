@@ -44,6 +44,23 @@ h3.department-header {
   align-items: center;
 }
 
+.quarter-results {
+  display: grid;
+  grid-template-columns: clamp(92px, 12vw, 136px) var(--college-track,) minmax(0, 3.75fr) minmax(0, 3.75fr) minmax(0, 1fr) minmax(0, 2fr) minmax(28px, .5fr);
+  column-gap: clamp(8px, 2.8vw, 40px);
+}
+.quarter-results > .results-grid { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; }
+.quarter-results[data-show-college="true"] { --college-track: minmax(max-content, var(--quarter-logo-width, 0px)); }
+.quarter-college-logo img { display: block; width: auto; height: 40px; max-width: none; }
+.quarter-results > .results-row { padding-block: 0; min-height: 48px; }
+.quarter-results .results-row[data-outside-range] { background-color: #ee9445; color: #422a08; }
+.quarter-college-logo { overflow-wrap: anywhere; }
+.quarter-college-logo:has(img) {
+  justify-self: start;
+  padding: 0;
+  background-color: white;
+}
+
 .results-header {
   font-weight: bold;
   border-bottom: 2px solid var(--panel-border);
@@ -257,6 +274,7 @@ button.planner-remove-button:hover {
 }
 
 @media (max-width: 650px) {
+  .quarter-results { min-width: 680px; }
   .planner-content .department {
     overflow-x: auto;
   }
@@ -267,3 +285,43 @@ button.planner-remove-button:hover {
     gap: 12px;
   }
 }
+.planner-sort { display: inline-flex; border: 1px solid #78698e; border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
+.planner-sort button { border: 0; border-radius: 0; padding: .5rem 1rem; cursor: pointer; }
+.planner-sort button[aria-pressed=true] { background: #4b2e83; color: white; }
+.quarter-form { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.quarter-form input { width: 6em; }
+.planner-year-field { position: relative; }
+.quarter-layout { display: grid; grid-template-columns: minmax(6rem, 15%) minmax(0, 1fr); gap: 1rem; }
+.pending-courses > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #91879d; border-radius: 6px; padding: .5rem; margin-bottom: .4rem; }
+.planner [draggable=true] { cursor: grab; }
+.quarter-warning-icon { cursor: default; }
+.department[data-season] { border: 2px solid var(--season); border-radius: 8px; padding: .5rem; margin-bottom: 1rem; }
+.department[data-season] .department-header { background: var(--season); color: #211d27; margin-top: 0; padding: .25rem .5rem; font-size: 1rem; line-height: 1.25; }
+[data-season=WIN] { --season: #a5cffa; }
+[data-season=SPR] { --season: #efb4cf; }
+[data-season=SUM] { --season: #eddb84; }
+[data-season=AUT] { --season: #ebb087; }
+@media (max-width: 650px) { .quarter-layout { grid-template-columns: minmax(0,1fr); } }
+.quarter-layout > .pending-courses {
+  position: relative;
+  align-self: center;
+  min-width: 0;
+  padding: .5rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+}
+.pending-courses .filter-help-badge { left: auto; right: 4px; top: -9px; }
+.pending-courses h3 { margin: 0 0 .5rem; }
+.pending-courses > div:last-child { margin-bottom: 0; }
+.quarter-heading, .quarter-editor, .quarter-actions { display: flex; align-items: center; gap: .4rem; }
+.quarter-heading { justify-content: space-between; margin-bottom: 8px; }
+.quarter-heading h3 { margin: 0; font: inherit; font-weight: bold; }
+.quarter-editor { flex-wrap: wrap; }
+.quarter-editor input { width: 6em; }
+.quarter-actions { margin-left: auto; }
+.quarter-actions button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: #60646c; color: white; cursor: pointer; }
+.quarter-actions .delete-quarter { background: #b91c1c; }
+.quarter-actions img { width: 15px; height: 15px; filter: brightness(0) invert(1); }
+.quarter-submit-feedback { display: inline-flex; align-items: center; gap: .4rem; }
+.planner-quarter-error { color: #b91c1c; font-size: 11px; line-height: 14px; }
+.planner [draggable=true] { user-select: none; }

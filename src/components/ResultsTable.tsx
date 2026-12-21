@@ -1,3 +1,4 @@
+import HelpBadge from "./HelpBadge";
 import { useTranslation } from "react-i18next";
 import type { AdvisoryTooltipHandlers, Equivalency, HoveredToken } from "../types/type";
 import "./ResultsTable.css";
@@ -13,23 +14,18 @@ type Props = {
   setSearchCourse: (val: string) => void;
   onSearchCc: (course: string, showActiveOnly: boolean) => void;
   onSearchUw: (course: string, showActiveOnly: boolean) => void;
+  plannerDate?: import("../types/type").QuarterYear;
   setPlanner: React.Dispatch<React.SetStateAction<Equivalency[]>>;
   tooltipHandlers: AdvisoryTooltipHandlers;
 };
 
-export default function ResultsTable({ results, showActiveOnly, planner, setSearchCourse, onSearchCc, onSearchUw, setPlanner, tooltipHandlers }: Props) {
+export default function ResultsTable({ results, plannerDate, showActiveOnly, planner, setSearchCourse, onSearchCc, onSearchUw, setPlanner, tooltipHandlers }: Props) {
   const { t } = useTranslation();
   
   const [hoveredToken, setHoveredToken] = useState<HoveredToken>({position: null, row: null, column: null, department: null,});
 
   const grouped = groupByDepartment(results);
 
-  function showPlannerHint(button: HTMLButtonElement) {
-    const { left, bottom } = button.getBoundingClientRect();
-    tooltipHandlers.handleTagMove(Math.max(0, Math.min(left, window.innerWidth - 350)), bottom);
-    tooltipHandlers.showMessage(t("results.plannerHint"));
-  }
-  
   if (results.length === 0) return null;
 
   return (
@@ -50,17 +46,7 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
             <span>{t("common.effectiveDate")}</span>
             <span className="results-planner-heading">
               <img className="planner-icon" src={plannerIcon} alt={t("common.planner")} width={24} height={24} />
-              <button
-                type="button"
-                className="results-planner-help"
-                aria-label={t("results.plannerHelp")}
-                onMouseEnter={event => showPlannerHint(event.currentTarget)}
-                onMouseLeave={tooltipHandlers.hideTooltip}
-                onFocus={event => showPlannerHint(event.currentTarget)}
-                onBlur={tooltipHandlers.hideTooltip}
-              >
-                ?
-              </button>
+              <HelpBadge label={t("results.plannerHelp")} message={t("results.plannerHint")} tooltipHandlers={tooltipHandlers} anchored className="results-planner-help" />
             </span>
           </div>
 
@@ -126,7 +112,7 @@ export default function ResultsTable({ results, showActiveOnly, planner, setSear
                     onClick={() => setPlanner(current =>
                       current.some(item => item.rowid === row.rowid)
                         ? current.filter(item => item.rowid !== row.rowid)
-                        : [...current, row]
+                        : [...current, { ...row, ...plannerDate }]
                     )}
                   >
                     {inPlanner ? "\u00d7" : "+"}

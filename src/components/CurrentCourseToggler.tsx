@@ -1,5 +1,5 @@
+import HelpBadge from "./HelpBadge";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
 import type { AdvisoryTooltipHandlers } from "../types/type";
 import "./CurrentCourseToggler.css";
 
@@ -10,35 +10,14 @@ type Props = {
 };
 
 export default function CurrentCourseToggler({
-  tooltipHandlers: { handleTagMove, showMessage, hideTooltip },
+  tooltipHandlers,
   showActiveOnly,
   setShowActiveOnly,
 }: Props) {
   const { t } = useTranslation();
-  useEffect(() => hideTooltip, [hideTooltip]);
-
-  function showToggleHint(x: number, y: number) {
-    handleTagMove(x, y);
-    showMessage(t("activeCourses.hint"));
-  }
-
   return (
     <div className="active-course-toggle">
-      <button
-        type="button"
-        className="filter-help-badge"
-        aria-label={t("activeCourses.help")}
-        onMouseEnter={event => showToggleHint(event.clientX, event.clientY)}
-        onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
-        onMouseLeave={hideTooltip}
-        onFocus={event => {
-          const { left, bottom } = event.currentTarget.getBoundingClientRect();
-          showToggleHint(left, bottom);
-        }}
-        onBlur={hideTooltip}
-      >
-        ?
-      </button>
+      <HelpBadge label={t("activeCourses.help")} message={t("activeCourses.hint")} tooltipHandlers={tooltipHandlers} />
       <span className="active-course-toggle-text">
         {t("activeCourses.label")}
       </span>

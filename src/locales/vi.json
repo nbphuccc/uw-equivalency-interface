@@ -8,6 +8,7 @@
     "spanish": "Español"
   },
   "common": {
+    "college": "Trường",
     "choosePdf": "Chọn tệp PDF.",
     "pdfSizeLimit": "Tệp PDF không được vượt quá 10 MB.",
     "importTranscript": "Nhập bảng điểm",
@@ -65,6 +66,20 @@
     "hint": "Đăng tải bảng điểm của bạn để nhập các môn học vào bảng kế hoạch. Bảng điểm được xử lý ngay trong trình duyệt của bạn và không bao giờ được gửi đến máy chủ khác."
   },
   "planner": {
+    "dragHint": "Kéo môn để sắp xếp.",
+    "inactiveWithoutDate": "Môn này không còn được dạy và không có ngày hiệu lực hợp lệ. Vui lòng liên hệ với cố vấn của bạn.",
+    "outsideEffectiveRange": "Học kỳ được xếp cho môn học tương đương này nằm ngoài thời gian hiệu lực.",
+    "noQuarters": "Chưa có học kỳ nào trong bảng kế hoạch.",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "editQuarter": "Chỉnh sửa {{quarter}}",
+    "deleteQuarter": "Xóa {{quarter}}",
+    "sortBy": "Sắp xếp theo",
+    "byQuarter": "Theo học kỳ",
+    "byCollege": "Theo trường",
+    "addQuarter": "Thêm học kỳ",
+    "pendingCourses_other": "Môn chưa xếp học kỳ",
+    "duplicateQuarter": "Học kỳ này đã tồn tại",
     "removeFromPlanner": "Xóa khỏi bảng kế hoạch",
     "count": "Bảng kế hoạch ({{count}})",
     "removeCourse": "Xóa {{course}} khỏi bảng kế hoạch",
