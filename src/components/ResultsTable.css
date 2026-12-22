@@ -47,14 +47,14 @@ h3.department-header {
 
 .results-grid {
   display: grid;
-  grid-template-columns: 120px 4fr 4fr 1fr 2fr 0.5fr;
+  grid-template-columns: 125px 3.8fr 3.8fr 1fr 2.2fr 0.5fr;
   gap: 50px;
   align-items: center;
 }
 
 .quarter-results {
   display: grid;
-  grid-template-columns: clamp(92px, 12vw, 136px) var(--college-track,) minmax(0, 3.75fr) minmax(0, 3.75fr) minmax(0, 1fr) minmax(0, 2fr) minmax(28px, .5fr);
+  grid-template-columns: clamp(104px, 13vw, 156px) var(--college-track,) minmax(0, 3.55fr) minmax(0, 3.55fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(28px, .5fr);
   column-gap: clamp(8px, 2.8vw, 40px);
 }
 .quarter-results > .results-grid { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; }

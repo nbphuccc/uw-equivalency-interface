@@ -2,7 +2,7 @@ import type { Token } from "../types/type";
 
 export function tokenize(text: string): Token[] {
   return text
-    .split(/(\s+|,|;|\/|\(|\))/)
+    .split(/(\s+|,|;|\/|\(|\)|\[|\])/)
     .filter(Boolean)
     .map((text) => ({
       text,

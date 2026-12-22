@@ -114,10 +114,11 @@ function findAdvisoryTag(
   if (text === "1XX" || text === "2XX") {
     return { tag: { key: text, labelKey: undefined }, closingIndex: openingIndex };
   }
-  if (text !== "(") return null;
+  if (text !== "(" && text !== "[") return null;
 
+  const closing = text === "[" ? "]" : ")";
   const closingIndex = tokens.findIndex(
-    (token, index) => index > openingIndex && token.text === ")",
+    (token, index) => index > openingIndex && token.text === closing,
   );
 
   if (closingIndex === -1) return null;
@@ -128,6 +129,8 @@ function findAdvisoryTag(
     .join("")
     .trim()
     .replace(/\s+/g, " ");
+
+  if (text === "[" && advisoryText !== "numeric equivalent") return null;
 
   const tag = TAGS.find((candidate) => candidate.key === advisoryText);
   return tag ? { tag, closingIndex } : null;
