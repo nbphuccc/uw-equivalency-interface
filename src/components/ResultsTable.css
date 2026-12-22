@@ -14,7 +14,15 @@
   border-bottom: 1px solid var(--panel-border);
   background: var(--title-bar);
   color: #f8fafc;
+}
+
+.search-results-title,
+.planner-title {
+  font-family: var(--sans);
   font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 118%;
+  letter-spacing: -0.24px;
 }
 
 .search-results > .department {

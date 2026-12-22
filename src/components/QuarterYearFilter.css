@@ -14,6 +14,8 @@
 .transcript-course-quarter,
 .transcript-course-year {
   box-sizing: border-box;
+  border: none;
+  border-radius: 6px;
   color: #111827;
   background-color: #fff;
   height: 36px;

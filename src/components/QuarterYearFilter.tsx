@@ -50,6 +50,7 @@ export default function QuarterYearFilter({
           placeholder={t("common.year")}
           value={yearText}
           onChange={({ currentTarget: { value } }) => {
+            if (/\D/.test(value)) return;
             setYearDraft(value);
             const valid = isValidYear(value);
             setYearInvalid(hasYearError(value, false));

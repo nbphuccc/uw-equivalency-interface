@@ -122,3 +122,26 @@
   box-shadow: none;
   transform: none;
 }
+
+.college-transcript-success {
+  color: #166534;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .college-transcript-success {
+    animation: college-status-in 160ms ease-out, college-status-out 200ms ease-in 2s forwards;
+  }
+
+  .college-transcript-pending {
+    animation: college-status-in 180ms ease-out;
+  }
+}
+
+@keyframes college-status-in {
+  from { opacity: 0; }
+}
+
+@keyframes college-status-out {
+  to { opacity: 0; }
+}

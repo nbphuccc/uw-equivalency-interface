@@ -27,10 +27,10 @@
   },
   "app": {
     "title": "Chuyển đổi tín chỉ qua UW",
-    "optional": "(không bắt buộc)",
+    "filters": "Bộ lọc",
     "loading": "Đang tải...",
     "courseSearch": "Tra cứu môn học",
-    "optionalQuarterAndYear": "Học kỳ và năm (không bắt buộc)"
+    "quarterAndYear": "Học kỳ và năm"
   },
   "college": {
     "selectCollege": "Chọn trường",

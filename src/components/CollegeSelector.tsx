@@ -3,13 +3,16 @@ import { colleges, getCollegeLogo } from "../utils/collegeGrouping";
 import "./CollegeSelector.css";
 
 type Props = {
+  logoRef: React.RefObject<HTMLImageElement | null>;
+  importedCount?: number;
+  showCaption: boolean;
   selected: string;
   pendingCount: number | undefined;
   onOpenTranscript: () => void;
   onChange: (collegeName: string, collegeGroup: string) => void;
 };
 
-export default function CollegeSelector({ selected, onChange, pendingCount, onOpenTranscript }: Props) {
+export default function CollegeSelector({ selected, onChange, pendingCount, onOpenTranscript, logoRef, importedCount, showCaption }: Props) {
   const { t } = useTranslation();
   const isListedCollege = colleges.some((college) => college.name === selected);
   const selectedLogo = getCollegeLogo(selected);
@@ -66,12 +69,16 @@ export default function CollegeSelector({ selected, onChange, pendingCount, onOp
           onClick={onOpenTranscript}
           aria-label={t("college.reopen", { college: selected, count: pendingCount })}
         >
-          <img className="college-selected-logo" src={selectedLogo} alt={t("college.logo", { college: selected })} />
-          {pendingCount > 0 && (
+          <img ref={logoRef} className="college-selected-logo" src={selectedLogo} alt={t("college.logo", { college: selected })} />
+          {showCaption && (importedCount !== undefined ? (
+            <span className="college-transcript-success" role="status">
+              {t("transcript.success", { count: importedCount })}
+            </span>
+          ) : pendingCount > 0 && (
             <span className="college-transcript-pending">
               {t("college.pending", { count: pendingCount })}
             </span>
-          )}
+          ))}
         </button>
       ) : (
         <img

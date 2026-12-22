@@ -27,10 +27,10 @@
   },
   "app": {
     "title": "UW Equivalency Interface",
-    "optional": "(optional)",
+    "filters": "Filters",
     "loading": "Loading...",
     "courseSearch": "Course search",
-    "optionalQuarterAndYear": "Optional quarter and year"
+    "quarterAndYear": "Quarter and year"
   },
   "college": {
     "selectCollege": "Select College",

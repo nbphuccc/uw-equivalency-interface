@@ -27,10 +27,10 @@
   },
   "app": {
     "title": "Equivalencias de cursos de la UW",
-    "optional": "(opcional)",
+    "filters": "Filtros",
     "loading": "Cargando…",
     "courseSearch": "Búsqueda de cursos",
-    "optionalQuarterAndYear": "Trimestre y año opcionales"
+    "quarterAndYear": "Trimestre y año"
   },
   "college": {
     "selectCollege": "Seleccionar institución",

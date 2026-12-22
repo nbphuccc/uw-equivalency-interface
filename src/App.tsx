@@ -1,6 +1,6 @@
 import { useSearchResultScroll } from "./hooks/useScrolling";
 import { useTranslation } from "react-i18next";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import SearchInput from "./components/SearchInput";
 import SearchHistory from "./components/SearchHistory";
 import ResultsTable from "./components/ResultsTable";
@@ -76,6 +76,14 @@ function App() {
     ...course, candidates: course.candidates.map(lookup), selected: course.selected && lookup(course.selected),
   })), [transcripts, selectedLabel, lookup]);
   const [showTranscriptModal, setShowTranscriptModal] = useState(false);
+
+  const collegeLogo = useRef<HTMLImageElement>(null);
+  const [importResult, setImportResult] = useState<{ college: string; count: number } | null>(null);
+  useEffect(() => {
+    if (!importResult) return;
+    const timer = window.setTimeout(() => setImportResult(null), 2200);
+    return () => window.clearTimeout(timer);
+  }, [importResult]);
 
   const searchCourses = async (
     isUw: boolean,
@@ -170,6 +178,9 @@ function App() {
       <div className="college-tools">
         <CollegeSelector
           selected={selectedLabel}
+          logoRef={collegeLogo}
+          showCaption={!showTranscriptModal}
+          importedCount={importResult?.college === selectedLabel ? importResult.count : undefined}
           pendingCount={transcriptCandidates?.length}
           onOpenTranscript={() => setShowTranscriptModal(true)}
           onChange={handleSelectCollege}
@@ -195,29 +206,31 @@ function App() {
           showActiveOnly={showActiveOnly}
         />
 
-        <div className="search-filter-card search-date-row" data-active={dateFilterActive} role="group" aria-label={t("app.optionalQuarterAndYear")}>
-          <QuarterYearFilter
-            extraHint={t("dateFilter.searchHint")}
-            key={String(showActiveOnly)}
-            {...searchDate}
-            tooltipHandlers={tooltipHandlers}
-            onChange={date => {
-              if (showActiveOnly && date.quarter && date.year !== undefined) {
-                void handleToggleCourse(false);
-              }
-              setSearchDate(date);
-            }}
-          />
-          <span className="search-filter-optional">{t("app.optional")}</span>
-        </div>
+        <fieldset className="search-filters">
+          <legend>{t("app.filters")}</legend>
+          <div className="search-filter-card search-date-row" data-active={dateFilterActive} role="group" aria-label={t("app.quarterAndYear")}>
+            <QuarterYearFilter
+              extraHint={t("dateFilter.searchHint")}
+              key={String(showActiveOnly)}
+              {...searchDate}
+              tooltipHandlers={tooltipHandlers}
+              onChange={date => {
+                if (showActiveOnly && date.quarter && date.year !== undefined) {
+                  void handleToggleCourse(false);
+                }
+                setSearchDate(date);
+              }}
+            />
+          </div>
 
-        <div className="search-filter-card" data-active={showActiveOnly}>
-          <CurrentCourseToggler
-            tooltipHandlers={tooltipHandlers}
-            setShowActiveOnly={handleToggleCourse}
-            showActiveOnly={showActiveOnly}
-          />
-        </div>
+          <div className="search-filter-card" data-active={showActiveOnly}>
+            <CurrentCourseToggler
+              tooltipHandlers={tooltipHandlers}
+              setShowActiveOnly={handleToggleCourse}
+              showActiveOnly={showActiveOnly}
+            />
+          </div>
+        </fieldset>
         <SearchHistory index={history.index} count={history.entries.length} onNavigate={navigateSearch} />
       </section>
 
@@ -263,7 +276,11 @@ function App() {
           courses={transcriptCandidates}
           planner={planner}
           onSavePending={pending => setTranscripts(current => ({ ...current, [selectedLabel]: pending }))}
-          onPlannerImported={setPlanner}
+          logoRef={collegeLogo}
+          onPlannerImported={(rows, count) => {
+            setPlanner(rows);
+            setImportResult({ college: selectedLabel, count });
+          }}
           onClose={() => setShowTranscriptModal(false)}
         />
       )}

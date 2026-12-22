@@ -22,13 +22,41 @@
   box-sizing: border-box;
   width: min(100%, 720px);
   display: grid;
-  grid-template-rows: auto repeat(2, 1fr);
   gap: 10px;
   margin: 0 auto 16px;
   padding: 16px;
   border: 1px solid var(--panel-border);
   border-radius: 10px;
   background: var(--panel);
+}
+
+.search-filters {
+  display: grid;
+  text-align: left;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background-color: var(--panel-header);
+}
+
+.search-filters legend {
+  margin-inline: 0 auto;
+  padding: 2px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: #feffa7;
+  color: #203856;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:root:not([data-theme="light"]) .search-filters legend {
+  background: #e2e480;
 }
 
 .search-filter-card {
@@ -47,8 +75,20 @@
   background: #dcfce7;
 }
 
+:root:not([data-theme="light"]) .search-filter-card {
+  background: #edc7c7;
+}
+
+:root:not([data-theme="light"]) .search-filter-card[data-active="true"] {
+  background: #bfdfca;
+}
+
 .search-filter-card .transcript-course-date {
   position: static;
+}
+
+.search-filter-card .active-course-toggle-text {
+  white-space: normal;
 }
 
 .search-filter-card .filter-help-badge {
@@ -62,19 +102,26 @@
 }
 
 .search-date-row .transcript-course-date {
-  justify-content: center;
+  width: 100%;
+  gap: 6px;
   align-items: center;
 }
 
 .search-date-row .transcript-year-field {
   position: relative;
+  flex: 1 1 7ch;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto;
 }
 
-.search-filter-optional {
-  color: #475569;
-  font-size: 0.875rem;
-  line-height: 36px;
+.search-date-row .transcript-course-quarter {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.search-date-row .transcript-course-year {
+  width: 100%;
 }
 
 .search-date-row .transcript-course-error {
@@ -144,10 +191,38 @@
 }
 
 
-:root[data-theme="light"] .import-controls-error {
-  color: #a12330;
+:root[data-theme="light"] [role="alert"] {
+  color: #f05252;
 }
 
 :root[data-theme="light"] .import-controls-success {
-  color: #14603a;
+  color: #2ac762;
+}
+
+:root[data-theme="light"] .import-transcript-button {
+  --import-button-color: #287a5d;
+  --import-button-hover: #22674f;
+}
+
+:root[data-theme="light"] .import-planner-button {
+  --import-button-color: #996132;
+  --import-button-hover: #875529;
+}
+
+:root[data-theme="light"] .uw-search-button {
+  --search-button-color: #6054e9;
+  --search-button-hover: #4f46e5;
+}
+
+:root[data-theme="light"] .cc-search-button {
+  --search-button-color: #4871ee;
+  --search-button-hover: #3963df;
+}
+
+:root[data-theme="light"] .college-transcript-success {
+  color: #21753f;
+}
+
+:root[data-theme="light"] .college-transcript-pending {
+  color: #bd6018;
 }

@@ -13,19 +13,20 @@
 }
 
 .transcript-modal {
-  color-scheme: light;
-  --text: #374151;
-  --text-h: #111827;
   color: var(--text);
   width: 700px;
   max-width: 100%;
   max-height: 80vh;
 
-  background: white;
+  background: var(--bg);
   border-radius: 10px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 
   overflow: hidden;
+}
+
+:root[data-theme="light"] .transcript-modal :is(.transcript-course-quarter, .transcript-course-year) {
+  background-color: var(--panel-header);
 }
 
 .transcript-modal-header {
@@ -34,7 +35,7 @@
   justify-content: space-between;
 
   padding: 16px 20px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--border);
 }
 
 .transcript-modal-header h2 {
@@ -79,8 +80,8 @@
   flex: 0 0 min(26%, 230px);
   min-width: 0;
   overflow-y: auto;
-  background: #f7f6fa;
-  border-right: 1px solid #dedbe6;
+  background: var(--panel);
+  border-right: 1px solid var(--panel-border);
 }
 
 .transcript-course-sidebar ul {
@@ -99,7 +100,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #374151;
+  color: var(--panel-text);
   font: inherit;
   text-align: left;
   overflow-wrap: anywhere;
@@ -107,18 +108,18 @@
 }
 
 .transcript-course-sidebar button:hover {
-  background: #edeaf2;
+  background: var(--panel-header);
 }
 
 .transcript-course-sidebar button[aria-current="step"] {
-  background: #e6dff2;
-  color: #493568;
+  background: var(--panel-header);
+  color: var(--panel-heading);
   box-shadow: inset 3px 0 #70568e;
   font-weight: 600;
 }
 
 .transcript-sidebar-check {
-  color: #166534;
+  color: light-dark(#166534, #86efac);
   font-weight: bold;
 }
 
@@ -136,8 +137,8 @@
   border: 1px solid #e5d8bc;
   border-inline-start: 3px solid #ad751e;
   border-radius: 8px;
-  background: #fffbf2;
-  color: #493719;
+  background: light-dark(#fffbf2, #392c18);
+  color: light-dark(#493719, #f6dfb5);
   font-weight: 600;
   text-align: start;
   overflow-wrap: anywhere;
@@ -182,7 +183,7 @@
 
 .transcript-course-counter {
   font-size: 14px;
-  color: #666;
+  color: var(--text);
 }
 
 .transcript-candidates {
@@ -200,26 +201,26 @@
   width: 100%;
   padding: 12px;
 
-  border: 1px solid #bbb;
+  border: 1px solid var(--panel-border);
   border-radius: 6px;
-  background: white;
+  background: var(--bg);
 
   text-align: left;
   cursor: pointer;
 }
 
 .transcript-candidate:hover {
-  background: #f5f5f5;
+  background: var(--panel);
 }
 
 .transcript-candidate[aria-pressed="true"] {
-  background: #dcfce7;
+  background: light-dark(#dcfce7, #14532d);
   border-color: #15803d;
   box-shadow: inset 3px 0 #15803d;
 }
 
 .transcript-modal-footer {
-  border-top: 1px solid #000;
+  border-top: 1px solid var(--border);
   display: flex;
   gap: 8px;
   justify-content: flex-end;
@@ -229,20 +230,20 @@
 .transcript-modal-nav-button {
   color: var(--text-h);
   padding: 10px 16px;
-  border: 1px solid #bbb;
+  border: 1px solid var(--panel-border);
   border-radius: 6px;
-  background: white;
+  background: var(--bg);
   cursor: pointer;
 }
 
 .transcript-modal-nav-button:enabled:hover {
-  background: #e0e7ff;
+  background: var(--panel-header);
   border-color: #818cf8;
 }
 
 .transcript-modal-nav-button:disabled {
-  color: #596270;
-  background: #f3f4f6;
+  color: var(--text);
+  background: var(--panel);
   opacity: 1;
   cursor: not-allowed;
 }

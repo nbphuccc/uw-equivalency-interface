@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useEffect, useState } from "react";
+import { useRef, useState, type RefObject } from "react";
 import type { AdvisoryTooltipHandlers, Equivalency, ReviewCourse } from "../types/type";
 import TranscriptCourseSidebar from "./TranscriptCourseSidebar";
 import QuarterYearFilter from "./QuarterYearFilter";
@@ -13,7 +13,8 @@ type Props = {
   courses: ReviewCourse[];
   onSavePending: (courses: ReviewCourse[]) => void;
   planner: Equivalency[];
-  onPlannerImported: (planner: Equivalency[]) => void;
+  logoRef: RefObject<HTMLImageElement | null>;
+  onPlannerImported: (planner: Equivalency[], count: number) => void;
   onClose: () => void;
 };
 
@@ -23,27 +24,22 @@ export default function TranscriptImportModal({
   courses,
   onSavePending,
   planner,
+  logoRef,
   onPlannerImported,
   onClose,
 }: Props) {
   const { t } = useTranslation();
 
   const courseList = courses;
-  const [importedCount, setImportedCount] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const currentCourse = courseList[currentIndex];
   const visibleCandidates = currentCourse?.candidates.filter(candidate => matchesQuarterYear?.(candidate.rowid, currentCourse)) ?? [];
-  const [screen, setScreen] = useState<"review" | "missing" | "success">("review");
+  const [screen, setScreen] = useState<"review" | "missing">("review");
   const missingCourses = courseList.filter(course => !course.selected);
   const selectedCandidates = courseList.flatMap(course => course.selected ? [course.quarter && course.year ? { ...course.selected, quarter: course.quarter, year: course.year } : planner.find(row => row.rowid === course.selected?.rowid) ?? course.selected] : []);
-
-  useEffect(() => {
-    if (screen !== "success") return;
-    const timer = window.setTimeout(onClose, 2000);
-    return () => window.clearTimeout(timer);
-  }, [screen, onClose]);
 
   function updateCurrentCourse(change: Partial<Pick<ReviewCourse, "quarter" | "year" | "selected">>): void {
     onSavePending(courseList.map((course, index) => {
@@ -56,6 +52,30 @@ export default function TranscriptImportModal({
     }));
   }
 
+  async function closeModal(pending: ReviewCourse[], finishImport?: () => void): Promise<void> {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.inert) return;
+    dialog.inert = true;
+    const logo = logoRef.current;
+    if (logo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const from = dialog.getBoundingClientRect();
+      const to = logo.getBoundingClientRect();
+      const x = to.left + to.width / 2 - from.left - from.width / 2;
+      const y = to.top + to.height / 2 - from.top - from.height / 2;
+      const timing = { duration: 360, easing: "ease-in-out", fill: "forwards" as const };
+      dialog.parentElement?.animate([{ backgroundColor: "rgba(0,0,0,.5)" }, { backgroundColor: "transparent" }], timing);
+      await dialog.animate([
+        { transform: "none", opacity: 1 },
+        { transform: `translate(${x}px, ${y}px) scale(${to.width / from.width}, ${to.height / from.height})`, opacity: 0 },
+      ], timing).finished;
+      if (!dialog.isConnected) return;
+    }
+
+    onSavePending(pending);
+    finishImport?.();
+    onClose();
+  }
+
   function importSelected(): void {
     const updatedPlanner = Array.from(
       new Map(
@@ -66,28 +86,20 @@ export default function TranscriptImportModal({
       ).values()
     );
 
-    setImportedCount(selectedCandidates.length);
-    onPlannerImported(updatedPlanner);
-    onSavePending(missingCourses);
-    setScreen("success");
+    void closeModal(missingCourses, () => onPlannerImported(updatedPlanner, selectedCandidates.length));
   }
 
   return (
     <div className="transcript-modal-backdrop">
       <div
         className="transcript-modal"
+        ref={dialogRef}
         data-screen={screen}
         role="dialog"
         aria-modal="true"
         aria-labelledby="transcript-modal-title"
       >
-        {screen === "success" ? (
-          <div className="transcript-modal-content">
-            <h2 id="transcript-modal-title" role="status">
-              {t("transcript.success", { count: importedCount })}
-            </h2>
-          </div>
-        ) : screen === "missing" ? (
+        {screen === "missing" ? (
           <>
             <div className="transcript-modal-content">
               <h2 id="transcript-modal-title">{t("transcript.missingTitle")}</h2>
@@ -119,10 +131,7 @@ export default function TranscriptImportModal({
               <button
                 type="button"
                 className="transcript-modal-close"
-                onClick={() => {
-                  onSavePending(courseList);
-                  onClose();
-                }}
+                onClick={() => void closeModal(courseList)}
                 aria-label={t("transcript.closeTranscriptImport")}
               >
                 ×
