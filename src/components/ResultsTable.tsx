@@ -1,9 +1,8 @@
 import HelpBadge from "./HelpBadge";
 import { useTranslation } from "react-i18next";
-import type { AdvisoryTooltipHandlers, Equivalency, HoveredToken } from "../types/type";
+import type { AdvisoryTooltipHandlers, Equivalency } from "../types/type";
 import "./ResultsTable.css";
 import plannerIcon from "../assets/planner.png";
-import { useState } from "react";
 import RowTextProcessing from "./RowTextProcessing";
 import { groupByDepartment } from "../utils/groupBy";
 
@@ -22,7 +21,6 @@ type Props = {
 export default function ResultsTable({ results, plannerDate, showActiveOnly, planner, setSearchCourse, onSearchCc, onSearchUw, setPlanner, tooltipHandlers }: Props) {
   const { t } = useTranslation();
   
-  const [hoveredToken, setHoveredToken] = useState<HoveredToken>({position: null, row: null, column: null, department: null,});
 
   const grouped = groupByDepartment(results);
 
@@ -73,10 +71,10 @@ export default function ResultsTable({ results, plannerDate, showActiveOnly, pla
                 <span>
                   <RowTextProcessing
                     row={row}
-                    rowIndex={index}
+
                     columnIndex={0}
-                    hoveredToken={hoveredToken}
-                    setHoveredToken={setHoveredToken}
+
+
                     showActiveOnly={showActiveOnly}
                     {...tooltipHandlers}
                     onSearchCc={onSearchCc}
@@ -87,10 +85,10 @@ export default function ResultsTable({ results, plannerDate, showActiveOnly, pla
                 <span>
                   <RowTextProcessing
                     row={row}
-                    rowIndex={index}
+
                     columnIndex={1}
-                    hoveredToken={hoveredToken}
-                    setHoveredToken={setHoveredToken}
+
+
                     showActiveOnly={showActiveOnly}
                     {...tooltipHandlers}
                     onSearchCc={onSearchCc}

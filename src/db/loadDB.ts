@@ -9,6 +9,14 @@ const databases = new Map<string, Promise<Database>>();
 
 export function getDB(language = i18n.resolvedLanguage): Promise<Database> {
   const file = language === "vi" || language === "es" ? `/equivalencies_${language}.db` : "/equivalencies.db";
+  return loadDatabase(file);
+}
+
+export function getUwCatalogDB() {
+  return loadDatabase("/uw_course_catalog.db");
+}
+
+function loadDatabase(file: string): Promise<Database> {
   let pending = databases.get(file);
   if (!pending) {
     runtime ??= initSqlJs({ locateFile: () => "/sql-wasm.wasm" }).catch(error => {

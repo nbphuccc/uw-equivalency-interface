@@ -34,12 +34,6 @@ export type Token = {
   type: "word" | "space" | "other";
 };
 
-export type HoveredToken = {
-  position: number | null;
-  row: number | null;
-  column: number | null;
-  department: string | null;
-}
 
 export type College = {
   name: string;

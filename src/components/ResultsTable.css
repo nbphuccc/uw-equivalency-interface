@@ -121,14 +121,6 @@ h3.department-header {
   cursor: default;
 }
 
-.course-highlight {
-  display: inline;
-  background-color: rgba(220, 95, 95, 0.35);
-  cursor: pointer;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
 .course-highlight > .advisory-tag {
   background-color: #a72f38;
   outline: 2px solid #ffb4b4;

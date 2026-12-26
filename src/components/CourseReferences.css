@@ -1,0 +1,19 @@
+.course-reference {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.course-highlight {
+  display: inline;
+  background-color: rgba(220, 95, 95, 0.35);
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

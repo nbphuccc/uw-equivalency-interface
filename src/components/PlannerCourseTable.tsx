@@ -1,10 +1,9 @@
 import { useTranslation } from "react-i18next";
-import type { AdvisoryTooltipHandlers, Equivalency, HoveredToken } from "../types/type";
+import type { AdvisoryTooltipHandlers, Equivalency } from "../types/type";
 import RowTextProcessing from "./RowTextProcessing";
 import trashCanIcon from "../assets/trash-can.svg";
 import type { QuarterMatcher } from "../utils/determineEffectiveDateRange";
 import { getCollegeLogo } from "../utils/collegeGrouping";
-import { useState } from "react";
 import { inactiveWithoutDate } from "../utils/plannerCourse";
 import PlannerWarning from "./PlannerWarning";
 
@@ -31,12 +30,6 @@ export default function PlannerCourseTable({
   tooltipHandlers, showActiveOnly, onSearchCc, onSearchUw, setSearchCourse, setSelectedCollege,
 }: TableProps) {
   const { t } = useTranslation();
-  const [hoveredToken, setHoveredToken] = useState<HoveredToken>({
-    position: null,
-    row: null,
-    column: null,
-    department: null,
-  });
 
   return (
     <div className={courseHandlers ? "quarter-results" : undefined} data-show-college={showCollegeColumn}>
@@ -50,7 +43,7 @@ export default function PlannerCourseTable({
       <span />
     </div>
 
-    {rows.map((row, index) => {
+    {rows.map(row => {
       const outsideRange = courseHandlers && matchesQuarterYear?.(row.rowid, row) === false;
       const warning = inactiveWithoutDate(row) ? t("planner.inactiveWithoutDate")
         : outsideRange ? t("planner.outsideEffectiveRange") : undefined;
@@ -83,10 +76,10 @@ export default function PlannerCourseTable({
         <span>
           <RowTextProcessing
             row={row}
-            rowIndex={index}
+
             columnIndex={0}
-            hoveredToken={hoveredToken}
-            setHoveredToken={setHoveredToken}
+
+
             showActiveOnly={showActiveOnly}
             {...tooltipHandlers}
             onSearchCc={onSearchCc}
@@ -99,10 +92,10 @@ export default function PlannerCourseTable({
         <span>
           <RowTextProcessing
             row={row}
-            rowIndex={index}
+
             columnIndex={1}
-            hoveredToken={hoveredToken}
-            setHoveredToken={setHoveredToken}
+
+
             showActiveOnly={showActiveOnly}
             {...tooltipHandlers}
             onSearchCc={onSearchCc}

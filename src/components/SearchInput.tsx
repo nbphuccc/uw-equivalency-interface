@@ -1,9 +1,14 @@
+import type { Equivalency } from "../types/type";
 import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef, type MouseEventHandler } from "react";
 import type { AdvisoryTooltipHandlers } from "../types/type";
 import "./SearchInput.css";
+import UWDetailButton from "./UWDetailButton";
 
 type Props = {
+  searchIndex: number;
+  uwCourse?: string;
+  onImportCandidates: (courses: Equivalency[]) => void; collegeLabel: string;
   selectedCollege: string;
   tooltipHandlers: AdvisoryTooltipHandlers;
   query: string;
@@ -13,7 +18,7 @@ type Props = {
   showActiveOnly: boolean;
 };
 
-export default function SearchInput({ selectedCollege, tooltipHandlers, query, onChange, onSearchCc, onSearchUw, showActiveOnly }: Props) {
+export default function SearchInput({ searchIndex, uwCourse, collegeLabel, onImportCandidates, selectedCollege, tooltipHandlers, query, onChange, onSearchCc, onSearchUw, showActiveOnly }: Props) {
   const { t } = useTranslation();
   const { showMessage, handleTagMove, hideTooltip } = tooltipHandlers;
   const hoverTimer = useRef<number | undefined>(undefined);
@@ -41,13 +46,16 @@ export default function SearchInput({ selectedCollege, tooltipHandlers, query, o
 
   return (
     <div className="course-search">
-      <input
-        className="course-search-input"
-        type="text"
-        placeholder={t("search.enterCourseName")}
-        value={query}
-        onChange={(e) => onChange(e.target.value.toUpperCase())}
-      />
+      <div className="course-search-field">
+        <input
+          className="course-search-input"
+          type="text"
+          placeholder={t("search.enterCourseName")}
+          value={query}
+          onChange={(e) => onChange(e.target.value.toUpperCase())}
+        />
+        <UWDetailButton onImportCandidates={onImportCandidates} key={searchIndex} course={uwCourse} collegeLabel={collegeLabel} college={selectedCollege} />
+      </div>
 
       <div className="search-button-wrapper" onMouseEnter={onMouseEnter} onMouseMove={onMouseMove} onMouseLeave={cancelHint}>
         <button

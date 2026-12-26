@@ -6,7 +6,7 @@ import "./ResultsTable.css";
 import PlannerByCollegeTab from "./PlannerByCollegeTab";
 import PlannerByQuarterTab from "./PlannerByQuarterTab";
 import type { PlannerProps } from "./PlannerCourseTable";
-import { useQuarterPlanner } from "./useQuarterPlanner";
+import { useQuarterPlanner } from "../hooks/useQuarterPlanner";
 
 export default function Planner(props: PlannerProps) {
   const { t } = useTranslation();

@@ -5,9 +5,57 @@
   gap: 10px;
 }
 
-.course-search-input {
+.course-search-field {
+  position: relative;
   width: 260px;
-  padding: 8px 12px;
+  max-width: 100%;
+}
+
+.w-logo-button {
+  position: absolute;
+  inset: 1px 4px 1px auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.w-logo-button img {
+  display: block;
+  width: 24px;
+}
+
+.w-logo-button:disabled {
+  filter: grayscale(1);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.w-logo-button:enabled {
+  cursor: pointer;
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w-logo-button:enabled {
+    animation: reveal-uw-logo 350ms ease-out;
+  }
+}
+
+@keyframes reveal-uw-logo {
+  from {
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+}
+
+.course-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 40px 8px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   background-color: #ffffff;
@@ -83,7 +131,7 @@
   }
 
   .search-button-wrapper button,
-  .course-search-input {
+  .course-search-field {
     box-sizing: border-box;
     width: 100%;
   }

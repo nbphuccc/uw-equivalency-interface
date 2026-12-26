@@ -2,6 +2,7 @@ import { useSearchResultScroll } from "./hooks/useScrolling";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SearchInput from "./components/SearchInput";
+import { PlannerMembershipContext } from "./components/PlannerMembershipContext";
 import SearchHistory from "./components/SearchHistory";
 import ResultsTable from "./components/ResultsTable";
 import CurrentCourseToggler from "./components/CurrentCourseToggler";
@@ -67,6 +68,7 @@ function App() {
     });
   }
   const [plannerRows, setPlanner] = useState<Equivalency[]>([]);
+  const plannerIds = useMemo(() => new Set(plannerRows.map(row => row.rowid)), [plannerRows]);
 
   const planner = useMemo(() => plannerRows.map(row => ({ ...row, ...lookup(row) })), [plannerRows, lookup]);
 
@@ -154,6 +156,7 @@ function App() {
   };
 
   return (
+    <PlannerMembershipContext.Provider value={plannerIds}>
     <div className="app-container">
       <header className="dashboard">
         <label htmlFor="dashboard-language">{t("dashboard.language")}</label>
@@ -197,6 +200,16 @@ function App() {
 
       <section className="course-search-panel" aria-label={t("app.courseSearch")}>
         <SearchInput
+          onImportCandidates={candidates => setPlanner(previous => {
+            const rows = new Map(previous.map(row => [row.rowid, row]));
+            for (const candidate of candidates) {
+              if (!rows.has(candidate.rowid)) rows.set(candidate.rowid, candidate);
+            }
+            return [...rows.values()];
+          })}
+          collegeLabel={selectedLabel || selectedCollege}
+          searchIndex={history.index}
+          uwCourse={search?.isUw ? search.course : undefined}
           selectedCollege={selectedCollege}
           tooltipHandlers={tooltipHandlers}
           query={searchCourse}
@@ -271,6 +284,7 @@ function App() {
 
       {showTranscriptModal && transcriptCandidates && (
         <TranscriptImportModal
+          collegeLabel={selectedLabel || selectedCollege}
           matchesQuarterYear={matchesQuarterYear}
           tooltipHandlers={tooltipHandlers}
           courses={transcriptCandidates}
@@ -288,6 +302,7 @@ function App() {
       <AdvisoryTooltip tooltip={tooltip} />
 
     </div>
+    </PlannerMembershipContext.Provider>
   );
 }
 

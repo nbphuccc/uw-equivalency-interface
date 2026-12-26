@@ -6,7 +6,7 @@ import { useState } from "react";
 import PlannerCourseTable, { type PlannerProps } from "./PlannerCourseTable";
 import { inactiveWithoutDate } from "../utils/plannerCourse";
 import PlannerWarning from "./PlannerWarning";
-import { names, type useQuarterPlanner } from "./useQuarterPlanner";
+import { names, type useQuarterPlanner } from "../hooks/useQuarterPlanner";
 
 function QuarterError({ id, invalidYear, duplicate }: { id: string; invalidYear: boolean; duplicate: boolean }) {
   const { t } = useTranslation();

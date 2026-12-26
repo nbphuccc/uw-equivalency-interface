@@ -1,13 +1,18 @@
+import { useModalTransition } from "../hooks/useModalTransition";
 import { useTranslation } from "react-i18next";
-import { useRef, useState, type RefObject } from "react";
+import { useContext, useRef, useState, type RefObject } from "react";
 import type { AdvisoryTooltipHandlers, Equivalency, ReviewCourse } from "../types/type";
+import { PlannerMembershipContext } from "./PlannerMembershipContext";
 import TranscriptCourseSidebar from "./TranscriptCourseSidebar";
 import QuarterYearFilter from "./QuarterYearFilter";
 import TranscriptCandidatePicker from "./TranscriptCandidatePicker";
 import "./TranscriptImportModal.css";
 import type { QuarterMatcher } from "../utils/determineEffectiveDateRange";
 
+const quarterNames: Record<string, string> = { AUT: "autumn", WIN: "winter", SPR: "spring", SUM: "summer" };
+
 type Props = {
+  collegeLabel: string;
   matchesQuarterYear?: QuarterMatcher;
   tooltipHandlers: AdvisoryTooltipHandlers;
   courses: ReviewCourse[];
@@ -19,6 +24,7 @@ type Props = {
 };
 
 export default function TranscriptImportModal({
+  collegeLabel,
   tooltipHandlers,
   matchesQuarterYear,
   courses,
@@ -32,13 +38,27 @@ export default function TranscriptImportModal({
 
   const courseList = courses;
   const dialogRef = useRef<HTMLDivElement>(null);
+  const closeModal = useModalTransition(dialogRef, logoRef, onClose);
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedIndex, setCurrentIndex] = useState<number>();
+  const availableCandidates = courseList.map(course =>
+    course.candidates.filter(row => matchesQuarterYear?.(row.rowid, course)));
+  const order = courseList.map((_, index) => index).sort((a, b) =>
+    Number(Boolean(availableCandidates[b].length)) - Number(Boolean(availableCandidates[a].length)));
+  const currentIndex = selectedIndex ?? order[0] ?? 0;
+  const position = order.indexOf(currentIndex);
 
   const currentCourse = courseList[currentIndex];
-  const visibleCandidates = currentCourse?.candidates.filter(candidate => matchesQuarterYear?.(candidate.rowid, currentCourse)) ?? [];
+  const visibleCandidates = availableCandidates[currentIndex] ?? [];
   const [screen, setScreen] = useState<"review" | "missing">("review");
-  const missingCourses = courseList.filter(course => !course.selected);
+  const plannerIds = useContext(PlannerMembershipContext);
+  const sidebarCourses = courseList.map((course, index) => ({
+    empty: availableCandidates[index].length === 0,
+    course: course.course,
+    completed: Boolean(course.selected || course.candidates.some(row =>
+      plannerIds.has(row.rowid) && matchesQuarterYear?.(row.rowid, course))),
+  }));
+  const missingCourses = courseList.filter((_, index) => !sidebarCourses[index].completed);
   const selectedCandidates = courseList.flatMap(course => course.selected ? [course.quarter && course.year ? { ...course.selected, quarter: course.quarter, year: course.year } : planner.find(row => row.rowid === course.selected?.rowid) ?? course.selected] : []);
 
   function updateCurrentCourse(change: Partial<Pick<ReviewCourse, "quarter" | "year" | "selected">>): void {
@@ -52,30 +72,6 @@ export default function TranscriptImportModal({
     }));
   }
 
-  async function closeModal(pending: ReviewCourse[], finishImport?: () => void): Promise<void> {
-    const dialog = dialogRef.current;
-    if (!dialog || dialog.inert) return;
-    dialog.inert = true;
-    const logo = logoRef.current;
-    if (logo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const from = dialog.getBoundingClientRect();
-      const to = logo.getBoundingClientRect();
-      const x = to.left + to.width / 2 - from.left - from.width / 2;
-      const y = to.top + to.height / 2 - from.top - from.height / 2;
-      const timing = { duration: 360, easing: "ease-in-out", fill: "forwards" as const };
-      dialog.parentElement?.animate([{ backgroundColor: "rgba(0,0,0,.5)" }, { backgroundColor: "transparent" }], timing);
-      await dialog.animate([
-        { transform: "none", opacity: 1 },
-        { transform: `translate(${x}px, ${y}px) scale(${to.width / from.width}, ${to.height / from.height})`, opacity: 0 },
-      ], timing).finished;
-      if (!dialog.isConnected) return;
-    }
-
-    onSavePending(pending);
-    finishImport?.();
-    onClose();
-  }
-
   function importSelected(): void {
     const updatedPlanner = Array.from(
       new Map(
@@ -86,7 +82,10 @@ export default function TranscriptImportModal({
       ).values()
     );
 
-    void closeModal(missingCourses, () => onPlannerImported(updatedPlanner, selectedCandidates.length));
+    void closeModal(() => {
+      onSavePending(missingCourses);
+      onPlannerImported(updatedPlanner, selectedCandidates.length);
+    });
   }
 
   return (
@@ -111,7 +110,7 @@ export default function TranscriptImportModal({
             </div>
             <div className="transcript-modal-footer">
               <button type="button" className="transcript-modal-nav-button" autoFocus onClick={() => {
-                setCurrentIndex(courseList.findIndex(course => !course.selected));
+                setCurrentIndex(sidebarCourses.findIndex(course => !course.completed));
                 setScreen("review");
               }}>
                 {t("transcript.backToImporter")}
@@ -131,16 +130,16 @@ export default function TranscriptImportModal({
               <button
                 type="button"
                 className="transcript-modal-close"
-                onClick={() => void closeModal(courseList)}
+                onClick={() => void closeModal(() => onSavePending(courseList))}
                 aria-label={t("transcript.closeTranscriptImport")}
               >
-                ×
+                &times;
               </button>
             </div>
 
             <div className="transcript-review-body">
               {courseList.length > 0 && (
-                <TranscriptCourseSidebar courses={courseList} currentIndex={currentIndex} onNavigate={setCurrentIndex} />
+                <TranscriptCourseSidebar courses={order.map(index => sidebarCourses[index])} currentIndex={position} onNavigate={next => setCurrentIndex(order[next])} />
               )}
               <div className="transcript-modal-content" key={currentIndex}>
                 {courseList.length === 0 ? (
@@ -151,7 +150,7 @@ export default function TranscriptImportModal({
                       <h3>{currentCourse.course}</h3>
 
                       <span className="transcript-course-counter">
-                        {t("transcript.position", { position: currentIndex + 1, total: courseList.length })}
+                        {t("transcript.position", { position: position + 1, total: courseList.length })}
                       </span>
                     </div>
 
@@ -163,6 +162,12 @@ export default function TranscriptImportModal({
                     />
 
                     <TranscriptCandidatePicker
+                      emptyMessage={t(currentCourse.candidates.length && currentCourse.quarter && currentCourse.year
+                        ? "search.outsideDate" : "search.noMatch", {
+                        source: collegeLabel, target: "UW", course: currentCourse.course,
+                        quarter: currentCourse.quarter && t(`dateFilter.${quarterNames[currentCourse.quarter]}`),
+                        year: currentCourse.year,
+                      })}
                       candidates={visibleCandidates}
                       selected={currentCourse.selected}
                       onSelect={selected => updateCurrentCourse({ selected })}
@@ -176,8 +181,8 @@ export default function TranscriptImportModal({
               <button
                 type="button"
                 className="transcript-modal-nav-button"
-                onClick={() => setCurrentIndex(currentIndex - 1)}
-                disabled={currentIndex === 0}
+                onClick={() => setCurrentIndex(order[position - 1])}
+                disabled={position === 0}
               >
                 {t("common.previous")}
               </button>
@@ -185,10 +190,10 @@ export default function TranscriptImportModal({
               <button
                 type="button"
                 className="transcript-modal-nav-button"
-                onClick={() => setCurrentIndex(currentIndex + 1)}
+                onClick={() => setCurrentIndex(order[position + 1])}
                 disabled={
                   courseList.length === 0 ||
-                  currentIndex === courseList.length - 1
+                  position === courseList.length - 1
                 }
               >
                 {t("common.next")}

@@ -1,5 +1,5 @@
 import i18n from "../i18n";
-import { getDB } from "./loadDB";
+import { getDB, getUwCatalogDB } from "./loadDB";
 import type { Equivalency } from "../types/type";
 
 function tokenize(text: string): string[] {
@@ -161,6 +161,47 @@ export async function searchUwCourses(
     "uw_equivalent",
     showActiveOnly
   );
+}
+
+export interface UwCatalogCourse {
+  course_code: string;
+  course_name: string;
+  credits: string | null;
+  description: string | null;
+  prereq_text: string | null;
+  prereq_course_list: string;
+  offered: string;
+}
+
+export async function findUwCatalogCourse(course: string): Promise<UwCatalogCourse | null> {
+  const db = await getUwCatalogDB();
+  const statement = db.prepare("SELECT * FROM courses WHERE replace(course_code, ' ', '') = ? LIMIT 1");
+  try {
+    statement.bind([course.replace(/\s+/g, "").toUpperCase()]);
+    return statement.step() ? statement.getAsObject() as unknown as UwCatalogCourse : null;
+  } finally {
+    statement.free();
+  }
+}
+
+export async function findDependentCourses(courseCode: string) {
+  const db = await getUwCatalogDB();
+  const statement = db.prepare(`
+    SELECT DISTINCT course_code, course_name FROM courses
+    WHERE EXISTS (SELECT 1 FROM json_each(prereq_course_list) WHERE value = ?)
+    ORDER BY course_code, course_name
+  `);
+  try {
+    statement.bind([courseCode]);
+    const matches: Pick<UwCatalogCourse, "course_code" | "course_name">[] = [];
+    while (statement.step()) {
+      const [code, name] = statement.get();
+      matches.push({ course_code: String(code), course_name: String(name) });
+    }
+    return matches;
+  } finally {
+    statement.free();
+  }
 }
 
 export async function getAdvisoryDetails(

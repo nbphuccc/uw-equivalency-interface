@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { useQuarterScroll } from "../hooks/useScrolling";
-import { usePlannerDrag } from "../hooks/usePlannerDrag";
+import { useQuarterScroll } from "./useScrolling";
+import { usePlannerDrag } from "./usePlannerDrag";
 import { isValidYear, showYearError } from "../utils/yearValidation";
 import { useLayoutEffect, useState } from "react";
 import type { Equivalency } from "../types/type";
-import type { PlannerProps } from "./PlannerCourseTable";
+import type { PlannerProps } from "../components/PlannerCourseTable";
 
 export const seasons = ["WIN", "SPR", "SUM", "AUT"];
 export const names = ["winter", "spring", "summer", "autumn"];
