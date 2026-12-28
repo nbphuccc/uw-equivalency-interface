@@ -93,15 +93,25 @@ function App() {
     activeOnly: boolean,
     collegeName?: string,
     fromPlanner = false,
-    scrollIfHidden = true
+    scrollIfHidden = true,
+    label?: string
   ) => {
     const college = collegeName || selectedCollege;
     if (!college || !course) return;
 
-    const collegeLabel = college === selectedCollege ? selectedLabel : college;
+    const collegeLabel = label ?? (college === selectedCollege ? selectedLabel : college);
     const entry = { isUw, college, collegeLabel, course, activeOnly, fromPlanner };
     requestSearchScroll(scrollIfHidden && !fromPlanner ? entry : undefined);
-    setHistory(({ entries }) => ({ entries: [...entries, entry], index: entries.length }));
+    setHistory(({ entries, index }) => {
+      const current = entries[index];
+      if (current && current.course === course && current.college === college &&
+          current.collegeLabel === collegeLabel && current.isUw === isUw && current.activeOnly === activeOnly) {
+        const updated = [...entries];
+        updated[index] = entry;
+        return { entries: updated, index };
+      }
+      return { entries: [...entries, entry], index: entries.length };
+    });
   };
 
   const navigateSearch = (index: number) => {
@@ -186,7 +196,13 @@ function App() {
           importedCount={importResult?.college === selectedLabel ? importResult.count : undefined}
           pendingCount={transcriptCandidates?.length}
           onOpenTranscript={() => setShowTranscriptModal(true)}
-          onChange={handleSelectCollege}
+          onChange={(name, group) => {
+            handleSelectCollege(name, group);
+            if (search) {
+              setSearchCourse(search.course);
+              void searchCourses(search.isUw, search.course, showActiveOnly, group, false, true, name);
+            }
+          }}
         />
 
         <ImportControls

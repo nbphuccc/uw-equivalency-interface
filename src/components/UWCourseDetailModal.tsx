@@ -7,6 +7,7 @@ import "./TranscriptImportModal.css";
 import "./UWCourseDetailModal.css";
 import RelatedCourseEquivalencies from "./RelatedCourseEquivalencies";
 import HighlightedCourseText from "./HighlightedCourseText";
+import { courseRequirements } from "../utils/courseRequirements";
 import SearchHistory from "./SearchHistory";
 
 const quarters: Record<string, { name: string; season: string }> = {
@@ -92,9 +93,10 @@ function CourseDetails({ course, college, collegeLabel, onImportCandidates, onSe
   const { t } = useTranslation();
   const [dependents, setDependents] = useState<Awaited<ReturnType<typeof findDependentCourses>>>();
   const [failed, setFailed] = useState(false);
-  const prerequisiteCodes = useMemo<string[]>(() => JSON.parse(course.prereq_course_list), [course.prereq_course_list]);
+  const prerequisiteCodes = useMemo<string[]>(() => JSON.parse(course.prereq_course_list || "[]"), [course.prereq_course_list]);
   const dependentCodes = useMemo(() => dependents?.map(row => row.course_code) ?? [], [dependents]);
   const offered: string[] = JSON.parse(course.offered);
+  const requirements = courseRequirements(course.prereq_text ?? "");
 
   useEffect(() => {
     let active = true;
@@ -117,9 +119,13 @@ function CourseDetails({ course, college, collegeLabel, onImportCandidates, onSe
       </div>
       <section><h4>{t("uwDetail.description")}</h4><p><HighlightedCourseText onSearch={onSearch} text={course.description || t("uwDetail.none")} /></p></section>
       <section>
-        <h4>{t("uwDetail.prerequisites")}</h4>
-        <p><HighlightedCourseText onSearch={onSearch} text={course.prereq_text || t("uwDetail.none")} /></p>
-        <RelatedCourseEquivalencies onImportCandidates={onImportCandidates} kind="prerequisite" codes={prerequisiteCodes} college={college} collegeLabel={collegeLabel} />
+        <h4>{t(requirements.kind === "prerequisite" ? "uwDetail.prerequisites" : "uwDetail." + requirements.kind)}</h4>
+        {requirements.kind === "requirements" ? (
+          <ul>{requirements.lines.map((line, index) => (
+            <li key={index}><HighlightedCourseText onSearch={onSearch} text={line} /></li>
+          ))}</ul>
+        ) : <p><HighlightedCourseText onSearch={onSearch} text={requirements.lines[0] || t("uwDetail.none")} /></p>}
+        <RelatedCourseEquivalencies onImportCandidates={onImportCandidates} kind={requirements.kind} codes={prerequisiteCodes} college={college} collegeLabel={collegeLabel} />
       </section>
       <section>
         <h4>{t("uwDetail.dependents")}</h4>

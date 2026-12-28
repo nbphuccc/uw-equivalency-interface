@@ -188,7 +188,7 @@ export async function findDependentCourses(courseCode: string) {
   const db = await getUwCatalogDB();
   const statement = db.prepare(`
     SELECT DISTINCT course_code, course_name FROM courses
-    WHERE EXISTS (SELECT 1 FROM json_each(prereq_course_list) WHERE value = ?)
+    WHERE EXISTS (SELECT 1 FROM json_each(NULLIF(prereq_course_list, '')) WHERE value = ?)
     ORDER BY course_code, course_name
   `);
   try {

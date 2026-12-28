@@ -142,6 +142,12 @@
     "credits": "{{value}} credits",
     "description": "Description",
     "prerequisites": "Prerequisites",
+    "corequisite": "Co-requisites",
+    "showCorequisites": "Show Co-requisite Equivalencies",
+    "hideCorequisites": "Hide Co-requisite Equivalencies",
+    "requirements": "Requirements",
+    "showRequirements": "Show Requirements Equivalencies",
+    "hideRequirements": "Hide Requirements Equivalencies",
     "dependents": "Dependent Courses",
     "none": "None",
     "dependentError": "Could not load dependent courses.",
@@ -153,6 +159,10 @@
     "equivalencyError": "Could not load equivalencies."
   },
   "candidates": {
+    "noRequirementMatch": "This required course is not equivalent to any course at {{college}}.",
+    "noRequirementMatches": "None of the required courses is equivalent to any course at {{college}}.",
+    "noCorequisiteMatch": "This corequisite is not equivalent to any course at {{college}}.",
+    "noCorequisiteMatches": "None of the corequisites is equivalent to any course at {{college}}.",
     "noDependentCourses": "No dependent courses are listed.",
     "noPrerequisiteCourses": "No prerequisite courses are listed.",
     "noDependentMatch": "This dependent course is not equivalent to any course at {{college}}.",

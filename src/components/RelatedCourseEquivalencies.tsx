@@ -6,15 +6,26 @@ import { PlannerMembershipContext } from "./PlannerMembershipContext";
 import TranscriptCandidatePicker from "./TranscriptCandidatePicker";
 import TranscriptCourseSidebar from "./TranscriptCourseSidebar";
 
-type Props = { onImportCandidates: (courses: Equivalency[]) => void; kind: "prerequisite" | "dependent"; codes: string[]; college: string; collegeLabel: string };
+const toggleLabels = {
+  requirements: { show: "uwDetail.showRequirements", hide: "uwDetail.hideRequirements" },
+  prerequisite: { show: "uwDetail.showPrerequisites", hide: "uwDetail.hidePrerequisites" },
+  corequisite: { show: "uwDetail.showCorequisites", hide: "uwDetail.hideCorequisites" },
+  dependent: { show: "uwDetail.showDependents", hide: "uwDetail.hideDependents" },
+};
+
+type Props = { onImportCandidates: (courses: Equivalency[]) => void; kind: keyof typeof toggleLabels; codes: string[]; college: string; collegeLabel: string };
 
 export default function RelatedCourseEquivalencies({ kind, codes, college, collegeLabel, onImportCandidates }: Props) {
   const { t } = useTranslation();
   const courseCodes = useMemo(() => [...new Set(codes)], [codes]);
-  const dependent = kind === "dependent";
-  const emptyMessage = dependent
-    ? (courseCodes.length === 1 ? "candidates.noDependentMatch" : "candidates.noDependentMatches")
-    : (courseCodes.length === 1 ? "candidates.noPrerequisiteMatch" : "candidates.noPrerequisiteMatches");
+  const sidebarLabel = { dependent: "dependents", prerequisite: "prerequisites", corequisite: "corequisite", requirements: "requirements" }[kind];
+  const emptyMessagePrefix = {
+    requirements: "candidates.noRequirement",
+    prerequisite: "candidates.noPrerequisite",
+    corequisite: "candidates.noCorequisite",
+    dependent: "candidates.noDependent",
+  }[kind];
+  const emptyMessage = emptyMessagePrefix + (courseCodes.length === 1 ? "Match" : "Matches");
   const [expanded, setExpanded] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -68,9 +79,7 @@ export default function RelatedCourseEquivalencies({ kind, codes, college, colle
     <div className="related-course-equivalencies">
       <button type="button" className="transcript-modal-nav-button" aria-expanded={expanded}
         disabled={!college} onClick={() => { setHasOpened(true); setExpanded(!expanded); }}>
-        {dependent
-          ? t(expanded ? "uwDetail.hideDependents" : "uwDetail.showDependents")
-          : t(expanded ? "uwDetail.hidePrerequisites" : "uwDetail.showPrerequisites")}
+        {t(toggleLabels[kind][expanded ? "hide" : "show"])}
       </button>
       <div ref={panelRef} className="related-course-roll" data-expanded={expanded} inert={!expanded}>
         <div className="related-course-roll-content">
@@ -78,7 +87,7 @@ export default function RelatedCourseEquivalencies({ kind, codes, college, colle
             <p className="related-course-empty" role="status">{t(emptyMessage, { college: collegeLabel })}</p>
           ) : (
             <div className="transcript-review-body">
-              <TranscriptCourseSidebar label={t(dependent ? "uwDetail.dependents" : "uwDetail.prerequisites")} currentIndex={orderedCodes.indexOf(current)} onNavigate={index => setSelectedCode(orderedCodes[index])}
+              <TranscriptCourseSidebar label={t("uwDetail." + sidebarLabel)} currentIndex={orderedCodes.indexOf(current)} onNavigate={index => setSelectedCode(orderedCodes[index])}
                 courses={orderedCodes.map(course => ({
                   empty: matches[course]?.length === 0,
                   course, completed: Boolean(choices[course] || matches[course]?.some(row => plannerIds.has(row.rowid))),

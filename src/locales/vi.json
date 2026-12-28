@@ -141,6 +141,12 @@
     "credits": "{{value}} tín chỉ",
     "description": "Mô tả",
     "prerequisites": "Môn tiên quyết",
+    "corequisite": "Môn song hành",
+    "showCorequisites": "Hiện các môn tương đương với môn song hành",
+    "hideCorequisites": "Ẩn các môn tương đương với môn song hành",
+    "requirements": "Yêu cầu",
+    "showRequirements": "Hiện các môn tương đương với các môn được yêu cầu",
+    "hideRequirements": "Ẩn các môn tương đương với các môn được yêu cầu",
     "dependents": "Môn phụ thuộc",
     "none": "Không có",
     "dependentError": "Không thể tải danh sách môn phụ thuộc.",
@@ -152,6 +158,10 @@
     "equivalencyError": "Không thể tải các môn tương đương."
   },
   "candidates": {
+    "noRequirementMatch": "Môn bắt buộc này không tương đương với bất kỳ môn học nào tại {{college}}.",
+    "noRequirementMatches": "Không có môn bắt buộc nào tương đương với bất kỳ môn học nào tại {{college}}.",
+    "noCorequisiteMatch": "Môn song hành này không tương đương với bất kỳ môn học nào tại {{college}}.",
+    "noCorequisiteMatches": "Không có môn song hành nào tương đương với bất kỳ môn học nào tại {{college}}.",
     "noDependentCourses": "Không có môn phụ thuộc nào được liệt kê.",
     "noPrerequisiteCourses": "Không có môn tiên quyết nào được liệt kê.",
     "noDependentMatch": "Môn phụ thuộc này không tương đương với bất kỳ môn học nào tại {{college}}.",

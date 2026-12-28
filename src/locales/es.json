@@ -142,6 +142,12 @@
     "credits": "{{value}} créditos",
     "description": "Descripción",
     "prerequisites": "Prerrequisitos",
+    "corequisite": "Correquisitos",
+    "showCorequisites": "Mostrar equivalencias de los correquisitos",
+    "hideCorequisites": "Ocultar equivalencias de los correquisitos",
+    "requirements": "Requisitos",
+    "showRequirements": "Mostrar equivalencias de los requisitos",
+    "hideRequirements": "Ocultar equivalencias de los requisitos",
     "dependents": "Cursos dependientes",
     "none": "Ninguno",
     "dependentError": "No se pudieron cargar los cursos dependientes.",
@@ -153,6 +159,10 @@
     "equivalencyError": "No se pudieron cargar las equivalencias."
   },
   "candidates": {
+    "noRequirementMatch": "Este curso requerido no equivale a ningún curso de {{college}}.",
+    "noRequirementMatches": "Ninguno de los cursos requeridos equivale a un curso de {{college}}.",
+    "noCorequisiteMatch": "Este correquisito no equivale a ningún curso de {{college}}.",
+    "noCorequisiteMatches": "Ninguno de los correquisitos equivale a un curso de {{college}}.",
     "noDependentCourses": "No se indican cursos dependientes.",
     "noPrerequisiteCourses": "No se indican cursos prerrequisito.",
     "noDependentMatch": "Este curso dependiente no equivale a ningún curso de {{college}}.",
