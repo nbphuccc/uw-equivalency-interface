@@ -1,0 +1,90 @@
+.manual-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.manual-anchor { position: relative; }
+.manual-anchor button, .manual-panel summary {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--panel-heading);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.manual-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(17rem, 70vw);
+  box-sizing: border-box;
+  padding: 12px;
+  text-align: start;
+  background: var(--panel);
+  color: var(--panel-text);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px #0004;
+}
+.manual-panel p { margin: 0 0 8px; }
+.manual-panel details { margin-bottom: 6px; }
+.manual-panel details p { padding: 8px 4px; }
+.manual-panel summary:hover, .manual-panel summary:focus-visible { background: var(--panel-header); }
+.manual-panel button + button { margin-inline-start: 6px; }
+.manual-controls[data-step="language"] select,
+.app-container:has([data-topic="basic"]:is(:hover, :focus-within)) :is(.college-selector, .course-search-panel),
+.app-container:has([data-topic="planner"]:is(:hover, :focus-within)) .planner-toggle,
+.app-container:has([data-topic="imports"]:is(:hover, :focus-within)) .import-controls-buttons button,
+.app-container:has([data-topic="detail"]:is(:hover, :focus-within)) .course-search .w-logo-button {
+  outline: 3px solid #b68224;
+  outline-offset: 2px;
+}
+
+.manual-panel button[data-topic="basic"] {
+  width: 100%;
+  text-align: start;
+  margin-bottom: 6px;
+}
+.college-guide-slot { min-height: 4.5rem; }
+.college-guide {
+  box-sizing: border-box;
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--text-h);
+  text-align: start;
+}
+.college-guide::backdrop { background: rgb(0 0 0 / 68%); }
+.college-guide .college-selector {
+  background: var(--bg);
+  outline: 3px solid #b68224;
+  outline-offset: 2px;
+}
+.college-guide .college-select-column > :not(.college-select-wrapper) { display: none; }
+.college-guide-note {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 14px);
+  width: 12rem;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--panel-text);
+}
+.college-guide-note p { margin: 0 0 8px; }
+@media (max-width: 940px) {
+  .college-guide-note {
+    position: static;
+    width: fit-content;
+    margin-top: 14px;
+  }
+}

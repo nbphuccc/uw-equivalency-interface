@@ -1,3 +1,4 @@
+import { useEquivalencyTranslation } from "../hooks/useEquivalencyTranslation";
 import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef } from "react";
 import type { Equivalency, Token } from "../types/type";
@@ -81,6 +82,7 @@ export default function RowTextProcessing({
   setSelectedCollege,
 }: Props) {
   const { t } = useTranslation();
+  const translate = useEquivalencyTranslation();
   const hintTimer = useRef<number | undefined>(undefined);
   const cancelCourseHint = useCallback(() => {
     if (hintTimer.current === undefined) return;
@@ -126,7 +128,10 @@ export default function RowTextProcessing({
         i >= index && i <= closingIndex && token.text === tag.key) : undefined,
       content: (
         <span className="advisory-tag"
-          onMouseEnter={() => handleTagEnter(row.college_name, row.department, tag.key)}
+          onMouseEnter={event => {
+            handleTagMove(event.clientX, event.clientY);
+            handleTagEnter(row.college_name, row.department, tag.key);
+          }}
           onMouseMove={event => handleTagMove(event.clientX, event.clientY)}
           onMouseLeave={hideTooltip}>
           {tag.labelKey ? t(tag.labelKey) : tag.key}
@@ -137,9 +142,9 @@ export default function RowTextProcessing({
 
   const text =
     columnIndex === 0
-      ? row.community_college_course
+      ? translate("community_college_course", row.community_college_course)
       : columnIndex === 1
-        ? row.uw_equivalent
+        ? translate("uw_equivalent", row.uw_equivalent)
         : "";
 
   return <CourseReferences text={text} onCourseClick={handleCourseClick} renderAnnotation={renderAnnotation}

@@ -107,11 +107,12 @@ async function searchCourses(
     results.push(stmt.getAsObject() as Equivalency);
   }
 
-  const queryTokens = tokenize(query);
+  stmt.free();
+  if (query.trim() === "*") return results;
 
   return results.filter(result => {
     const resultTokens = tokenize(result[searchColumn]);
-    return containsAllTokens(queryTokens, resultTokens);
+    return containsAllTokens(terms, resultTokens);
   });
 }
 
@@ -127,7 +128,7 @@ export async function searchCcCourses(
     showActiveOnly
   );
 
-  if (results.length > 0) {
+  if (results.length > 0 || ccCourse.trim() === "*") {
     return results;
   }
 
@@ -151,7 +152,7 @@ export async function searchUwCourses(
     showActiveOnly
   );
 
-  if (results.length > 0) {
+  if (results.length > 0 || uwCourse.trim() === "*") {
     return results;
   }
 
@@ -219,17 +220,17 @@ export async function getAdvisoryDetails(
     SELECT advisory
     FROM advisory
     WHERE college_name = ?
-      AND department = ?
+      AND replace(department, char(160), ' ') = replace(?, char(160), ' ')
       AND advisor_code = ?
   `);
 
-  stmt.bind([college_name, department, advisor_code]);
-
-  if (stmt.step()) {
-    return stmt.getAsObject().advisory as string;
+  try {
+    stmt.bind([college_name, department, advisor_code]);
+    if (stmt.step()) return stmt.getAsObject().advisory as string;
+    return i18n.t("advisory.missingDetails");
+  } finally {
+    stmt.free();
   }
-
-  return null;
 }
 
 export async function searchExactCcCourses(

@@ -13,9 +13,11 @@
   margin: 0 auto 16px;
 }
 
-/* Let the selector's label and controls use the parent grid. */
-.college-tools > .college-selector {
-  display: contents;
+.college-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  border-radius: 10px;
 }
 
 .course-search-panel {

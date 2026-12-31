@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState, useRef } from "react";
 import i18n from "../i18n";
+import { useEquivalencyTranslation } from "./useEquivalencyTranslation";
 import { getAdvisoryDetails } from "../db/queries";
 import type { AdvisoryTooltipHandlers, TooltipData } from "../types/type";
 
 export function useAdvisoryTooltip() {
+  const translate = useEquivalencyTranslation();
   const cache = useRef(new Map<string, string>());
   const request = useRef(0);
 
@@ -30,11 +32,12 @@ export function useAdvisoryTooltip() {
 
     const data = await getAdvisoryDetails(college, department, code);
     if (!data || currentRequest !== request.current) return;
-    cache.current.set(key, data);
+    const message = translate("advisory", data);
+    cache.current.set(key, message);
 
     setTooltip((t) => ({
       ...t,
-      data,
+      data: message,
       visible: true,
     }));
   };

@@ -1,3 +1,4 @@
+import { useEquivalencyTranslation } from "../hooks/useEquivalencyTranslation";
 import HelpBadge from "./HelpBadge";
 import { isValidYear, showYearError } from "../utils/yearValidation";
 import { useTranslation } from "react-i18next";
@@ -78,6 +79,7 @@ export default function PlannerByQuarterTab({ quarter, planner, ...tableProps }:
   quarter: ReturnType<typeof useQuarterPlanner>;
 }) {
   const { t } = useTranslation();
+  const translate = useEquivalencyTranslation();
   const { tooltipHandlers } = tableProps;
   const { groups, courseHandlers, quarterHandlers, terms, pending, showCollegeColumn, season, year, yearError,
     invalidYear, target, duplicateQuarter, setDuplicateQuarter, scrollToNewQuarter, setAdded, setDraftYear,
@@ -116,7 +118,7 @@ export default function PlannerByQuarterTab({ quarter, planner, ...tableProps }:
     {pending.length > 0 && <aside className="pending-courses">
       <HelpBadge label={t("planner.dragHint")} message={t("planner.dragHint")} tooltipHandlers={tooltipHandlers} />
       <h3>{t("planner.pendingCourses", { count: pending.length })}</h3>
-      {pending.map(row => <div key={row.rowid} {...courseHandlers(row, false)} title={row.community_college_course}>{inactiveWithoutDate(row) && <PlannerWarning message={t("planner.inactiveWithoutDate")} tooltipHandlers={tooltipHandlers} />}{row.community_college_course}</div>)}
+      {pending.map(row => <div key={row.rowid} {...courseHandlers(row, false)} title={translate("community_college_course", row.community_college_course)}>{inactiveWithoutDate(row) && <PlannerWarning message={t("planner.inactiveWithoutDate")} tooltipHandlers={tooltipHandlers} />}{translate("community_college_course", row.community_college_course)}</div>)}
     </aside>}
       <div style={{ minWidth: 0 }}>
         {terms.length === 0 && <p className="planner-empty">{t(planner.length ? "planner.noQuarters" : "planner.empty")}</p>}

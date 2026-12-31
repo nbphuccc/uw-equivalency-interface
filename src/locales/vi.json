@@ -1,4 +1,20 @@
 {
+  "manual": {
+    "comingSoon": "Sắp ra mắt",
+    "selectCollege": "Chọn trường cao đẳng cộng đồng của bạn",
+    "title": "Hướng dẫn",
+    "language": "Bạn muốn xem hướng dẫn bằng ngôn ngữ nào?",
+    "continue": "Tiếp tục",
+    "close": "Đóng",
+    "basic": "Chức năng tìm kiếm cơ bản và kết quả",
+    "planner": "Kế hoạch học tập",
+    "imports": "Chức năng nhập",
+    "detail": "Chi tiết môn học UW",
+    "basicHelp": "Chọn trường, nhập môn học rồi chọn tìm môn CC hoặc UW.",
+    "plannerHelp": "Mở thanh kế hoạch để xem các môn học bạn đã thêm.",
+    "importsHelp": "Dùng các nút nhập để tải bảng điểm hoặc kế hoạch đã lưu.",
+    "detailHelp": "Dùng nút W trong ô tìm kiếm để xem chi tiết môn học UW."
+  },
   "dashboard": {
     "switchToDark": "Chuyển sang chế độ tối",
     "switchToLight": "Chuyển sang chế độ sáng",
@@ -110,6 +126,7 @@
     "plannerHint": "Thêm môn học vào bảng kế hoạch rồi xuất PDF để lưu thông tin của các môn này. Sau đó, bạn có thể nhập lại PDF vào bảng kế hoạch bằng nút Nhập bảng kế hoạch."
   },
   "advisory": {
+    "missingDetails": "Không có thông tin chi tiết về ghi chú này cho khoa này.",
     "searchHint": "Nhấp để tra cứu môn học này",
     "furtherStudy": "Học tiếp",
     "lc": "LC",

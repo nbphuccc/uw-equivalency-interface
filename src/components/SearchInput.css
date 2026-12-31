@@ -27,20 +27,20 @@
   width: 24px;
 }
 
-.w-logo-button:disabled {
+.w-logo-button[data-has-course="false"] {
   filter: grayscale(1);
   opacity: 0.45;
-  cursor: not-allowed;
+  cursor: pointer;
 }
 
-.w-logo-button:enabled {
+.w-logo-button[data-has-course="true"] {
   cursor: pointer;
   filter: grayscale(0);
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .w-logo-button:enabled {
+  .w-logo-button[data-has-course="true"] {
     animation: reveal-uw-logo 350ms ease-out;
   }
 }

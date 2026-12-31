@@ -1,3 +1,4 @@
+import { useEquivalencyTranslation } from "../hooks/useEquivalencyTranslation";
 import { useTranslation } from "react-i18next";
 import { useContext } from "react";
 import { PlannerMembershipContext } from "./PlannerMembershipContext";
@@ -12,6 +13,7 @@ type Props = {
 
 export default function TranscriptCandidatePicker({ candidates, selected, onSelect, emptyMessage }: Props) {
   const { t } = useTranslation();
+  const translate = useEquivalencyTranslation();
   const plannerIds = useContext(PlannerMembershipContext);
   return (
     <div className="transcript-candidates">
@@ -31,7 +33,7 @@ export default function TranscriptCandidatePicker({ candidates, selected, onSele
           >
             <div className="transcript-candidate-title">
               <strong>
-                {candidate.community_college_course}
+                {translate("community_college_course", candidate.community_college_course)}
               </strong>
               {plannerIds.has(candidate.rowid) && (
                 <span className="candidate-planner-badge">{t("candidates.alreadyInPlanner")}</span>
@@ -39,7 +41,7 @@ export default function TranscriptCandidatePicker({ candidates, selected, onSele
             </div>
 
             <div>
-              {t("candidates.equivalent", { value: candidate.uw_equivalent })}
+              {t("candidates.equivalent", { value: translate("uw_equivalent", candidate.uw_equivalent) })}
             </div>
 
             <div>
@@ -47,7 +49,7 @@ export default function TranscriptCandidatePicker({ candidates, selected, onSele
             </div>
 
             <div>
-              {t("candidates.effectiveDate", { value: candidate.effective_date })}
+              {t("candidates.effectiveDate", { value: translate("effective_date", candidate.effective_date) })}
             </div>
           </button>
         ))

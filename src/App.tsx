@@ -1,3 +1,5 @@
+import Manual from "./components/manual/Manual";
+import BasicSearchFlow from "./components/manual/BasicSearchFlow";
 import { useSearchResultScroll } from "./hooks/useScrolling";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -17,7 +19,7 @@ import "./App.css";
 import TranscriptImportModal from "./components/TranscriptImportModal";
 import QuarterYearFilter from "./components/QuarterYearFilter";
 
-import { useDatabaseLanguage } from "./hooks/useDatabaseLanguage";
+import { useQuarterMatcher } from "./hooks/useQuarterMatcher";
 
 type CourseSearch = {
   isUw: boolean;
@@ -30,8 +32,9 @@ type CourseSearch = {
 
 function App() {
   const { t, i18n } = useTranslation();
-  const { language, changeLanguage, lookup, matchesQuarterYear, error } = useDatabaseLanguage();
+  const { matchesQuarterYear, error } = useQuarterMatcher();
   const [lightMode, setLightMode] = useState(false);
+  const [guidingCollege, setGuidingCollege] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = lightMode ? "light" : "dark";
   }, [lightMode]);
@@ -45,10 +48,9 @@ function App() {
   const [searchCourse, setSearchCourse] = useState("");
   const [history, setHistory] = useState({ entries: [] as CourseSearch[], index: -1 });
   const search = history.entries.at(history.index);
-  const activeLanguage = i18n.resolvedLanguage;
-  const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], pastOnly: false, fromPlanner: false, search, language: activeLanguage, error: "" });
+  const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], pastOnly: false, fromPlanner: false, search, error: "" });
   const { resultsSection, requestSearchScroll } = useSearchResultScroll(searchResult);
-  const loading = !!search && (searchResult.search !== search || searchResult.language !== activeLanguage);
+  const loading = !!search && searchResult.search !== search;
   const [showActiveOnly, setShowActiveOnly] = useState(true);
   const [searchDate, setSearchDate] = useState<QuarterYear>({});
   const dateFilterActive = Boolean(searchDate.quarter) && searchDate.year !== undefined;
@@ -67,16 +69,12 @@ function App() {
       year: searchDate.year,
     });
   }
-  const [plannerRows, setPlanner] = useState<Equivalency[]>([]);
-  const plannerIds = useMemo(() => new Set(plannerRows.map(row => row.rowid)), [plannerRows]);
-
-  const planner = useMemo(() => plannerRows.map(row => ({ ...row, ...lookup(row) })), [plannerRows, lookup]);
+  const [planner, setPlanner] = useState<Equivalency[]>([]);
+  const plannerIds = useMemo(() => new Set(planner.map(row => row.rowid)), [planner]);
 
   const {tooltip, tooltipHandlers} = useAdvisoryTooltip();
   const [transcripts, setTranscripts] = useState<Record<string, ReviewCourse[]>>({});
-  const transcriptCandidates = useMemo(() => transcripts[selectedLabel]?.map(course => ({
-    ...course, candidates: course.candidates.map(lookup), selected: course.selected && lookup(course.selected),
-  })), [transcripts, selectedLabel, lookup]);
+  const transcriptCandidates = transcripts[selectedLabel];
   const [showTranscriptModal, setShowTranscriptModal] = useState(false);
 
   const collegeLogo = useRef<HTMLImageElement>(null);
@@ -134,12 +132,12 @@ function App() {
       if (!active) return;
       const pastOnly = search.activeOnly && rows.length === 0 &&
         (await query(search.college, search.course, false)).length > 0;
-      if (active) setSearchResult({ rows, pastOnly, fromPlanner: search.fromPlanner, search, language: activeLanguage, error: "" });
+      if (active) setSearchResult({ rows, pastOnly, fromPlanner: search.fromPlanner, search, error: "" });
     }).catch(error => {
-      if (active) setSearchResult({ rows: [], pastOnly: false, fromPlanner: false, search, language: activeLanguage, error: String(error) });
+      if (active) setSearchResult({ rows: [], pastOnly: false, fromPlanner: false, search, error: String(error) });
     });
     return () => { active = false; };
-  }, [search, activeLanguage]);
+  }, [search]);
 
   const handleSearchByCcCourse = (course: string, activeOnly: boolean, college?: string) =>
     searchCourses(false, course, activeOnly, college);
@@ -169,16 +167,18 @@ function App() {
     <PlannerMembershipContext.Provider value={plannerIds}>
     <div className="app-container">
       <header className="dashboard">
-        <label htmlFor="dashboard-language">{t("dashboard.language")}</label>
-        <select
-          id="dashboard-language"
-          value={language}
-          onChange={event => void changeLanguage(event.target.value)}
-        >
-          <option value="en" lang="en">{t("dashboard.english")}</option>
-          <option value="vi" lang="vi">{t("dashboard.vietnamese")}</option>
-          <option value="es" lang="es">{t("dashboard.spanish")}</option>
-        </select>
+        <Manual onStartBasic={() => setGuidingCollege(true)}>
+          <label htmlFor="dashboard-language">{t("dashboard.language")}</label>
+          <select
+            id="dashboard-language"
+            value={i18n.resolvedLanguage ?? i18n.language}
+            onChange={event => void i18n.changeLanguage(event.target.value)}
+          >
+            <option value="en" lang="en">{t("dashboard.english")}</option>
+            <option value="vi" lang="vi">{t("dashboard.vietnamese")}</option>
+            <option value="es" lang="es">{t("dashboard.spanish")}</option>
+          </select>
+        </Manual>
         <button type="button" className="theme-toggle" aria-label={themeLabel} title={themeLabel}
           onClick={() => setLightMode(current => !current)}>
           <span aria-hidden="true">{lightMode ? "\u263e" : "\u2600"}</span>
@@ -189,6 +189,7 @@ function App() {
 
       {/* School Dropdown */}
       <div className="college-tools">
+        <BasicSearchFlow active={guidingCollege} onFinish={() => setGuidingCollege(false)}>
         <CollegeSelector
           selected={selectedLabel}
           logoRef={collegeLogo}
@@ -198,12 +199,14 @@ function App() {
           onOpenTranscript={() => setShowTranscriptModal(true)}
           onChange={(name, group) => {
             handleSelectCollege(name, group);
+            setGuidingCollege(false);
             if (search) {
               setSearchCourse(search.course);
               void searchCourses(search.isUw, search.course, showActiveOnly, group, false, true, name);
             }
           }}
         />
+        </BasicSearchFlow>
 
         <ImportControls
           tooltipHandlers={tooltipHandlers}

@@ -24,7 +24,8 @@ type CourseDetailProps = {
   onImportCandidates: (courses: Equivalency[]) => void;
 };
 
-type ModalProps = CourseDetailProps & {
+type ModalProps = Omit<CourseDetailProps, "course"> & {
+  course: UwCatalogCourse | null;
   logoRef: RefObject<HTMLImageElement | null>;
   onClose: () => void;
 };
@@ -34,11 +35,12 @@ export default function UWCourseDetailModal({ logoRef, course, onClose, ...detai
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeModal = useModalTransition(dialogRef, logoRef, onClose);
   const [query, setQuery] = useState("");
-  const [entries, setEntries] = useState<{ code: string; result: UwCatalogCourse | null }[]>([
-    { code: course.course_code, result: course },
-  ]);
-  const [index, setIndex] = useState(0);
-  const { result, code: displayedCode } = entries[index];
+  const [entries, setEntries] = useState<{ code: string; result: UwCatalogCourse | null }[]>(
+    course ? [{ code: course.course_code, result: course }] : [],
+  );
+  const [index, setIndex] = useState(course ? 0 : -1);
+  const entry = entries[index];
+  const result = entry?.result;
   const [message, setMessage] = useState("");
   const latestSearch = useRef(0);
 
@@ -83,7 +85,7 @@ export default function UWCourseDetailModal({ logoRef, course, onClose, ...detai
         </form>
         {message ? <p role="status">{t(message)}</p> : result
           ? <CourseDetails key={result.course_code} course={result} onSearch={searchCatalog} {...detailProps} />
-          : <p role="status">{t("uwDetail.notFound", { course: displayedCode })}</p>}
+          : entry && <p role="status">{t("uwDetail.notFound", { course: entry.code })}</p>}
       </div>
     </dialog>
   );

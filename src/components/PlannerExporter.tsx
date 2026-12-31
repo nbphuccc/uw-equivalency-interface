@@ -1,3 +1,4 @@
+import { useEquivalencyTranslation } from "../hooks/useEquivalencyTranslation";
 import { useState } from "react";
 import { registerPlannerFonts } from "../utils/registerPlannerFonts";
 import { useTranslation } from "react-i18next";
@@ -14,6 +15,7 @@ type Props = {
 
 export default function PlannerExporter({ planner, quarters }: Props) {
   const { t, i18n } = useTranslation();
+  const translate = useEquivalencyTranslation();
   const [exporting, setExporting] = useState(false);
   const [failed, setFailed] = useState(false);
   const handleExport = async () => {
@@ -70,10 +72,10 @@ export default function PlannerExporter({ planner, quarters }: Props) {
             head: [headers],
 
             body: rows.map((row) => [
-              row.community_college_course,
-              row.uw_equivalent,
+              translate("community_college_course", row.community_college_course),
+              translate("uw_equivalent", row.uw_equivalent),
               row.uw_req,
-              row.effective_date,
+              translate("effective_date", row.effective_date),
             ]),
 
             columnStyles: {

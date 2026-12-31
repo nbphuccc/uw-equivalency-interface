@@ -1,3 +1,4 @@
+import { useEquivalencyTranslation } from "../hooks/useEquivalencyTranslation";
 import HelpBadge from "./HelpBadge";
 import { useTranslation } from "react-i18next";
 import type { AdvisoryTooltipHandlers, Equivalency } from "../types/type";
@@ -20,6 +21,7 @@ type Props = {
 
 export default function ResultsTable({ results, plannerDate, showActiveOnly, planner, setSearchCourse, onSearchCc, onSearchUw, setPlanner, tooltipHandlers }: Props) {
   const { t } = useTranslation();
+  const translate = useEquivalencyTranslation();
   
 
   const grouped = groupByDepartment(results);
@@ -97,7 +99,7 @@ export default function ResultsTable({ results, plannerDate, showActiveOnly, pla
                   />
                 </span>
                 <span>{row.uw_req}</span>
-                <span>{row.effective_date}</span>
+                <span>{translate("effective_date", row.effective_date)}</span>
                 {/* Add to Planner */}
                 <span>
                   <button
@@ -105,8 +107,8 @@ export default function ResultsTable({ results, plannerDate, showActiveOnly, pla
                     className="results-planner-action"
                     data-action={inPlanner ? "remove" : "add"}
                     aria-label={inPlanner
-                      ? t("planner.removeCourse", { course: row.community_college_course })
-                      : t("planner.addCourse", { course: row.community_college_course })}
+                      ? t("planner.removeCourse", { course: translate("community_college_course", row.community_college_course) })
+                      : t("planner.addCourse", { course: translate("community_college_course", row.community_college_course) })}
                     onClick={() => setPlanner(current =>
                       current.some(item => item.rowid === row.rowid)
                         ? current.filter(item => item.rowid !== row.rowid)

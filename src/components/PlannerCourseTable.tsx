@@ -1,3 +1,4 @@
+import { useEquivalencyTranslation } from "../hooks/useEquivalencyTranslation";
 import { useTranslation } from "react-i18next";
 import type { AdvisoryTooltipHandlers, Equivalency } from "../types/type";
 import RowTextProcessing from "./RowTextProcessing";
@@ -30,6 +31,7 @@ export default function PlannerCourseTable({
   tooltipHandlers, showActiveOnly, onSearchCc, onSearchUw, setSearchCourse, setSelectedCollege,
 }: TableProps) {
   const { t } = useTranslation();
+  const translate = useEquivalencyTranslation();
 
   return (
     <div className={courseHandlers ? "quarter-results" : undefined} data-show-college={showCollegeColumn}>
@@ -106,13 +108,13 @@ export default function PlannerCourseTable({
         </span>
 
         <span>{row.uw_req}</span>
-        <span>{row.effective_date}</span>
+        <span>{translate("effective_date", row.effective_date)}</span>
 
         <span>
             <button
                 type="button"
                 className="planner-remove-button"
-                aria-label={t("planner.removeCourse", { course: row.community_college_course })}
+                aria-label={t("planner.removeCourse", { course: translate("community_college_course", row.community_college_course) })}
                 title={t("planner.removeFromPlanner")}
                 onClick={() => {
                     setPlanner((previous) =>

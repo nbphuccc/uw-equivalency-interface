@@ -1,4 +1,20 @@
 {
+  "manual": {
+    "comingSoon": "Coming soon",
+    "selectCollege": "Select your community college",
+    "title": "Manual",
+    "language": "Which language would you like to use for the instructions?",
+    "continue": "Continue",
+    "close": "Close",
+    "basic": "Basic search functions and results",
+    "planner": "Planner",
+    "imports": "Import functions",
+    "detail": "UW course detail",
+    "basicHelp": "Choose a college, enter a course, then select Search CC or Search UW.",
+    "plannerHelp": "Open the planner bar to review the courses you have added.",
+    "importsHelp": "Use the import buttons to load a transcript or a saved planner.",
+    "detailHelp": "Use the W button in the search field to open details for a UW course."
+  },
   "dashboard": {
     "switchToDark": "Switch to dark mode",
     "switchToLight": "Switch to light mode",
@@ -111,6 +127,7 @@
     "plannerHint": "Add courses to the Planner and export them to save these equivalencies as a PDF. You can import the PDF back into the planner later using the Import Planner button."
   },
   "advisory": {
+    "missingDetails": "No advisory details are listed for this department.",
     "searchHint": "Click to search this course",
     "furtherStudy": "Further study",
     "lc": "LC",

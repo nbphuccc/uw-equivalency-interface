@@ -4,7 +4,7 @@ import type { Quarter, QuarterYear, TermRange } from "../types/type";
 export type QuarterMatcher = (rowid: number, date: QuarterYear) => boolean;
 
 export async function loadQuarterMatcher(): Promise<QuarterMatcher> {
-  const db = await getDB("en");
+  const db = await getDB();
   const [result] = db.exec("SELECT rowid, effective_date FROM equivalencies");
   const dates = new Map<number, string>();
   for (const [rowid, date] of result?.values ?? []) {

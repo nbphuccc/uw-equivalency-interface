@@ -22,11 +22,11 @@ export default function UWDetailButton({ onImportCandidates, course, college, co
 
   return (
     <>
-      <button className="w-logo-button" type="button" disabled={!row} aria-haspopup="dialog"
+      <button className="w-logo-button" type="button" data-has-course={!!row} aria-haspopup="dialog"
         aria-label={t("uwDetail.title")} onClick={() => setOpen(true)}>
         <img ref={logoRef} src={wLogo} alt="" />
       </button>
-      {open && row && <UWCourseDetailModal logoRef={logoRef} onImportCandidates={onImportCandidates} course={row} college={college} collegeLabel={collegeLabel} onClose={() => setOpen(false)} />}
+      {open && <UWCourseDetailModal logoRef={logoRef} onImportCandidates={onImportCandidates} course={row} college={college} collegeLabel={collegeLabel} onClose={() => setOpen(false)} />}
     </>
   );
 }

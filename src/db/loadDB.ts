@@ -1,5 +1,4 @@
 ﻿import initSqlJs from "sql.js";
-import i18n from "../i18n";
 
 type SQL = Awaited<ReturnType<typeof initSqlJs>>;
 type Database = InstanceType<SQL["Database"]>;
@@ -7,9 +6,8 @@ type Database = InstanceType<SQL["Database"]>;
 let runtime: Promise<SQL> | undefined;
 const databases = new Map<string, Promise<Database>>();
 
-export function getDB(language = i18n.resolvedLanguage): Promise<Database> {
-  const file = language === "vi" || language === "es" ? `/equivalencies_${language}.db` : "/equivalencies.db";
-  return loadDatabase(file);
+export function getDB(): Promise<Database> {
+  return loadDatabase("/equivalencies.db");
 }
 
 export function getUwCatalogDB() {

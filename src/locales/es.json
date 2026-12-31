@@ -1,4 +1,20 @@
 {
+  "manual": {
+    "comingSoon": "Próximamente",
+    "selectCollege": "Selecciona tu colegio comunitario",
+    "title": "Manual",
+    "language": "¿En qué idioma quieres ver las instrucciones?",
+    "continue": "Continuar",
+    "close": "Cerrar",
+    "basic": "Funciones básicas de búsqueda y resultados",
+    "planner": "Planificador",
+    "imports": "Funciones de importación",
+    "detail": "Detalles del curso de UW",
+    "basicHelp": "Elige una institución, introduce un curso y selecciona la búsqueda de CC o UW.",
+    "plannerHelp": "Abre el planificador para revisar los cursos que has añadido.",
+    "importsHelp": "Usa los botones de importación para cargar un expediente académico o un plan guardado.",
+    "detailHelp": "Usa el botón W del campo de búsqueda para ver los detalles de un curso de UW."
+  },
   "dashboard": {
     "switchToDark": "Cambiar al modo oscuro",
     "switchToLight": "Cambiar al modo claro",
@@ -111,6 +127,7 @@
     "plannerHint": "Añade cursos al planificador y expórtalos para guardar las equivalencias en un PDF. Puedes volver a cargar el PDF con el botón «Importar planificador»."
   },
   "advisory": {
+    "missingDetails": "No hay detalles sobre este aviso para este departamento.",
     "searchHint": "Haz clic para buscar este curso",
     "furtherStudy": "Estudios posteriores",
     "lc": "LC",
