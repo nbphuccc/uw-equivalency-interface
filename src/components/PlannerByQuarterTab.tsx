@@ -118,7 +118,17 @@ export default function PlannerByQuarterTab({ quarter, planner, ...tableProps }:
     {pending.length > 0 && <aside className="pending-courses">
       <HelpBadge label={t("planner.dragHint")} message={t("planner.dragHint")} tooltipHandlers={tooltipHandlers} />
       <h3>{t("planner.pendingCourses", { count: pending.length })}</h3>
-      {pending.map(row => <div key={row.rowid} {...courseHandlers(row, false)} title={translate("community_college_course", row.community_college_course)}>{inactiveWithoutDate(row) && <PlannerWarning message={t("planner.inactiveWithoutDate")} tooltipHandlers={tooltipHandlers} />}{translate("community_college_course", row.community_college_course)}</div>)}
+      {pending.map(row => {
+        const course = translate("community_college_course", row.community_college_course);
+        return <div key={row.rowid} {...courseHandlers(row, false)} title={course}>
+          {inactiveWithoutDate(row) && <PlannerWarning message={t("planner.inactiveWithoutDate")} tooltipHandlers={tooltipHandlers} />}
+          {course}
+          <button type="button" className="pending-course-remove"
+            aria-label={t("planner.removeCourse", { course })} title={t("planner.removeFromPlanner")}
+            onPointerDown={event => event.stopPropagation()}
+            onClick={() => tableProps.setPlanner(rows => rows.filter(item => item.rowid !== row.rowid))} />
+        </div>;
+      })}
     </aside>}
       <div style={{ minWidth: 0 }}>
         {terms.length === 0 && <p className="planner-empty">{t(planner.length ? "planner.noQuarters" : "planner.empty")}</p>}

@@ -292,7 +292,28 @@ button.planner-remove-button:hover {
 .quarter-form input { width: 6em; }
 .planner-year-field { position: relative; }
 .quarter-layout { display: grid; grid-template-columns: minmax(6rem, 15%) minmax(0, 1fr); gap: 1rem; }
-.pending-courses > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #91879d; border-radius: 6px; padding: .5rem; margin-bottom: .4rem; }
+.pending-courses > div { position: relative; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #91879d; border-radius: 6px; padding: .5rem 1.65rem .5rem .5rem; margin-bottom: .4rem; }
+button.pending-course-remove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.pending-course-remove::before {
+  content: "";
+  display: block;
+  width: 75%;
+  height: 75%;
+  margin: auto;
+  border-radius: 50%;
+  background: white url("../assets/x-button.png") center / cover no-repeat;
+}
 .planner [draggable=true] { cursor: grab; }
 .quarter-warning-icon { cursor: default; }
 .department[data-season] { border: 2px solid var(--season); border-radius: 8px; padding: .5rem; margin-bottom: 1rem; }

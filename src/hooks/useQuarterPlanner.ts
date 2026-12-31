@@ -6,8 +6,8 @@ import { useLayoutEffect, useState } from "react";
 import type { Equivalency } from "../types/type";
 import type { PlannerProps } from "../components/PlannerCourseTable";
 
-export const seasons = ["WIN", "SPR", "SUM", "AUT"];
-export const names = ["winter", "spring", "summer", "autumn"];
+export const seasons = ["SPR", "SUM", "AUT", "WIN"];
+export const names = ["spring", "summer", "autumn", "winter"];
 export function termKey(row: Equivalency) {
   const index = seasons.indexOf(row.quarter ?? "");
   return row.year && index >= 0 ? row.year * 4 + index : undefined;
