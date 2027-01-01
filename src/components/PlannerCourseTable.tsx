@@ -36,7 +36,6 @@ export default function PlannerCourseTable({
   return (
     <div className={courseHandlers ? "quarter-results" : undefined} data-show-college={showCollegeColumn}>
     <div className="results-grid results-header">
-      <span></span>
       {showCollegeColumn && <span>{t("common.college")}</span>}
       <span>{t("common.course")}</span>
       <span>{t("common.uwEquivalent")}</span>
@@ -54,22 +53,6 @@ export default function PlannerCourseTable({
         className="results-grid results-row"
         data-outside-range={warning ? true : undefined}
       >
-        <div className="results-grid tag-column">
-          {warning && <PlannerWarning message={warning} tooltipHandlers={tooltipHandlers} />}
-          {row.current_course === 1 && (
-            <div className="current-version">
-              {t("common.currentVersion")}
-            </div>
-          )}
-
-          {(row.community_college_course?.includes("*") ||
-            row.department.includes("*")) && (
-            <div className="foreign-language">
-              {t("common.foreignLanguage")}
-            </div>
-          )}
-        </div>
-
         {showCollegeColumn && <span className="quarter-college-logo" title={row.college_name}>
           {getCollegeLogo(row.college_name) ?
             <img src={getCollegeLogo(row.college_name)} alt={row.college_name} draggable={false} /> :
@@ -80,8 +63,6 @@ export default function PlannerCourseTable({
             row={row}
 
             columnIndex={0}
-
-
             showActiveOnly={showActiveOnly}
             {...tooltipHandlers}
             onSearchCc={onSearchCc}
@@ -89,6 +70,12 @@ export default function PlannerCourseTable({
             setSearchCourse={setSearchCourse}
             setSelectedCollege={setSelectedCollege}
           />
+          {row.current_course === 1 && (
+            <> <span className="current-version">{t("common.currentVersion")}</span></>
+          )}
+          {(row.community_college_course?.includes("*") || row.department.includes("*")) && (
+            <> <span className="foreign-language">{t("common.foreignLanguage")}</span></>
+          )}
         </span>
 
         <span>
@@ -108,7 +95,10 @@ export default function PlannerCourseTable({
         </span>
 
         <span>{row.uw_req}</span>
-        <span>{translate("effective_date", row.effective_date)}</span>
+        <span>
+          {translate("effective_date", row.effective_date)}
+          {warning && <> <PlannerWarning message={warning} tooltipHandlers={tooltipHandlers} /></>}
+        </span>
 
         <span>
             <button

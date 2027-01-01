@@ -1,8 +1,30 @@
 {
   "manual": {
-    "comingSoon": "Sắp ra mắt",
+    "filtersPrompt": "Mỗi lần chỉ có thể dùng một bộ lọc. Khi dùng bộ lọc này, bộ lọc kia sẽ tắt.",
+    "historyPrompt": "Các lượt tìm kiếm được lưu theo thứ tự. Hãy dùng các nút này để chuyển giữa các lượt tìm kiếm.",
+    "activePrompt": "Bật bộ lọc này để chỉ hiển thị các môn học hiện được giảng dạy tại trường này.",
+    "quarterPrompt": "Nhập học kỳ bạn đã học môn này. Bên dưới sẽ chỉ hiển thị các phiên bản của môn học được giảng dạy trong học kỳ đó. Trong hướng dẫn này, chúng ta sẽ dùng {{quarter}} {{year}}.",
+    "columnGuide": {
+      "courses": "Cột này hiển thị môn học tại trường cao đẳng cộng đồng của bạn",
+      "equivalent": "Cột này hiển thị môn tương đương tại UW",
+      "credit": "Lĩnh vực học tập mà môn học này đáp ứng",
+      "date": {
+        "before": "Ngày mà kết quả tương đương này ",
+        "emphasis": "bắt đầu",
+        "after": " có hiệu lực hoặc khoảng thời gian kết quả này đã có hiệu lực"
+      },
+      "planner": "Thêm hoặc bỏ một môn học khỏi bảng kế hoạch. Hãy xem hướng dẫn sử dụng của bảng kế hoạch để biết thêm thông tin"
+    },
+    "resultsPrompt": "Mọi kết quả tương đương khớp với mã môn học sẽ hiển thị ở đây",
+    "practicePrompt": "Hãy thử tra cứu mã môn học này để tiếp tục",
+    "practiceReminder": "Hãy nhớ rằng {{course}} là môn của {{college}}!",
+    "coursePrompt": "Nhập mã môn học bạn muốn tìm vào đây. Trong hướng dẫn này, chúng ta sẽ dùng {{course}} tại {{college}}.",
+    "ccPrompt": "Nhấn vào đây để tìm môn học tại trường cao đẳng cộng đồng bạn đã chọn.",
+    "uwPrompt": "Nhấn vào đây để tìm môn học tại UW.",
     "selectCollege": "Chọn trường cao đẳng cộng đồng của bạn",
-    "title": "Hướng dẫn",
+    "title": "Hướng dẫn sử dụng",
+    "modules": "Mô-đun",
+    "comingUp": "Sắp ra mắt...",
     "language": "Bạn muốn xem hướng dẫn bằng ngôn ngữ nào?",
     "continue": "Tiếp tục",
     "close": "Đóng",

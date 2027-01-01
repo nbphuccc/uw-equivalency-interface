@@ -1,8 +1,30 @@
 {
   "manual": {
-    "comingSoon": "Coming soon",
+    "filtersPrompt": "Only one filter can be used at a time. Using one will turn the other off.",
+    "historyPrompt": "All search actions will be saved in-order. Use these buttons to navigate your searches",
+    "activePrompt": "Toggle this on to show only the courses currently offered at this institution.",
+    "quarterPrompt": "Enter the quarter when you took this course. Only versions of this course offered during this quarter will be shown below. For this tutorial, we will use {{quarter}} {{year}}",
+    "columnGuide": {
+      "courses": "This column shows the course at your community college",
+      "equivalent": "This column shows what the equivalent course is at UW",
+      "credit": "The Area of Inquiry that this course satisfies",
+      "date": {
+        "before": "The date that this equivalency ",
+        "emphasis": "starts",
+        "after": " being in effect or the time period that it was in effect"
+      },
+      "planner": "Add or drop a course to the Planner. Please use the Planner Module for more information"
+    },
+    "resultsPrompt": "Any equivalency that matches the course code will be shown here",
+    "practicePrompt": "Try performing the search to continue",
+    "practiceReminder": "Remember that {{course}} is from {{college}}!",
+    "coursePrompt": "The course code that you want to search will go here. For this tutorial we will use {{course}} at {{college}}",
+    "ccPrompt": "Click here to search a course from your chosen community college",
+    "uwPrompt": "Click here to search a course from UW",
     "selectCollege": "Select your community college",
-    "title": "Manual",
+    "title": "User Manual",
+    "modules": "Modules",
+    "comingUp": "Coming up...",
     "language": "Which language would you like to use for the instructions?",
     "continue": "Continue",
     "close": "Close",

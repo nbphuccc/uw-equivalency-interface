@@ -47,14 +47,21 @@ h3.department-header {
 
 .results-grid {
   display: grid;
-  grid-template-columns: 125px 3.8fr 3.8fr 1fr 2.2fr 0.5fr;
-  gap: 50px;
+  grid-template-columns: 3.8fr 3.8fr 1fr 2.2fr 0.5fr;
   align-items: center;
+}
+
+:not(.quarter-results) > .results-grid > :not(:first-child):not(:last-child) {
+  padding-inline-start: 25px;
+}
+
+:not(.quarter-results) > .results-grid > :not(:last-child) {
+  padding-inline-end: 25px;
 }
 
 .quarter-results {
   display: grid;
-  grid-template-columns: clamp(104px, 13vw, 156px) var(--college-track,) minmax(0, 3.55fr) minmax(0, 3.55fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(28px, .5fr);
+  grid-template-columns: var(--college-track,) minmax(0, 3.55fr) minmax(0, 3.55fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(28px, .5fr);
   column-gap: clamp(8px, 2.8vw, 40px);
 }
 .quarter-results > .results-grid { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; }
@@ -83,13 +90,6 @@ h3.department-header {
   color: var(--panel-text);
 }
 
-.tag-column {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
 .current-version,
 .foreign-language,
 .advisory-tag {
@@ -102,12 +102,11 @@ h3.department-header {
 
 .current-version,
 .foreign-language {
-  width: fit-content;
+  display: inline-block;
 }
 
 .current-version {
   background-color: #327de0;
-  margin-bottom: 4px;
 }
 
 .foreign-language {
@@ -157,16 +156,21 @@ h3.department-header {
   gap: 8px;
 }
 
-.results-planner-heading {
-  position: relative;
-  display: inline-flex;
-  justify-self: start;
+.results-grid > :last-child {
+  display: flex;
+  justify-content: center;
 }
 
-.results-planner-help {
+.results-planner-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.results-planner-icon .results-planner-help {
   position: absolute;
   top: -5px;
-  left: -5px;
+  left: 0;
+  transform: translateX(-50%);
   width: 12px;
   height: 12px;
   padding: 0;
@@ -316,6 +320,7 @@ button.pending-course-remove {
 }
 .planner [draggable=true] { cursor: grab; }
 .quarter-warning-icon { cursor: default; }
+.results-row .quarter-warning-icon { vertical-align: middle; }
 .department[data-season] { border: 2px solid var(--season); border-radius: 8px; padding: .5rem; margin-bottom: 1rem; }
 .department[data-season] .department-header { background: var(--season); color: #211d27; margin-top: 0; padding: .25rem .5rem; font-size: 1rem; line-height: 1.25; }
 [data-season=WIN] { --season: #a5cffa; }

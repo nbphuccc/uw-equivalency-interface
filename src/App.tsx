@@ -1,9 +1,13 @@
+import { colleges } from "./utils/collegeGrouping";
+import FilterGuideNote from "./components/manual/FilterGuideNote";
+import { tutorialQuarters } from "./components/manual/tutorialQuarters";
+import ResultsGuide from "./components/manual/ResultsGuide";
 import Manual from "./components/manual/Manual";
 import BasicSearchFlow from "./components/manual/BasicSearchFlow";
 import { useSearchResultScroll } from "./hooks/useScrolling";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
-import SearchInput from "./components/SearchInput";
+import SearchInput, { type GuideStep } from "./components/SearchInput";
 import { PlannerMembershipContext } from "./components/PlannerMembershipContext";
 import SearchHistory from "./components/SearchHistory";
 import ResultsTable from "./components/ResultsTable";
@@ -21,6 +25,8 @@ import QuarterYearFilter from "./components/QuarterYearFilter";
 
 import { useQuarterMatcher } from "./hooks/useQuarterMatcher";
 
+const quarters: Record<string, string> = { AUT: "autumn", WIN: "winter", SPR: "spring", SUM: "summer" };
+
 type CourseSearch = {
   isUw: boolean;
   college: string;
@@ -34,7 +40,7 @@ function App() {
   const { t, i18n } = useTranslation();
   const { matchesQuarterYear, error } = useQuarterMatcher();
   const [lightMode, setLightMode] = useState(false);
-  const [guidingCollege, setGuidingCollege] = useState(false);
+  const [guideStep, setGuideStep] = useState<GuideStep>(null);
   useEffect(() => {
     document.documentElement.dataset.theme = lightMode ? "light" : "dark";
   }, [lightMode]);
@@ -51,7 +57,15 @@ function App() {
   const [searchResult, setSearchResult] = useState({ rows: [] as Equivalency[], pastOnly: false, fromPlanner: false, search, error: "" });
   const { resultsSection, requestSearchScroll } = useSearchResultScroll(searchResult);
   const loading = !!search && searchResult.search !== search;
-  const [showActiveOnly, setShowActiveOnly] = useState(true);
+  const guidingResults = guideStep === "results";
+  const guidingActive = guideStep === "activeFilter";
+  const guidingQuarter = guideStep === "quarterFilter";
+  const guidingFilters = guideStep === "filters";
+  const guidingHistory = guideStep === "history";
+  const guidingControls = guidingActive || guidingQuarter || guidingFilters || guidingHistory;
+  const [guideToggled, setGuideToggled] = useState(false);
+  const exampleDate = tutorialQuarters[selectedLabel];
+  const [showActiveOnly, setShowActiveOnly] = useState(false);
   const [searchDate, setSearchDate] = useState<QuarterYear>({});
   const dateFilterActive = Boolean(searchDate.quarter) && searchDate.year !== undefined;
   const displayedRows = loading ? [] : dateFilterActive
@@ -60,7 +74,7 @@ function App() {
   let emptyMessage = "";
   if (search && !loading && !searchResult.error && displayedRows.length === 0) {
     const reason = searchResult.rows.length ? "outsideDate" : searchResult.pastOnly ? "pastOnly" : "noMatch";
-    const quarters: Record<string, string> = { AUT: "autumn", WIN: "winter", SPR: "spring", SUM: "summer" };
+
     emptyMessage = t(`search.${reason}`, {
       source: search.isUw ? "UW" : search.collegeLabel,
       target: search.isUw ? search.collegeLabel : "UW",
@@ -163,11 +177,31 @@ function App() {
     setShowTranscriptModal(true);
   };
 
+  const resultsTable = (
+    <ResultsTable
+          showActiveOnly={showActiveOnly}
+          results={displayedRows}
+          plannerDate={dateFilterActive ? searchDate : undefined}
+          setSearchCourse={setSearchCourse}
+          onSearchCc={handleSearchByCcCourse}
+          onSearchUw={handleSearchByUwCourse}
+          planner={planner}
+          setPlanner={setPlanner}
+          tooltipHandlers={tooltipHandlers}
+         />
+  );
+
   return (
     <PlannerMembershipContext.Provider value={plannerIds}>
-    <div className="app-container">
+    <div className="app-container" onKeyDown={event => {
+      if (guidingControls && event.key === "Escape") setGuideStep(null);
+    }}>
+      <div className="dashboard-content" inert={guidingResults}>
       <header className="dashboard">
-        <Manual onStartBasic={() => setGuidingCollege(true)}>
+        <Manual onStartBasic={() => {
+          if (showActiveOnly) void handleToggleCourse(false);
+          setGuideStep("college");
+        }}>
           <label htmlFor="dashboard-language">{t("dashboard.language")}</label>
           <select
             id="dashboard-language"
@@ -189,7 +223,8 @@ function App() {
 
       {/* School Dropdown */}
       <div className="college-tools">
-        <BasicSearchFlow active={guidingCollege} onFinish={() => setGuidingCollege(false)}>
+        <BasicSearchFlow target="college" placement="right" prompt={t("manual.selectCollege")} active={guideStep === "college"} onFinish={() => setGuideStep(null)}
+          onNext={() => setGuideStep("course")} canAdvance={colleges.some(college => college.name === selectedLabel && college.group === selectedCollege)}>
         <CollegeSelector
           selected={selectedLabel}
           logoRef={collegeLogo}
@@ -199,7 +234,6 @@ function App() {
           onOpenTranscript={() => setShowTranscriptModal(true)}
           onChange={(name, group) => {
             handleSelectCollege(name, group);
-            setGuidingCollege(false);
             if (search) {
               setSearchCourse(search.course);
               void searchCourses(search.isUw, search.course, showActiveOnly, group, false, true, name);
@@ -219,6 +253,10 @@ function App() {
 
       <section className="course-search-panel" aria-label={t("app.courseSearch")}>
         <SearchInput
+          guideStep={guideStep} onGuideStep={step => {
+            if (step === "results") setSearchDate({});
+            setGuideStep(step);
+          }} onFinishGuide={() => setGuideStep(null)}
           onImportCandidates={candidates => setPlanner(previous => {
             const rows = new Map(previous.map(row => [row.rowid, row]));
             for (const candidate of candidates) {
@@ -238,12 +276,12 @@ function App() {
           showActiveOnly={showActiveOnly}
         />
 
-        <fieldset className="search-filters">
+        <fieldset className="search-filters" data-guide-target={guidingFilters}>
           <legend>{t("app.filters")}</legend>
-          <div className="search-filter-card search-date-row" data-active={dateFilterActive} role="group" aria-label={t("app.quarterAndYear")}>
+          <div className="search-filter-card search-date-row" data-guide-target={guidingQuarter} data-active={dateFilterActive} role="group" aria-label={t("app.quarterAndYear")}>
             <QuarterYearFilter
               extraHint={t("dateFilter.searchHint")}
-              key={String(showActiveOnly)}
+              key={guidingQuarter ? "tutorial-quarter" : String(showActiveOnly)}
               {...searchDate}
               tooltipHandlers={tooltipHandlers}
               onChange={date => {
@@ -253,17 +291,35 @@ function App() {
                 setSearchDate(date);
               }}
             />
+            {guidingQuarter && <FilterGuideNote
+              prompt={t("manual.quarterPrompt", { quarter: t("dateFilter." + quarters[exampleDate.quarter]), year: exampleDate.year })}
+              label={t("common.next")} onAction={() => setGuideStep("filters")} />}
           </div>
 
-          <div className="search-filter-card" data-active={showActiveOnly}>
+          <div className="search-filter-card" data-guide-target={guidingActive} data-active={showActiveOnly}>
             <CurrentCourseToggler
               tooltipHandlers={tooltipHandlers}
-              setShowActiveOnly={handleToggleCourse}
+              setShowActiveOnly={checked => {
+                if (guidingActive) setGuideToggled(true);
+                void handleToggleCourse(checked);
+              }}
               showActiveOnly={showActiveOnly}
             />
+            {guidingActive && <FilterGuideNote prompt={t("manual.activePrompt")} label={t("common.next")}
+              disabled={!guideToggled} onAction={() => {
+                if (showActiveOnly) void handleToggleCourse(false);
+                setSearchDate(exampleDate);
+                setGuideStep("quarterFilter");
+              }} />}
           </div>
+          {guidingFilters && <FilterGuideNote prompt={t("manual.filtersPrompt")}
+            label={t("common.next")} onAction={() => setGuideStep("history")} />}
         </fieldset>
-        <SearchHistory index={history.index} count={history.entries.length} onNavigate={navigateSearch} />
+        <div className="history-guide-target" data-guide-target={guidingHistory}>
+          <SearchHistory index={history.index} count={history.entries.length} onNavigate={navigateSearch} />
+          {guidingHistory && <FilterGuideNote prompt={t("manual.historyPrompt")}
+            label={t("manual.close")} onAction={() => setGuideStep(null)} />}
+        </div>
       </section>
 
       {/* Loading */}
@@ -285,20 +341,22 @@ function App() {
         />
       </div>
 
+      </div>
+
       {/* Results */}
-      <div className="results-section" ref={resultsSection}>
+      {(guidingResults || guidingControls) && <div className="results-guide-backdrop" aria-hidden="true" />}
+      <div className="results-section" ref={resultsSection} data-guided={guidingResults || guidingControls}
+        role={guidingResults ? "dialog" : undefined} aria-modal={guidingResults || undefined}
+        aria-label={guidingResults ? t("results.title") : undefined}
+        onKeyDown={event => { if (guidingResults && event.key === "Escape") setGuideStep(null); }}>
+        {guidingResults && <ResultsGuide section={resultsSection} loading={loading}
+          notice={searchResult.error || emptyMessage} onFilters={() => {
+            setGuideToggled(false);
+            if (showActiveOnly) void handleToggleCourse(false);
+            setGuideStep("activeFilter");
+          }} onClose={() => setGuideStep(null)} />}
         {emptyMessage && <p role="status">{emptyMessage}</p>}
-        <ResultsTable
-          showActiveOnly={showActiveOnly}
-          results={displayedRows}
-          plannerDate={dateFilterActive ? searchDate : undefined}
-          setSearchCourse={setSearchCourse}
-          onSearchCc={handleSearchByCcCourse}
-          onSearchUw={handleSearchByUwCourse}
-          planner={planner}
-          setPlanner={setPlanner}
-          tooltipHandlers={tooltipHandlers}
-         />
+        {resultsTable}
       </div>
 
       {showTranscriptModal && transcriptCandidates && (

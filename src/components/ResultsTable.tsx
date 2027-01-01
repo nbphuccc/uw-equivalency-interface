@@ -39,14 +39,15 @@ export default function ResultsTable({ results, plannerDate, showActiveOnly, pla
 
           {/* Column headers */}
           <div className="results-grid results-header">
-            <span></span>
             <span>{t("common.course")}</span>
             <span>{t("common.uwEquivalent")}</span>
             <span>{t("common.uwReq")}</span>
             <span>{t("common.effectiveDate")}</span>
             <span className="results-planner-heading">
-              <img className="planner-icon" src={plannerIcon} alt={t("common.planner")} width={24} height={24} />
-              <HelpBadge label={t("results.plannerHelp")} message={t("results.plannerHint")} tooltipHandlers={tooltipHandlers} anchored className="results-planner-help" />
+              <span className="results-planner-icon">
+                <img className="planner-icon" src={plannerIcon} alt={t("common.planner")} width={24} height={24} />
+                <HelpBadge label={t("results.plannerHelp")} message={t("results.plannerHint")} tooltipHandlers={tooltipHandlers} anchored className="results-planner-help" />
+              </span>
             </span>
           </div>
 
@@ -55,34 +56,23 @@ export default function ResultsTable({ results, plannerDate, showActiveOnly, pla
             const inPlanner = planner.some(item => item.rowid === row.rowid);
             return (
               <div key={index} className="results-grid results-row">
-                {/* Tag column */}
-                <div className="results-grid tag-column">
-                  {row.current_course === 1 && (
-                    <div className="current-version">
-                      {t("common.currentVersion")}
-                    </div>
-                  )}
-
-                  {(row.community_college_course?.includes("*") || department.includes("*")) && (
-                    <div className="foreign-language">
-                      {t("common.foreignLanguage")}
-                    </div>
-                  )}
-                </div>
-
                 <span>
                   <RowTextProcessing
                     row={row}
 
                     columnIndex={0}
-
-
                     showActiveOnly={showActiveOnly}
                     {...tooltipHandlers}
                     onSearchCc={onSearchCc}
                     onSearchUw={onSearchUw}
                     setSearchCourse={setSearchCourse}
                   />
+                  {row.current_course === 1 && (
+                    <> <span className="current-version">{t("common.currentVersion")}</span></>
+                  )}
+                  {(row.community_college_course?.includes("*") || department.includes("*")) && (
+                    <> <span className="foreign-language">{t("common.foreignLanguage")}</span></>
+                  )}
                 </span>
                 <span>
                   <RowTextProcessing

@@ -1,8 +1,30 @@
 {
   "manual": {
-    "comingSoon": "Próximamente",
+    "filtersPrompt": "Solo puedes usar un filtro a la vez. Al usar uno, se desactiva el otro.",
+    "historyPrompt": "Las búsquedas se guardan en orden. Usa estos botones para recorrer tus búsquedas.",
+    "activePrompt": "Activa este filtro para ver solo los cursos que se ofrecen actualmente en esta institución.",
+    "quarterPrompt": "Introduce el trimestre en el que cursaste esta asignatura. Abajo solo se mostrarán las versiones que se ofrecieron durante ese trimestre. Para este tutorial, usaremos {{quarter}} {{year}}.",
+    "columnGuide": {
+      "courses": "Esta columna muestra el curso de tu institución",
+      "equivalent": "Esta columna muestra el curso equivalente en UW",
+      "credit": "El área de indagación que satisface este curso",
+      "date": {
+        "before": "La fecha en que esta equivalencia ",
+        "emphasis": "empieza",
+        "after": " a aplicarse o el período durante el que estuvo vigente"
+      },
+      "planner": "Añade o quita un curso del planificador. Consulta el módulo del planificador para obtener más información"
+    },
+    "resultsPrompt": "Aquí se mostrará cualquier equivalencia que coincida con el código del curso",
+    "practicePrompt": "Intenta realizar la búsqueda para continuar",
+    "practiceReminder": "¡Recuerda que {{course}} es de {{college}}!",
+    "coursePrompt": "Escribe aquí el código del curso que quieres buscar. En este tutorial usaremos {{course}} en {{college}}.",
+    "ccPrompt": "Haz clic aquí para buscar un curso de la institución que elegiste.",
+    "uwPrompt": "Haz clic aquí para buscar un curso de UW.",
     "selectCollege": "Selecciona tu colegio comunitario",
-    "title": "Manual",
+    "title": "Manual de usuario",
+    "modules": "Módulos",
+    "comingUp": "Próximamente...",
     "language": "¿En qué idioma quieres ver las instrucciones?",
     "continue": "Continuar",
     "close": "Cerrar",
