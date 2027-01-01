@@ -44,7 +44,7 @@ export function useQuarterPlanner(
   const terms = [...new Set([...added, ...planner.flatMap(row => termKey(row) ?? [])])].sort((a,b) => a-b);
   const [removedLastQuarter, setRemovedLastQuarter] = useState(false);
   const needsDefaultQuarter = terms.length === 0 && !removedLastQuarter;
-  const autumn = new Date().getFullYear() * 4 + seasons.indexOf("AUT");
+  const autumn = (new Date().getFullYear() - 1) * 4 + seasons.indexOf("AUT");
   function selectView(quarterView: boolean) {
     if (quarterView && needsDefaultQuarter) setAdded([autumn]);
   }

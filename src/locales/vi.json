@@ -126,6 +126,18 @@
     "empty": "Chưa có môn học nào trong bảng kế hoạch."
   },
   "plannerExport": {
+    "preview": "Xem trước PDF",
+    "scheme": "Bảng màu",
+    "hue": "Sắc độ",
+    "colorPlane": "Độ bão hòa và độ sáng. Dùng các phím mũi tên để điều chỉnh.",
+    "useUwColor": "Dùng màu UW",
+    "uniform": "Màu đồng nhất",
+    "header": "Thanh tiêu đề",
+    "stripe": "Màu hàng thứ nhất",
+    "body": "Màu hàng thứ hai",
+    "headerText": "Chữ tiêu đề",
+    "bodyText": "Chữ nội dung",
+    "download": "Tải xuống",
     "failed": "Không thể xuất PDF. Vui lòng thử lại.",
     "exportToPdf": "Xuất PDF",
     "title": "Bảng kế hoạch chuyển tiếp vào UW",

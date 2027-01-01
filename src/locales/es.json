@@ -127,6 +127,18 @@
     "empty": "Aún no has añadido cursos al planificador."
   },
   "plannerExport": {
+    "preview": "Vista previa del PDF",
+    "scheme": "Esquema de colores",
+    "hue": "Tono",
+    "colorPlane": "Saturación y brillo. Usa las flechas para ajustar.",
+    "useUwColor": "Usar el color de UW",
+    "uniform": "Color uniforme",
+    "header": "Barra de encabezado",
+    "stripe": "Color de la primera fila",
+    "body": "Color de la segunda fila",
+    "headerText": "Texto del encabezado",
+    "bodyText": "Texto de las filas",
+    "download": "Descargar",
     "failed": "No se pudo exportar el PDF. Vuelve a intentarlo.",
     "exportToPdf": "Exportar a PDF",
     "title": "Planificador de transferencia a la UW",

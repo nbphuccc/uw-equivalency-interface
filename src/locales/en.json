@@ -127,6 +127,18 @@
     "empty": "No courses have been added to the planner."
   },
   "plannerExport": {
+    "preview": "PDF preview",
+    "scheme": "Color scheme",
+    "hue": "Hue",
+    "colorPlane": "Saturation and brightness. Use the arrow keys to adjust.",
+    "useUwColor": "Use UW Color",
+    "uniform": "Uniform Color",
+    "header": "Header bar",
+    "stripe": "First row color",
+    "body": "Second row color",
+    "headerText": "Header text",
+    "bodyText": "Body text",
+    "download": "Download",
     "failed": "PDF export failed. Please try again.",
     "exportToPdf": "Export to PDF",
     "title": "UW Transfer Planner",

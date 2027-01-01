@@ -42,7 +42,7 @@ export default function CollegeSelector({ selected, onChange, pendingCount, onOp
             }
           }}
         >
-          <option value="">{t("college.placeholder")}</option>
+          <option value="" disabled hidden>{t("college.placeholder")}</option>
 
           {selected && !isListedCollege && (
             <option value={selected} disabled>
